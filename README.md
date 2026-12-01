@@ -1,2 +1,2 @@
-# Calm-Down-Project
+# Food-Recommender
 Jom Bina Hackathon 2026
