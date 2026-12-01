@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1, "name": "Pad Thai", "cuisine": "Thai", "taste": ["sweet", "savory", "sour"],
+    "diet": [], "allergens": ["peanuts"], "vegetarian": false, "spice": 2,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "medium", "time": 30,
+    "description": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts."
+  },
+  {
+    "id": 2, "name": "Margherita Pizza", "cuisine": "Italian", "taste": ["savory", "umami"],
+    "diet": ["vegetarian"], "allergens": ["dairy", "gluten"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 40,
+    "description": "Classic pizza with tomato, mozzarella, and fresh basil."
+  },
+  {
+    "id": 3, "name": "Sushi Platter", "cuisine": "Japanese", "taste": ["umami", "savory"],
+    "diet": ["pescatarian"], "allergens": ["fish", "soy"], "vegetarian": false, "spice": 0,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "hard", "time": 60,
+    "description": "Assorted nigiri and rolls with fresh fish and vinegared rice."
+  },
+  {
+    "id": 4, "name": "Chicken Tikka Masala", "cuisine": "Indian", "taste": ["savory", "spicy", "umami"],
+    "diet": ["gluten-free"], "allergens": ["dairy"], "vegetarian": false, "spice": 4,
+    "mealTypes": ["dinner"], "difficulty": "medium", "time": 50,
+    "description": "Grilled chicken in a creamy spiced tomato sauce."
+  },
+  {
+    "id": 5, "name": "Vegetable Stir Fry", "cuisine": "Chinese", "taste": ["savory", "umami"],
+    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": ["soy"], "vegetarian": true, "spice": 1,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 20,
+    "description": "Crisp seasonal vegetables tossed in a garlic-ginger soy glaze."
+  },
+  {
+    "id": 6, "name": "Beef Tacos", "cuisine": "Mexican", "taste": ["savory", "spicy"],
+    "diet": [], "allergens": ["gluten"], "vegetarian": false, "spice": 3,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 25,
+    "description": "Seasoned ground beef in corn tortillas with salsa and lime."
+  },
+  {
+    "id": 7, "name": "Greek Salad", "cuisine": "Greek", "taste": ["savory", "sour", "fresh"],
+    "diet": ["vegetarian", "gluten-free"], "allergens": ["dairy"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["lunch"], "difficulty": "easy", "time": 15,
+    "description": "Cucumber, tomato, olives, and feta in olive oil and lemon."
+  },
+  {
+    "id": 8, "name": "French Toast", "cuisine": "American", "taste": ["sweet"],
+    "diet": ["vegetarian"], "allergens": ["dairy", "gluten", "egg"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["breakfast"], "difficulty": "easy", "time": 15,
+    "description": "Brioche soaked in cinnamon custard, griddled golden, with syrup."
+  },
+  {
+    "id": 9, "name": "Ramen Bowl", "cuisine": "Japanese", "taste": ["umami", "savory"],
+    "diet": [], "allergens": ["gluten", "egg", "soy"], "vegetarian": false, "spice": 2,
+    "mealTypes": ["dinner"], "difficulty": "hard", "time": 90,
+    "description": "Rich tonkotsu broth with noodles, chashu pork, and soft egg."
+  },
+  {
+    "id": 10, "name": "Mango Sticky Rice", "cuisine": "Thai", "taste": ["sweet"],
+    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": [], "vegetarian": true, "spice": 0,
+    "mealTypes": ["dessert"], "difficulty": "easy", "time": 35,
+    "description": "Coconut sticky rice with ripe mango and toasted sesame."
+  },
+  {
+    "id": 11, "name": "Hummus & Pita Plate", "cuisine": "Middle Eastern", "taste": ["savory", "fresh"],
+    "diet": ["vegetarian", "vegan"], "allergens": ["gluten", "sesame"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["lunch", "breakfast"], "difficulty": "easy", "time": 10,
+    "description": "Creamy chickpea hummus with warm pita, olive oil, and paprika."
+  },
+  {
+    "id": 12, "name": "Spaghetti Carbonara", "cuisine": "Italian", "taste": ["savory", "umami"],
+    "diet": [], "allergens": ["gluten", "dairy", "egg"], "vegetarian": false, "spice": 0,
+    "mealTypes": ["dinner"], "difficulty": "medium", "time": 30,
+    "description": "Pasta tossed with pancetta, egg, pecorino, and black pepper."
+  },
+  {
+    "id": 13, "name": "Vegetarian Sushi Rolls", "cuisine": "Japanese", "taste": ["umami", "fresh"],
+    "diet": ["vegetarian", "vegan"], "allergens": ["soy"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "medium", "time": 45,
+    "description": "Cucumber, avocado, and pickled radish rolls with sesame."
+  },
+  {
+    "id": 14, "name": "Butter Chicken", "cuisine": "Indian", "taste": ["savory", "sweet", "umami"],
+    "diet": ["gluten-free"], "allergens": ["dairy"], "vegetarian": false, "spice": 3,
+    "mealTypes": ["dinner"], "difficulty": "medium", "time": 55,
+    "description": "Tandoori chicken simmered in a silky tomato-butter gravy."
+  },
+  {
+    "id": 15, "name": "Caprese Sandwich", "cuisine": "Italian", "taste": ["savory", "fresh"],
+    "diet": ["vegetarian"], "allergens": ["gluten", "dairy"], "vegetarian": true, "spice": 0,
+    "mealTypes": ["lunch"], "difficulty": "easy", "time": 10,
+    "description": "Mozzarella, tomato, and basil pesto on toasted ciabatta."
+  },
+  {
+    "id": 16, "name": "Tom Yum Soup", "cuisine": "Thai", "taste": ["sour", "spicy", "savory"],
+    "diet": ["gluten-free"], "allergens": ["shrimp"], "vegetarian": false, "spice": 5,
+    "mealTypes": ["dinner", "lunch"], "difficulty": "medium", "time": 30,
+    "description": "Hot-and-sour lemongrass soup with shrimp and mushrooms."
+  },
+  {
+    "id": 17, "name": "Veggie Breakfast Burrito", "cuisine": "Mexican", "taste": ["savory"],
+    "diet": ["vegetarian"], "allergens": ["gluten", "egg", "dairy"], "vegetarian": true, "spice": 1,
+    "mealTypes": ["breakfast"], "difficulty": "easy", "time": 20,
+    "description": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla."
+  },
+  {
+    "id": 18, "name": "Tofu Buddha Bowl", "cuisine": "Fusion", "taste": ["savory", "fresh"],
+    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": ["soy"], "vegetarian": true, "spice": 1,
+    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 25,
+    "description": "Crispy tofu over quinoa with roasted veggies and tahini drizzle."
+  }
+]

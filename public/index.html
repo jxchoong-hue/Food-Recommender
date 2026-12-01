@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Finder — Personalized Dish Recommendations</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ff9a56 0%, #ff6b95 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { text-align: center; color: #fff; margin-bottom: 30px; }
+    header h1 { font-size: 2.6rem; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    header p { font-size: 1.1rem; opacity: .92; margin-top: 8px; }
+    .card {
+      background: #fff; border-radius: 18px; padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.18); margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: .85rem; text-transform: uppercase; letter-spacing: 1px;
+      color: #888; margin: 18px 0 10px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 16px; border-radius: 999px; border: 2px solid #eee;
+      background: #fafafa; cursor: pointer; font-size: .95rem; transition: all .15s;
+      user-select: none;
+    }
+    .chip:hover { border-color: #ff6b95; }
+    .chip.active { background: #ff6b95; border-color: #ff6b95; color: #fff; }
+    select, .btn {
+      font-size: 1rem; padding: 10px 16px; border-radius: 10px;
+      border: 2px solid #eee; background: #fafafa; width: 100%; max-width: 280px;
+    }
+    .btn {
+      background: #ff6b95; color: #fff; border: none; cursor: pointer;
+      font-weight: 600; max-width: 100%; margin-top: 22px; padding: 14px;
+      font-size: 1.1rem; transition: transform .1s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .result { display: none; }
+    .result h2 { margin-bottom: 16px; color: #333; }
+    .dish {
+      display: flex; gap: 16px; padding: 16px; border-radius: 14px;
+      border: 1px solid #eee; margin-bottom: 12px; align-items: flex-start;
+    }
+    .dish .emoji { font-size: 2.2rem; }
+    .dish h3 { color: #ff6b95; font-size: 1.15rem; }
+    .dish .meta { color: #777; font-size: .88rem; margin-top: 4px; }
+    .dish .desc { color: #444; margin-top: 6px; font-size: .95rem; }
+    .match {
+      margin-left: auto; background: #eee; border-radius: 999px;
+      padding: 6px 12px; font-weight: 700; color: #555; white-space: nowrap;
+      font-size: .9rem;
+    }
+    .match.high { background: #d1f5d9; color: #1c7c36; }
+    .tag { display: inline-block; background: #f3e8ff; color: #7c3aed; border-radius: 6px; padding: 2px 8px; font-size: .78rem; margin: 4px 4px 0 0; }
+    .error { background: #ffe3e3; color: #b91c1c; padding: 12px; border-radius: 10px; display: none; }
+    .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🍽️ Food Finder</h1>
+      <p>Tell us what you love — we'll find dishes made for you.</p>
+    </header>
+
+    <div class="card">
+      <div class="section-title">Cuisines you enjoy</div>
+      <div class="chips" id="cuisineChips"></div>
+
+      <div class="section-title">Taste profile</div>
+      <div class="chips" id="tasteChips"></div>
+
+      <div class="section-title">Dietary needs</div>
+      <div class="chips" id="dietChips"></div>
+
+      <div class="section-title">Preferred spice level</div>
+      <div class="chips" id="spiceChips"></div>
+
+      <div class="section-title">Meal type</div>
+      <div class="chips" id="mealChips"></div>
+
+      <button class="btn" id="findBtn">Find My Dishes 🍜</button>
+      <div class="error" id="error"></div>
+    </div>
+
+    <div class="card result" id="result">
+      <h2 id="resultTitle">Your recommendations</h2>
+      <div id="dishes"></div>
+    </div>
+  </div>
+
+  <script>
+    const OPTIONS = {
+      cuisines: ["Thai", "Italian", "Japanese", "Indian", "Chinese", "Mexican", "Greek", "American", "Middle Eastern", "Fusion"],
+      tastes: ["sweet", "savory", "sour", "spicy", "umami", "fresh"],
+      diets: ["vegetarian", "vegan", "gluten-free", "peanuts", "dairy", "fish", "shellfish-free"],
+      spice: [["None 😌", 0], ["Mild 🌶", 1], ["Medium 🌶🌶", 2], ["Hot 🌶🌶🌶", 3], ["Fire 🌶🌶🌶🌶🌶", 5]],
+      meals: ["breakfast", "lunch", "dinner", "dessert"]
+    };
+    const SPICE_LABEL = { 0: "None 😌", 1: "Mild", 2: "Medium", 3: "Hot", 4: "Hot", 5: "Fire 🔥" };
+
+    const prefs = { cuisines: [], tastes: [], diets: [], spice: null, mealType: null };
+
+    function buildChips(id, values, key, isSpice = false, isMeal = false) {
+      const el = document.getElementById(id);
+      values.forEach((v) => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        const label = isSpice ? v[0] : v;
+        const value = isSpice ? v[1] : v;
+        chip.textContent = label;
+        chip.onclick = () => {
+          if (isSpice || isMeal) {
+            // single-select
+            [...el.children].forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+            prefs[key] = value;
+          } else {
+            chip.classList.toggle('active');
+            const arr = prefs[key];
+            const i = arr.indexOf(value);
+            i === -1 ? arr.push(value) : arr.splice(i, 1);
+          }
+        };
+        el.appendChild(chip);
+      });
+    }
+
+    buildChips('cuisineChips', OPTIONS.cuisines, 'cuisines');
+    buildChips('tasteChips', OPTIONS.tastes, 'tastes');
+    buildChips('dietChips', OPTIONS.diets, 'diets');
+    buildChips('spiceChips', OPTIONS.spice, 'spice', true);
+    buildChips('mealChips', OPTIONS.meals, 'mealType', false, true);
+
+    document.getElementById('findBtn').onclick = async () => {
+      const btn = document.getElementById('findBtn');
+      const errBox = document.getElementById('error');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Finding...';
+      try {
+        const res = await fetch('/api/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(prefs)
+        });
+        if (!res.ok) throw new Error('Server returned ' + res.status);
+        const data = await res.json();
+        render(data.recommendations);
+      } catch (e) {
+        errBox.textContent = 'Could not get recommendations: ' + e.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Find My Dishes 🍜';
+      }
+    };
+
+    function render(recs) {
+      const box = document.getElementById('dishes');
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('resultTitle').textContent =
+        `Your top ${recs.length} match${recs.length === 1 ? '' : 'es'}`;
+      box.innerHTML = '';
+      recs.forEach((d, i) => {
+        const pct = Math.max(50, Math.min(99, Math.round(50 + d.score)));
+        const div = document.createElement('div');
+        div.className = 'dish';
+        div.innerHTML = `
+          <div class="rank">#${i + 1}</div>
+          <div style="flex:1">
+            <h3>${d.name}</h3>
+            <div class="meta">${d.cuisine} · ${d.time} min · ${d.difficulty} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
+            <div class="desc">${d.description}</div>
+            <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+          <div class="match ${pct >= 85 ? 'high' : ''}">${pct}% match</div>`;
+        box.appendChild(div);
+      });
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

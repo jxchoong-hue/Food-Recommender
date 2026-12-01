@@ -1,0 +1,12 @@
+{
+  "name": "food-recommender",
+  "version": "1.0.0",
+  "description": "Web app that recommends dishes based on user food preferences",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
