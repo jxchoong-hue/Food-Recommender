@@ -31,14 +31,26 @@ function scoreDish(dish, prefs) {
     score += (overlap / dish.taste.length) * WEIGHTS.taste;
   }
 
-  // Dietary restrictions: hard filter when incompatible
-  const dietConflict = (prefs.diet || []).some(
-    (d) => dish.allergens?.includes(d) || (d === 'vegetarian' && !dish.vegetarian)
-  );
+  // Dietary restrictions: hard filter when incompatible.
+  // UI choices are "avoid X" style; map them to allergen keys in dishes.json.
+  const DIET_ALLERGEN_MAP = {
+    'gluten-free': 'gluten',
+    'dairy-free': 'dairy',
+    'peanut-free': 'peanuts',
+    'fish-free': 'fish',
+    'shellfish-free': 'shrimp',
+    'soy-free': 'soy',
+    'egg-free': 'egg',
+    'sesame-free': 'sesame',
+  };
+  const dietConflict = (prefs.diet || []).some((d) => {
+    if (d === 'vegetarian') return !dish.vegetarian;
+    if (d === 'vegan') return !dish.diet?.includes('vegan');
+    const allergen = DIET_ALLERGEN_MAP[d] || d;
+    return dish.allergens?.includes(allergen);
+  });
   if (dietConflict) score -= 100;
-  if (prefs.diet?.length && prefs.diet.every((d) => d === 'vegetarian' ? dish.vegetarian : !dish.allergens?.includes(d))) {
-    score += WEIGHTS.diet;
-  }
+  else if (prefs.diet?.length) score += WEIGHTS.diet;
 
   // Spice level: prefer matching level; dislike large gaps
   if (prefs.spice) {

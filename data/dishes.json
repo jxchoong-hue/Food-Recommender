@@ -1,110 +1,1539 @@
 [
   {
-    "id": 1, "name": "Pad Thai", "cuisine": "Thai", "taste": ["sweet", "savory", "sour"],
-    "diet": [], "allergens": ["peanuts"], "vegetarian": false, "spice": 2,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "medium", "time": 30,
+    "id": 1,
+    "name": "Pad Thai",
+    "cuisine": "Thai",
+    "taste": [
+      "sweet",
+      "savory",
+      "sour"
+    ],
+    "diet": [],
+    "allergens": [
+      "peanuts"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 30,
     "description": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts."
   },
   {
-    "id": 2, "name": "Margherita Pizza", "cuisine": "Italian", "taste": ["savory", "umami"],
-    "diet": ["vegetarian"], "allergens": ["dairy", "gluten"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 40,
+    "id": 2,
+    "name": "Margherita Pizza",
+    "cuisine": "Italian",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 40,
     "description": "Classic pizza with tomato, mozzarella, and fresh basil."
   },
   {
-    "id": 3, "name": "Sushi Platter", "cuisine": "Japanese", "taste": ["umami", "savory"],
-    "diet": ["pescatarian"], "allergens": ["fish", "soy"], "vegetarian": false, "spice": 0,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "hard", "time": 60,
+    "id": 3,
+    "name": "Sushi Platter",
+    "cuisine": "Japanese",
+    "taste": [
+      "umami",
+      "savory"
+    ],
+    "diet": [
+      "pescatarian"
+    ],
+    "allergens": [
+      "fish",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 60,
     "description": "Assorted nigiri and rolls with fresh fish and vinegared rice."
   },
   {
-    "id": 4, "name": "Chicken Tikka Masala", "cuisine": "Indian", "taste": ["savory", "spicy", "umami"],
-    "diet": ["gluten-free"], "allergens": ["dairy"], "vegetarian": false, "spice": 4,
-    "mealTypes": ["dinner"], "difficulty": "medium", "time": 50,
+    "id": 4,
+    "name": "Chicken Tikka Masala",
+    "cuisine": "Indian",
+    "taste": [
+      "savory",
+      "spicy",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 4,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 50,
     "description": "Grilled chicken in a creamy spiced tomato sauce."
   },
   {
-    "id": 5, "name": "Vegetable Stir Fry", "cuisine": "Chinese", "taste": ["savory", "umami"],
-    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": ["soy"], "vegetarian": true, "spice": 1,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 20,
+    "id": 5,
+    "name": "Vegetable Stir Fry",
+    "cuisine": "Chinese",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "vegetarian": true,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 20,
     "description": "Crisp seasonal vegetables tossed in a garlic-ginger soy glaze."
   },
   {
-    "id": 6, "name": "Beef Tacos", "cuisine": "Mexican", "taste": ["savory", "spicy"],
-    "diet": [], "allergens": ["gluten"], "vegetarian": false, "spice": 3,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 25,
+    "id": 6,
+    "name": "Beef Tacos",
+    "cuisine": "Mexican",
+    "taste": [
+      "savory",
+      "spicy"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten"
+    ],
+    "vegetarian": false,
+    "spice": 3,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 25,
     "description": "Seasoned ground beef in corn tortillas with salsa and lime."
   },
   {
-    "id": 7, "name": "Greek Salad", "cuisine": "Greek", "taste": ["savory", "sour", "fresh"],
-    "diet": ["vegetarian", "gluten-free"], "allergens": ["dairy"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["lunch"], "difficulty": "easy", "time": 15,
+    "id": 7,
+    "name": "Greek Salad",
+    "cuisine": "Greek",
+    "taste": [
+      "savory",
+      "sour",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 15,
     "description": "Cucumber, tomato, olives, and feta in olive oil and lemon."
   },
   {
-    "id": 8, "name": "French Toast", "cuisine": "American", "taste": ["sweet"],
-    "diet": ["vegetarian"], "allergens": ["dairy", "gluten", "egg"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["breakfast"], "difficulty": "easy", "time": 15,
+    "id": 8,
+    "name": "French Toast",
+    "cuisine": "American",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy",
+      "gluten",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 15,
     "description": "Brioche soaked in cinnamon custard, griddled golden, with syrup."
   },
   {
-    "id": 9, "name": "Ramen Bowl", "cuisine": "Japanese", "taste": ["umami", "savory"],
-    "diet": [], "allergens": ["gluten", "egg", "soy"], "vegetarian": false, "spice": 2,
-    "mealTypes": ["dinner"], "difficulty": "hard", "time": 90,
+    "id": 9,
+    "name": "Ramen Bowl",
+    "cuisine": "Japanese",
+    "taste": [
+      "umami",
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "egg",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 90,
     "description": "Rich tonkotsu broth with noodles, chashu pork, and soft egg."
   },
   {
-    "id": 10, "name": "Mango Sticky Rice", "cuisine": "Thai", "taste": ["sweet"],
-    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": [], "vegetarian": true, "spice": 0,
-    "mealTypes": ["dessert"], "difficulty": "easy", "time": 35,
+    "id": 10,
+    "name": "Mango Sticky Rice",
+    "cuisine": "Thai",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dessert"
+    ],
+    "difficulty": "easy",
+    "time": 35,
     "description": "Coconut sticky rice with ripe mango and toasted sesame."
   },
   {
-    "id": 11, "name": "Hummus & Pita Plate", "cuisine": "Middle Eastern", "taste": ["savory", "fresh"],
-    "diet": ["vegetarian", "vegan"], "allergens": ["gluten", "sesame"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["lunch", "breakfast"], "difficulty": "easy", "time": 10,
+    "id": 11,
+    "name": "Hummus & Pita Plate",
+    "cuisine": "Middle Eastern",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "allergens": [
+      "gluten",
+      "sesame"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 10,
     "description": "Creamy chickpea hummus with warm pita, olive oil, and paprika."
   },
   {
-    "id": 12, "name": "Spaghetti Carbonara", "cuisine": "Italian", "taste": ["savory", "umami"],
-    "diet": [], "allergens": ["gluten", "dairy", "egg"], "vegetarian": false, "spice": 0,
-    "mealTypes": ["dinner"], "difficulty": "medium", "time": 30,
+    "id": 12,
+    "name": "Spaghetti Carbonara",
+    "cuisine": "Italian",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 30,
     "description": "Pasta tossed with pancetta, egg, pecorino, and black pepper."
   },
   {
-    "id": 13, "name": "Vegetarian Sushi Rolls", "cuisine": "Japanese", "taste": ["umami", "fresh"],
-    "diet": ["vegetarian", "vegan"], "allergens": ["soy"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "medium", "time": 45,
+    "id": 13,
+    "name": "Vegetarian Sushi Rolls",
+    "cuisine": "Japanese",
+    "taste": [
+      "umami",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 45,
     "description": "Cucumber, avocado, and pickled radish rolls with sesame."
   },
   {
-    "id": 14, "name": "Butter Chicken", "cuisine": "Indian", "taste": ["savory", "sweet", "umami"],
-    "diet": ["gluten-free"], "allergens": ["dairy"], "vegetarian": false, "spice": 3,
-    "mealTypes": ["dinner"], "difficulty": "medium", "time": 55,
+    "id": 14,
+    "name": "Butter Chicken",
+    "cuisine": "Indian",
+    "taste": [
+      "savory",
+      "sweet",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 3,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 55,
     "description": "Tandoori chicken simmered in a silky tomato-butter gravy."
   },
   {
-    "id": 15, "name": "Caprese Sandwich", "cuisine": "Italian", "taste": ["savory", "fresh"],
-    "diet": ["vegetarian"], "allergens": ["gluten", "dairy"], "vegetarian": true, "spice": 0,
-    "mealTypes": ["lunch"], "difficulty": "easy", "time": 10,
+    "id": 15,
+    "name": "Caprese Sandwich",
+    "cuisine": "Italian",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 10,
     "description": "Mozzarella, tomato, and basil pesto on toasted ciabatta."
   },
   {
-    "id": 16, "name": "Tom Yum Soup", "cuisine": "Thai", "taste": ["sour", "spicy", "savory"],
-    "diet": ["gluten-free"], "allergens": ["shrimp"], "vegetarian": false, "spice": 5,
-    "mealTypes": ["dinner", "lunch"], "difficulty": "medium", "time": 30,
+    "id": 16,
+    "name": "Tom Yum Soup",
+    "cuisine": "Thai",
+    "taste": [
+      "sour",
+      "spicy",
+      "savory"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "shrimp"
+    ],
+    "vegetarian": false,
+    "spice": 5,
+    "mealTypes": [
+      "dinner",
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 30,
     "description": "Hot-and-sour lemongrass soup with shrimp and mushrooms."
   },
   {
-    "id": 17, "name": "Veggie Breakfast Burrito", "cuisine": "Mexican", "taste": ["savory"],
-    "diet": ["vegetarian"], "allergens": ["gluten", "egg", "dairy"], "vegetarian": true, "spice": 1,
-    "mealTypes": ["breakfast"], "difficulty": "easy", "time": 20,
+    "id": 17,
+    "name": "Veggie Breakfast Burrito",
+    "cuisine": "Mexican",
+    "taste": [
+      "savory"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "egg",
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 1,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 20,
     "description": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla."
   },
   {
-    "id": 18, "name": "Tofu Buddha Bowl", "cuisine": "Fusion", "taste": ["savory", "fresh"],
-    "diet": ["vegetarian", "vegan", "gluten-free"], "allergens": ["soy"], "vegetarian": true, "spice": 1,
-    "mealTypes": ["lunch", "dinner"], "difficulty": "easy", "time": 25,
+    "id": 18,
+    "name": "Tofu Buddha Bowl",
+    "cuisine": "Fusion",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "vegetarian": true,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 25,
     "description": "Crispy tofu over quinoa with roasted veggies and tahini drizzle."
+  },
+  {
+    "id": 19,
+    "name": "Bibimbap",
+    "cuisine": "Korean",
+    "taste": [
+      "savory",
+      "spicy",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "egg",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 35,
+    "description": "Mixed rice bowl with seasoned vegetables, egg, and gochujang sauce."
+  },
+  {
+    "id": 20,
+    "name": "Kimchi Jjigae",
+    "cuisine": "Korean",
+    "taste": [
+      "spicy",
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "soy",
+      "fish"
+    ],
+    "vegetarian": false,
+    "spice": 4,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "description": "Pungent kimchi stew with tofu and pork, bubbling hot."
+  },
+  {
+    "id": 21,
+    "name": "Pho Bo",
+    "cuisine": "Vietnamese",
+    "taste": [
+      "savory",
+      "umami",
+      "fresh"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "fish",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "breakfast",
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 50,
+    "description": "Fragrant beef noodle soup with star anise broth and fresh herbs."
+  },
+  {
+    "id": 22,
+    "name": "Banh Mi",
+    "cuisine": "Vietnamese",
+    "taste": [
+      "savory",
+      "spicy"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "egg",
+      "fish"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 15,
+    "description": "Crispy baguette with pickled vegetables, cilantro, and grilled pork."
+  },
+  {
+    "id": 23,
+    "name": "Nasi Lemak",
+    "cuisine": "Malaysian",
+    "taste": [
+      "savory",
+      "spicy"
+    ],
+    "diet": [],
+    "allergens": [
+      "peanuts",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 3,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 40,
+    "description": "Coconut rice with sambal, fried anchovies, peanuts, and egg."
+  },
+  {
+    "id": 24,
+    "name": "Laksa",
+    "cuisine": "Malaysian",
+    "taste": [
+      "spicy",
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "shrimp",
+      "fish",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 4,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 45,
+    "description": "Creamy curry noodle soup with prawns and fresh herbs."
+  },
+  {
+    "id": 25,
+    "name": "Nasi Goreng",
+    "cuisine": "Indonesian",
+    "taste": [
+      "savory",
+      "spicy",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "egg",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "breakfast",
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 20,
+    "description": "Sweet-spicy fried rice with kecap manis, egg, and krupuk."
+  },
+  {
+    "id": 26,
+    "name": "Gado Gado",
+    "cuisine": "Indonesian",
+    "taste": [
+      "savory",
+      "sweet"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "peanuts",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 1,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "description": "Blanched vegetables and egg in a rich peanut sauce."
+  },
+  {
+    "id": 27,
+    "name": "Hainanese Chicken Rice",
+    "cuisine": "Singaporean",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "soy",
+      "sesame"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 55,
+    "description": "Poached chicken with silky rice, ginger-scallion sauce, and broth."
+  },
+  {
+    "id": 28,
+    "name": "Char Kway Teow",
+    "cuisine": "Singaporean",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "egg",
+      "fish",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 25,
+    "description": "Wok-charred flat noodles with prawns, egg, and sweet soy."
+  },
+  {
+    "id": 29,
+    "name": "Chicken Adobo",
+    "cuisine": "Filipino",
+    "taste": [
+      "savory",
+      "sour"
+    ],
+    "diet": [],
+    "allergens": [
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 45,
+    "description": "Chicken braised in vinegar, soy, and garlic until tender."
+  },
+  {
+    "id": 30,
+    "name": "Pancit Bihon",
+    "cuisine": "Filipino",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "fish",
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "description": "Stir-fried rice noodles with vegetables and calamansi."
+  },
+  {
+    "id": 31,
+    "name": "Beef Noodle Soup",
+    "cuisine": "Taiwanese",
+    "taste": [
+      "savory",
+      "umami",
+      "spicy"
+    ],
+    "diet": [],
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 60,
+    "description": "Slow-braised beef in five-spice broth over chewy noodles."
+  },
+  {
+    "id": 32,
+    "name": "Bubble Tea & Popcorn Chicken",
+    "cuisine": "Taiwanese",
+    "taste": [
+      "sweet",
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "dessert"
+    ],
+    "difficulty": "easy",
+    "time": 20,
+    "description": "Classic milk tea with tapioca pearls alongside crispy snack chicken."
+  },
+  {
+    "id": 33,
+    "name": "Char Siu Rice",
+    "cuisine": "Hong Kong",
+    "taste": [
+      "sweet",
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "soy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 50,
+    "description": "Barbecue-glazed pork over rice with chili-oil greens."
+  },
+  {
+    "id": 34,
+    "name": "Dim Sum Selection",
+    "cuisine": "Hong Kong",
+    "taste": [
+      "umami",
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "shrimp",
+      "soy",
+      "sesame"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "hard",
+    "time": 60,
+    "description": "Har gow, siu mai, and dumplings in bamboo steamers."
+  },
+  {
+    "id": 35,
+    "name": "Chicken Doner Kebab",
+    "cuisine": "Turkish",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "egg-free"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 35,
+    "description": "Marinated rotisserie chicken in flatbread with garlic yogurt."
+  },
+  {
+    "id": 36,
+    "name": "Baklava",
+    "cuisine": "Turkish",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "dairy",
+      "sesame"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dessert"
+    ],
+    "difficulty": "hard",
+    "time": 70,
+    "description": "Layers of filo, pistachio, and honey syrup."
+  },
+  {
+    "id": 37,
+    "name": "Beef Burger",
+    "cuisine": "Western",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 25,
+    "description": "Juicy flame-grilled patty with cheese, lettuce, and fries."
+  },
+  {
+    "id": 38,
+    "name": "Creamy Mushroom Pasta",
+    "cuisine": "Western",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 25,
+    "description": "Fettuccine in garlic cream sauce with sautéed mushrooms."
+  },
+  {
+    "id": 39,
+    "name": "Coq au Vin",
+    "cuisine": "French",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "egg-free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 90,
+    "description": "Chicken braised in red wine with mushrooms and pearl onions."
+  },
+  {
+    "id": 40,
+    "name": "Creme Brulee",
+    "cuisine": "French",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dessert"
+    ],
+    "difficulty": "medium",
+    "time": 45,
+    "description": "Silky vanilla custard under a torched caramel crust."
+  },
+  {
+    "id": 41,
+    "name": "Fish and Chips",
+    "cuisine": "British",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "fish",
+      "gluten"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 35,
+    "description": "Beer-battered cod with thick chips and mushy peas."
+  },
+  {
+    "id": 42,
+    "name": "Shepherd's Pie",
+    "cuisine": "British",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 60,
+    "description": "Minced lamb in rich gravy under golden mashed potato."
+  },
+  {
+    "id": 43,
+    "name": "Paella Valenciana",
+    "cuisine": "Spanish",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "shellfish"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 70,
+    "description": "Saffron rice with chicken, rabbit, and shellfish socarrat."
+  },
+  {
+    "id": 44,
+    "name": "Tortilla Espanola",
+    "cuisine": "Spanish",
+    "taste": [
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "description": "Thick omelette of potatoes and onions, served in wedges."
+  },
+  {
+    "id": 45,
+    "name": "Pork Schnitzel",
+    "cuisine": "German",
+    "taste": [
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 30,
+    "description": "Pounded pork cutlet in crispy breadcrumbs with lemon."
+  },
+  {
+    "id": 46,
+    "name": "Pretzel & Obatzde",
+    "cuisine": "German",
+    "taste": [
+      "savory"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 25,
+    "description": "Soft Bavarian pretzel with spiced cheese spread."
+  },
+  {
+    "id": 47,
+    "name": "Grilled Halloumi Bowl",
+    "cuisine": "Mediterranean",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 20,
+    "description": "Seared halloumi with olives, tomato, and lemon oil."
+  },
+  {
+    "id": 48,
+    "name": "Ratatouille",
+    "cuisine": "Mediterranean",
+    "taste": [
+      "fresh",
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 50,
+    "description": "Layered summer vegetables braised in tomato and olive oil."
+  },
+  {
+    "id": 49,
+    "name": "Bacalhau a Bras",
+    "cuisine": "Portuguese",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "fish",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 40,
+    "description": "Shredded salt cod with crispy potato matchsticks and egg."
+  },
+  {
+    "id": 50,
+    "name": "Pastel de Nata",
+    "cuisine": "Portuguese",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dessert",
+      "breakfast"
+    ],
+    "difficulty": "hard",
+    "time": 60,
+    "description": "Custard tarts with blistered caramel tops and cinnamon."
+  },
+  {
+    "id": 51,
+    "name": "Tabbouleh & Falafel",
+    "cuisine": "Lebanese",
+    "taste": [
+      "fresh",
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "description": "Parsley-bulgur salad with crisp herb falafel."
+  },
+  {
+    "id": 52,
+    "name": "Shish Tawook",
+    "cuisine": "Lebanese",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 35,
+    "description": "Yogurt-marinated chicken skewers with garlic sauce."
+  },
+  {
+    "id": 53,
+    "name": "Ghormeh Sabzi",
+    "cuisine": "Persian (Iranian)",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 90,
+    "description": "Herb stew with lamb, kidney beans, and dried lime."
+  },
+  {
+    "id": 54,
+    "name": "Jeweled Rice",
+    "cuisine": "Persian (Iranian)",
+    "taste": [
+      "sweet",
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 55,
+    "description": "Saffron rice topped with barberries, pistachio, and orange zest."
+  },
+  {
+    "id": 55,
+    "name": "Chicken Tagine",
+    "cuisine": "Moroccan",
+    "taste": [
+      "savory",
+      "sweet"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 65,
+    "description": "Slow-cooked chicken with preserved lemon, olives, and spices."
+  },
+  {
+    "id": 56,
+    "name": "Couscous Royale",
+    "cuisine": "Moroccan",
+    "taste": [
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 55,
+    "description": "Steamed couscous with vegetables and braised meat."
+  },
+  {
+    "id": 57,
+    "name": "Doro Wat",
+    "cuisine": "Ethiopian",
+    "taste": [
+      "spicy",
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 4,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 75,
+    "description": "Berbere-spiced chicken stew with egg, served on injera."
+  },
+  {
+    "id": 58,
+    "name": "Misir Wat",
+    "cuisine": "Ethiopian",
+    "taste": [
+      "spicy",
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 3,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 45,
+    "description": "Red lentils simmered in berbere and garlic on injera."
+  },
+  {
+    "id": 59,
+    "name": "Feijoada",
+    "cuisine": "Brazilian",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "hard",
+    "time": 120,
+    "description": "Black bean stew with pork, rice, and orange slices."
+  },
+  {
+    "id": 60,
+    "name": "Pao de Queijo",
+    "cuisine": "Brazilian",
+    "taste": [
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 25,
+    "description": "Chewy cassava cheese bread, best warm from the oven."
+  },
+  {
+    "id": 61,
+    "name": "Jerk Chicken",
+    "cuisine": "Caribbean",
+    "taste": [
+      "spicy",
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 5,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 55,
+    "description": "Allspice-and-scotch-bonnet grilled chicken with rice and peas."
+  },
+  {
+    "id": 62,
+    "name": "Rice and Peas",
+    "cuisine": "Caribbean",
+    "taste": [
+      "savory",
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "easy",
+    "time": 40,
+    "description": "Coconut rice with kidney beans, thyme, and scallion."
+  },
+  {
+    "id": 63,
+    "name": "Avocado Smash Toast",
+    "cuisine": "Australian",
+    "taste": [
+      "fresh",
+      "savory"
+    ],
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "breakfast"
+    ],
+    "difficulty": "easy",
+    "time": 15,
+    "description": "Sourdough with smashed avo, feta, lemon, and chili flakes."
+  },
+  {
+    "id": 64,
+    "name": "Lamingtons",
+    "cuisine": "Australian",
+    "taste": [
+      "sweet"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy",
+      "egg"
+    ],
+    "vegetarian": true,
+    "spice": 0,
+    "mealTypes": [
+      "dessert"
+    ],
+    "difficulty": "easy",
+    "time": 40,
+    "description": "Sponge cubes coated in chocolate and desiccated coconut."
+  },
+  {
+    "id": 65,
+    "name": "Jollof Rice",
+    "cuisine": "African",
+    "taste": [
+      "spicy",
+      "savory",
+      "umami"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan",
+      "gluten-free"
+    ],
+    "allergens": [],
+    "vegetarian": true,
+    "spice": 3,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 50,
+    "description": "One-pot tomato rice, smoky and rich, West African style."
+  },
+  {
+    "id": 66,
+    "name": "Bobotie",
+    "cuisine": "African",
+    "taste": [
+      "savory",
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [
+      "egg",
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 2,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 60,
+    "description": "Cape Malay spiced minced meat bake with custard topping."
   }
 ]
