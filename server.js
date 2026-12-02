@@ -15,6 +15,7 @@ const WEIGHTS = {
   diet: 25,
   spice: 15,
   mealType: 5,
+  category: 20,
 };
 
 function scoreDish(dish, prefs) {
@@ -61,6 +62,12 @@ function scoreDish(dish, prefs) {
   // Meal type (breakfast, lunch, dinner, dessert)
   if (prefs.mealType && dish.mealTypes?.includes(prefs.mealType)) {
     score += WEIGHTS.mealType;
+  }
+
+  // Food categories (Fast Food, Seafood, BBQ / Grill, ...) — overlap based
+  if (prefs.categories?.length) {
+    const hit = (dish.categories || []).filter((c) => prefs.categories.includes(c)).length;
+    score += (hit / prefs.categories.length) * WEIGHTS.category;
   }
 
   return score;

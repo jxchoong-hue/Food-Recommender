@@ -20,7 +20,8 @@
     ],
     "difficulty": "medium",
     "time": 30,
-    "description": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts."
+    "description": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts.",
+    "categories": []
   },
   {
     "id": 2,
@@ -45,7 +46,10 @@
     ],
     "difficulty": "easy",
     "time": 40,
-    "description": "Classic pizza with tomato, mozzarella, and fresh basil."
+    "description": "Classic pizza with tomato, mozzarella, and fresh basil.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 3,
@@ -70,7 +74,10 @@
     ],
     "difficulty": "hard",
     "time": 60,
-    "description": "Assorted nigiri and rolls with fresh fish and vinegared rice."
+    "description": "Assorted nigiri and rolls with fresh fish and vinegared rice.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 4,
@@ -94,7 +101,8 @@
     ],
     "difficulty": "medium",
     "time": 50,
-    "description": "Grilled chicken in a creamy spiced tomato sauce."
+    "description": "Grilled chicken in a creamy spiced tomato sauce.",
+    "categories": []
   },
   {
     "id": 5,
@@ -120,7 +128,11 @@
     ],
     "difficulty": "easy",
     "time": 20,
-    "description": "Crisp seasonal vegetables tossed in a garlic-ginger soy glaze."
+    "description": "Crisp seasonal vegetables tossed in a garlic-ginger soy glaze.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 6,
@@ -142,7 +154,10 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Seasoned ground beef in corn tortillas with salsa and lime."
+    "description": "Seasoned ground beef in corn tortillas with salsa and lime.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 7,
@@ -167,7 +182,10 @@
     ],
     "difficulty": "easy",
     "time": 15,
-    "description": "Cucumber, tomato, olives, and feta in olive oil and lemon."
+    "description": "Cucumber, tomato, olives, and feta in olive oil and lemon.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 8,
@@ -191,7 +209,10 @@
     ],
     "difficulty": "easy",
     "time": 15,
-    "description": "Brioche soaked in cinnamon custard, griddled golden, with syrup."
+    "description": "Brioche soaked in cinnamon custard, griddled golden, with syrup.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 9,
@@ -214,7 +235,8 @@
     ],
     "difficulty": "hard",
     "time": 90,
-    "description": "Rich tonkotsu broth with noodles, chashu pork, and soft egg."
+    "description": "Rich tonkotsu broth with noodles, chashu pork, and soft egg.",
+    "categories": []
   },
   {
     "id": 10,
@@ -236,7 +258,11 @@
     ],
     "difficulty": "easy",
     "time": 35,
-    "description": "Coconut sticky rice with ripe mango and toasted sesame."
+    "description": "Coconut sticky rice with ripe mango and toasted sesame.",
+    "categories": [
+      "Vegan",
+      "Vegetarian"
+    ]
   },
   {
     "id": 11,
@@ -262,7 +288,11 @@
     ],
     "difficulty": "easy",
     "time": 10,
-    "description": "Creamy chickpea hummus with warm pita, olive oil, and paprika."
+    "description": "Creamy chickpea hummus with warm pita, olive oil, and paprika.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 12,
@@ -285,7 +315,8 @@
     ],
     "difficulty": "medium",
     "time": 30,
-    "description": "Pasta tossed with pancetta, egg, pecorino, and black pepper."
+    "description": "Pasta tossed with pancetta, egg, pecorino, and black pepper.",
+    "categories": []
   },
   {
     "id": 13,
@@ -310,7 +341,11 @@
     ],
     "difficulty": "medium",
     "time": 45,
-    "description": "Cucumber, avocado, and pickled radish rolls with sesame."
+    "description": "Cucumber, avocado, and pickled radish rolls with sesame.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 14,
@@ -334,7 +369,8 @@
     ],
     "difficulty": "medium",
     "time": 55,
-    "description": "Tandoori chicken simmered in a silky tomato-butter gravy."
+    "description": "Tandoori chicken simmered in a silky tomato-butter gravy.",
+    "categories": []
   },
   {
     "id": 15,
@@ -358,7 +394,10 @@
     ],
     "difficulty": "easy",
     "time": 10,
-    "description": "Mozzarella, tomato, and basil pesto on toasted ciabatta."
+    "description": "Mozzarella, tomato, and basil pesto on toasted ciabatta.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 16,
@@ -383,7 +422,10 @@
     ],
     "difficulty": "medium",
     "time": 30,
-    "description": "Hot-and-sour lemongrass soup with shrimp and mushrooms."
+    "description": "Hot-and-sour lemongrass soup with shrimp and mushrooms.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 17,
@@ -407,7 +449,10 @@
     ],
     "difficulty": "easy",
     "time": 20,
-    "description": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla."
+    "description": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 18,
@@ -433,7 +478,12 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Crispy tofu over quinoa with roasted veggies and tahini drizzle."
+    "description": "Crispy tofu over quinoa with roasted veggies and tahini drizzle.",
+    "categories": [
+      "Vegetarian",
+      "Vegan",
+      "Fusion"
+    ]
   },
   {
     "id": 19,
@@ -459,7 +509,8 @@
     ],
     "difficulty": "medium",
     "time": 35,
-    "description": "Mixed rice bowl with seasoned vegetables, egg, and gochujang sauce."
+    "description": "Mixed rice bowl with seasoned vegetables, egg, and gochujang sauce.",
+    "categories": []
   },
   {
     "id": 20,
@@ -482,7 +533,8 @@
     ],
     "difficulty": "easy",
     "time": 30,
-    "description": "Pungent kimchi stew with tofu and pork, bubbling hot."
+    "description": "Pungent kimchi stew with tofu and pork, bubbling hot.",
+    "categories": []
   },
   {
     "id": 21,
@@ -508,7 +560,8 @@
     ],
     "difficulty": "medium",
     "time": 50,
-    "description": "Fragrant beef noodle soup with star anise broth and fresh herbs."
+    "description": "Fragrant beef noodle soup with star anise broth and fresh herbs.",
+    "categories": []
   },
   {
     "id": 22,
@@ -531,7 +584,10 @@
     ],
     "difficulty": "easy",
     "time": 15,
-    "description": "Crispy baguette with pickled vegetables, cilantro, and grilled pork."
+    "description": "Crispy baguette with pickled vegetables, cilantro, and grilled pork.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 23,
@@ -553,7 +609,8 @@
     ],
     "difficulty": "easy",
     "time": 40,
-    "description": "Coconut rice with sambal, fried anchovies, peanuts, and egg."
+    "description": "Coconut rice with sambal, fried anchovies, peanuts, and egg.",
+    "categories": []
   },
   {
     "id": 24,
@@ -577,7 +634,10 @@
     ],
     "difficulty": "medium",
     "time": 45,
-    "description": "Creamy curry noodle soup with prawns and fresh herbs."
+    "description": "Creamy curry noodle soup with prawns and fresh herbs.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 25,
@@ -601,7 +661,8 @@
     ],
     "difficulty": "easy",
     "time": 20,
-    "description": "Sweet-spicy fried rice with kecap manis, egg, and krupuk."
+    "description": "Sweet-spicy fried rice with kecap manis, egg, and krupuk.",
+    "categories": []
   },
   {
     "id": 26,
@@ -625,7 +686,10 @@
     ],
     "difficulty": "easy",
     "time": 30,
-    "description": "Blanched vegetables and egg in a rich peanut sauce."
+    "description": "Blanched vegetables and egg in a rich peanut sauce.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 27,
@@ -650,7 +714,8 @@
     ],
     "difficulty": "medium",
     "time": 55,
-    "description": "Poached chicken with silky rice, ginger-scallion sauce, and broth."
+    "description": "Poached chicken with silky rice, ginger-scallion sauce, and broth.",
+    "categories": []
   },
   {
     "id": 28,
@@ -673,7 +738,10 @@
     ],
     "difficulty": "medium",
     "time": 25,
-    "description": "Wok-charred flat noodles with prawns, egg, and sweet soy."
+    "description": "Wok-charred flat noodles with prawns, egg, and sweet soy.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 29,
@@ -694,7 +762,8 @@
     ],
     "difficulty": "easy",
     "time": 45,
-    "description": "Chicken braised in vinegar, soy, and garlic until tender."
+    "description": "Chicken braised in vinegar, soy, and garlic until tender.",
+    "categories": []
   },
   {
     "id": 30,
@@ -716,7 +785,8 @@
     ],
     "difficulty": "easy",
     "time": 30,
-    "description": "Stir-fried rice noodles with vegetables and calamansi."
+    "description": "Stir-fried rice noodles with vegetables and calamansi.",
+    "categories": []
   },
   {
     "id": 31,
@@ -740,7 +810,8 @@
     ],
     "difficulty": "medium",
     "time": 60,
-    "description": "Slow-braised beef in five-spice broth over chewy noodles."
+    "description": "Slow-braised beef in five-spice broth over chewy noodles.",
+    "categories": []
   },
   {
     "id": 32,
@@ -761,7 +832,10 @@
     ],
     "difficulty": "easy",
     "time": 20,
-    "description": "Classic milk tea with tapioca pearls alongside crispy snack chicken."
+    "description": "Classic milk tea with tapioca pearls alongside crispy snack chicken.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 33,
@@ -784,7 +858,10 @@
     ],
     "difficulty": "medium",
     "time": 50,
-    "description": "Barbecue-glazed pork over rice with chili-oil greens."
+    "description": "Barbecue-glazed pork over rice with chili-oil greens.",
+    "categories": [
+      "BBQ / Grill"
+    ]
   },
   {
     "id": 34,
@@ -807,7 +884,10 @@
     ],
     "difficulty": "hard",
     "time": 60,
-    "description": "Har gow, siu mai, and dumplings in bamboo steamers."
+    "description": "Har gow, siu mai, and dumplings in bamboo steamers.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 35,
@@ -831,7 +911,11 @@
     ],
     "difficulty": "medium",
     "time": 35,
-    "description": "Marinated rotisserie chicken in flatbread with garlic yogurt."
+    "description": "Marinated rotisserie chicken in flatbread with garlic yogurt.",
+    "categories": [
+      "Fast Food",
+      "BBQ / Grill"
+    ]
   },
   {
     "id": 36,
@@ -853,7 +937,8 @@
     ],
     "difficulty": "hard",
     "time": 70,
-    "description": "Layers of filo, pistachio, and honey syrup."
+    "description": "Layers of filo, pistachio, and honey syrup.",
+    "categories": []
   },
   {
     "id": 37,
@@ -877,7 +962,10 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Juicy flame-grilled patty with cheese, lettuce, and fries."
+    "description": "Juicy flame-grilled patty with cheese, lettuce, and fries.",
+    "categories": [
+      "Fast Food"
+    ]
   },
   {
     "id": 38,
@@ -902,7 +990,10 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Fettuccine in garlic cream sauce with sautéed mushrooms."
+    "description": "Fettuccine in garlic cream sauce with sautéed mushrooms.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 39,
@@ -925,7 +1016,8 @@
     ],
     "difficulty": "hard",
     "time": 90,
-    "description": "Chicken braised in red wine with mushrooms and pearl onions."
+    "description": "Chicken braised in red wine with mushrooms and pearl onions.",
+    "categories": []
   },
   {
     "id": 40,
@@ -946,7 +1038,8 @@
     ],
     "difficulty": "medium",
     "time": 45,
-    "description": "Silky vanilla custard under a torched caramel crust."
+    "description": "Silky vanilla custard under a torched caramel crust.",
+    "categories": []
   },
   {
     "id": 41,
@@ -969,7 +1062,11 @@
     ],
     "difficulty": "medium",
     "time": 35,
-    "description": "Beer-battered cod with thick chips and mushy peas."
+    "description": "Beer-battered cod with thick chips and mushy peas.",
+    "categories": [
+      "Seafood",
+      "Fast Food"
+    ]
   },
   {
     "id": 42,
@@ -990,7 +1087,8 @@
     ],
     "difficulty": "medium",
     "time": 60,
-    "description": "Minced lamb in rich gravy under golden mashed potato."
+    "description": "Minced lamb in rich gravy under golden mashed potato.",
+    "categories": []
   },
   {
     "id": 43,
@@ -1014,7 +1112,10 @@
     ],
     "difficulty": "hard",
     "time": 70,
-    "description": "Saffron rice with chicken, rabbit, and shellfish socarrat."
+    "description": "Saffron rice with chicken, rabbit, and shellfish socarrat.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 44,
@@ -1037,7 +1138,10 @@
     ],
     "difficulty": "easy",
     "time": 30,
-    "description": "Thick omelette of potatoes and onions, served in wedges."
+    "description": "Thick omelette of potatoes and onions, served in wedges.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 45,
@@ -1058,7 +1162,8 @@
     ],
     "difficulty": "medium",
     "time": 30,
-    "description": "Pounded pork cutlet in crispy breadcrumbs with lemon."
+    "description": "Pounded pork cutlet in crispy breadcrumbs with lemon.",
+    "categories": []
   },
   {
     "id": 46,
@@ -1081,7 +1186,10 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Soft Bavarian pretzel with spiced cheese spread."
+    "description": "Soft Bavarian pretzel with spiced cheese spread.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 47,
@@ -1105,7 +1213,10 @@
     ],
     "difficulty": "easy",
     "time": 20,
-    "description": "Seared halloumi with olives, tomato, and lemon oil."
+    "description": "Seared halloumi with olives, tomato, and lemon oil.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 48,
@@ -1128,7 +1239,11 @@
     ],
     "difficulty": "medium",
     "time": 50,
-    "description": "Layered summer vegetables braised in tomato and olive oil."
+    "description": "Layered summer vegetables braised in tomato and olive oil.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 49,
@@ -1150,7 +1265,10 @@
     ],
     "difficulty": "medium",
     "time": 40,
-    "description": "Shredded salt cod with crispy potato matchsticks and egg."
+    "description": "Shredded salt cod with crispy potato matchsticks and egg.",
+    "categories": [
+      "Seafood"
+    ]
   },
   {
     "id": 50,
@@ -1173,7 +1291,8 @@
     ],
     "difficulty": "hard",
     "time": 60,
-    "description": "Custard tarts with blistered caramel tops and cinnamon."
+    "description": "Custard tarts with blistered caramel tops and cinnamon.",
+    "categories": []
   },
   {
     "id": 51,
@@ -1196,7 +1315,11 @@
     ],
     "difficulty": "easy",
     "time": 30,
-    "description": "Parsley-bulgur salad with crisp herb falafel."
+    "description": "Parsley-bulgur salad with crisp herb falafel.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 52,
@@ -1217,7 +1340,10 @@
     ],
     "difficulty": "easy",
     "time": 35,
-    "description": "Yogurt-marinated chicken skewers with garlic sauce."
+    "description": "Yogurt-marinated chicken skewers with garlic sauce.",
+    "categories": [
+      "BBQ / Grill"
+    ]
   },
   {
     "id": 53,
@@ -1238,7 +1364,8 @@
     ],
     "difficulty": "hard",
     "time": 90,
-    "description": "Herb stew with lamb, kidney beans, and dried lime."
+    "description": "Herb stew with lamb, kidney beans, and dried lime.",
+    "categories": []
   },
   {
     "id": 54,
@@ -1260,7 +1387,10 @@
     ],
     "difficulty": "medium",
     "time": 55,
-    "description": "Saffron rice topped with barberries, pistachio, and orange zest."
+    "description": "Saffron rice topped with barberries, pistachio, and orange zest.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 55,
@@ -1281,7 +1411,8 @@
     ],
     "difficulty": "medium",
     "time": 65,
-    "description": "Slow-cooked chicken with preserved lemon, olives, and spices."
+    "description": "Slow-cooked chicken with preserved lemon, olives, and spices.",
+    "categories": []
   },
   {
     "id": 56,
@@ -1301,7 +1432,8 @@
     ],
     "difficulty": "medium",
     "time": 55,
-    "description": "Steamed couscous with vegetables and braised meat."
+    "description": "Steamed couscous with vegetables and braised meat.",
+    "categories": []
   },
   {
     "id": 57,
@@ -1323,7 +1455,8 @@
     ],
     "difficulty": "medium",
     "time": 75,
-    "description": "Berbere-spiced chicken stew with egg, served on injera."
+    "description": "Berbere-spiced chicken stew with egg, served on injera.",
+    "categories": []
   },
   {
     "id": 58,
@@ -1347,7 +1480,11 @@
     ],
     "difficulty": "easy",
     "time": 45,
-    "description": "Red lentils simmered in berbere and garlic on injera."
+    "description": "Red lentils simmered in berbere and garlic on injera.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 59,
@@ -1369,7 +1506,8 @@
     ],
     "difficulty": "hard",
     "time": 120,
-    "description": "Black bean stew with pork, rice, and orange slices."
+    "description": "Black bean stew with pork, rice, and orange slices.",
+    "categories": []
   },
   {
     "id": 60,
@@ -1393,7 +1531,10 @@
     ],
     "difficulty": "easy",
     "time": 25,
-    "description": "Chewy cassava cheese bread, best warm from the oven."
+    "description": "Chewy cassava cheese bread, best warm from the oven.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 61,
@@ -1415,7 +1556,10 @@
     ],
     "difficulty": "medium",
     "time": 55,
-    "description": "Allspice-and-scotch-bonnet grilled chicken with rice and peas."
+    "description": "Allspice-and-scotch-bonnet grilled chicken with rice and peas.",
+    "categories": [
+      "BBQ / Grill"
+    ]
   },
   {
     "id": 62,
@@ -1438,7 +1582,11 @@
     ],
     "difficulty": "easy",
     "time": 40,
-    "description": "Coconut rice with kidney beans, thyme, and scallion."
+    "description": "Coconut rice with kidney beans, thyme, and scallion.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 63,
@@ -1463,7 +1611,10 @@
     ],
     "difficulty": "easy",
     "time": 15,
-    "description": "Sourdough with smashed avo, feta, lemon, and chili flakes."
+    "description": "Sourdough with smashed avo, feta, lemon, and chili flakes.",
+    "categories": [
+      "Vegetarian"
+    ]
   },
   {
     "id": 64,
@@ -1487,7 +1638,8 @@
     ],
     "difficulty": "easy",
     "time": 40,
-    "description": "Sponge cubes coated in chocolate and desiccated coconut."
+    "description": "Sponge cubes coated in chocolate and desiccated coconut.",
+    "categories": []
   },
   {
     "id": 65,
@@ -1512,7 +1664,11 @@
     ],
     "difficulty": "medium",
     "time": 50,
-    "description": "One-pot tomato rice, smoky and rich, West African style."
+    "description": "One-pot tomato rice, smoky and rich, West African style.",
+    "categories": [
+      "Vegetarian",
+      "Vegan"
+    ]
   },
   {
     "id": 66,
@@ -1534,6 +1690,209 @@
     ],
     "difficulty": "medium",
     "time": 60,
-    "description": "Cape Malay spiced minced meat bake with custard topping."
+    "description": "Cape Malay spiced minced meat bake with custard topping.",
+    "categories": []
+  },
+  {
+    "id": 67,
+    "name": "Ribeye Steak",
+    "cuisine": "Western",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 30,
+    "categories": [
+      "Steakhouse",
+      "BBQ / Grill"
+    ],
+    "description": "Flame-grilled ribeye with charred crust and garlic butter."
+  },
+  {
+    "id": 68,
+    "name": "Chicken Chop",
+    "cuisine": "Western",
+    "taste": [
+      "savory"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 30,
+    "categories": [
+      "Steakhouse"
+    ],
+    "description": "Pan-seared chicken chop with mushroom sauce and fries."
+  },
+  {
+    "id": 69,
+    "name": "Grilled Salmon Steak",
+    "cuisine": "Fusion",
+    "taste": [
+      "savory",
+      "umami",
+      "fresh"
+    ],
+    "diet": [
+      "gluten-free"
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 25,
+    "categories": [
+      "Seafood",
+      "BBQ / Grill",
+      "Steakhouse",
+      "Fusion"
+    ],
+    "description": "Char-grilled salmon with lemon herb drizzle and greens."
+  },
+  {
+    "id": 70,
+    "name": "BBQ Mixed Grill Platter",
+    "cuisine": "BBQ / Grill",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "medium",
+    "time": 50,
+    "categories": [
+      "BBQ / Grill",
+      "Steakhouse"
+    ],
+    "description": "Smoky platter of grilled meats and vegetables over charcoal."
+  },
+  {
+    "id": 71,
+    "name": "Shabu-Shabu Buffet",
+    "cuisine": "Japanese",
+    "taste": [
+      "savory",
+      "umami",
+      "fresh"
+    ],
+    "diet": [],
+    "allergens": [
+      "soy",
+      "fish"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 60,
+    "categories": [
+      "Buffet"
+    ],
+    "description": "Hotpot buffet with paper-thin beef, vegetables, and dipping sauces."
+  },
+  {
+    "id": 72,
+    "name": "International Buffet Dinner",
+    "cuisine": "Fusion",
+    "taste": [
+      "savory",
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 90,
+    "categories": [
+      "Buffet",
+      "Fusion"
+    ],
+    "description": "All-you-can-eat spread of live stations, seafood, and desserts."
+  },
+  {
+    "id": 73,
+    "name": "Crispy Fried Chicken",
+    "cuisine": "American",
+    "taste": [
+      "savory",
+      "umami"
+    ],
+    "diet": [],
+    "allergens": [
+      "gluten",
+      "egg"
+    ],
+    "vegetarian": false,
+    "spice": 1,
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "difficulty": "easy",
+    "time": 35,
+    "categories": [
+      "Fast Food"
+    ],
+    "description": "Golden buttermilk-brined fried chicken with crunchy crust."
+  },
+  {
+    "id": 74,
+    "name": "Lobster Roll",
+    "cuisine": "American",
+    "taste": [
+      "savory",
+      "sweet"
+    ],
+    "diet": [],
+    "allergens": [
+      "shellfish",
+      "gluten",
+      "dairy"
+    ],
+    "vegetarian": false,
+    "spice": 0,
+    "mealTypes": [
+      "lunch"
+    ],
+    "difficulty": "medium",
+    "time": 30,
+    "categories": [
+      "Seafood",
+      "Fast Food"
+    ],
+    "description": "Buttered brioche piled with chilled lobster salad."
   }
 ]
