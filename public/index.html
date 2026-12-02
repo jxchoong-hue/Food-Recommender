@@ -73,7 +73,14 @@
       display: flex; gap: 16px; padding: 16px; border-radius: 14px;
       border: 1px solid #eee; margin-bottom: 12px; align-items: flex-start;
     }
-    .dish .emoji { font-size: 2.2rem; }
+    .dish .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
+    .dish .thumb {
+      width: 86px; height: 86px; border-radius: 14px; background: #fafafa;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; overflow: hidden; flex-shrink: 0;
+      border: 1px solid #eee;
+    }
+    .dish .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .dish h3 { color: #ff6b95; font-size: 1.15rem; }
     .dish .meta { color: #777; font-size: .88rem; margin-top: 4px; }
     .dish .desc { color: #444; margin-top: 6px; font-size: .95rem; }
@@ -345,14 +352,15 @@
       box.innerHTML = '';
       recs.forEach((d, i) => {
         const pct = Math.max(50, Math.min(99, Math.round(50 + d.score)));
-        const catEmoji = (d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '';
+        const catEmoji = (d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️';
         const div = document.createElement('div');
         div.className = 'dish';
         div.dataset.cuisine = d.cuisine;
         div.innerHTML = `
           <div class="rank">#${i + 1}</div>
+          <div class="thumb">${catEmoji}</div>
           <div style="flex:1">
-            <h3>${catEmoji ? catEmoji + ' ' : ''}${d.name}</h3>
+            <h3>${d.name}</h3>
             <div class="meta">${d.cuisine} · ${d.time} min · ${d.difficulty} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
             <div class="desc">${d.description}</div>
             <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
@@ -360,7 +368,29 @@
           </div>
           <div class="match ${pct >= 85 ? 'high' : ''}">${pct}% match</div>`;
         box.appendChild(div);
+        attachPhoto(div.querySelector('.thumb'), d);
       });
+    }
+
+    // ---- Dish photos from Wikipedia (free images, CORS-friendly REST API) ----
+    // Each dish carries a `wiki` article title in dishes.json; falls back to emoji.
+    async function attachPhoto(thumb, dish) {
+      if (!dish.wiki) return; // keep emoji fallback
+      try {
+        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(dish.wiki)}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.thumbnail?.source) applyPhoto(thumb, j.thumbnail?.source, dish.name);
+        }
+      } catch (e) { /* keep emoji fallback */ }
+    }
+
+    function applyPhoto(thumb, url, alt) {
+      const img = new Image();
+      img.onload = () => { thumb.innerHTML = ''; thumb.appendChild(img); };
+      img.onerror = () => { /* keep emoji fallback */ };
+      img.alt = alt;
+      img.src = url;
     }
 
     // ---- Restaurant suggestions via OpenStreetMap Overpass ----

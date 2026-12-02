@@ -21,7 +21,8 @@
     "difficulty": "medium",
     "time": 30,
     "description": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts.",
-    "categories": []
+    "categories": [],
+    "wiki": "Pad thai"
   },
   {
     "id": 2,
@@ -49,7 +50,8 @@
     "description": "Classic pizza with tomato, mozzarella, and fresh basil.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "Pizza margherita"
   },
   {
     "id": 3,
@@ -77,7 +79,8 @@
     "description": "Assorted nigiri and rolls with fresh fish and vinegared rice.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Sushi"
   },
   {
     "id": 4,
@@ -102,7 +105,8 @@
     "difficulty": "medium",
     "time": 50,
     "description": "Grilled chicken in a creamy spiced tomato sauce.",
-    "categories": []
+    "categories": [],
+    "wiki": "Chicken tikka masala"
   },
   {
     "id": 5,
@@ -132,7 +136,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Stir frying"
   },
   {
     "id": 6,
@@ -157,7 +162,8 @@
     "description": "Seasoned ground beef in corn tortillas with salsa and lime.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "Taco"
   },
   {
     "id": 7,
@@ -185,7 +191,8 @@
     "description": "Cucumber, tomato, olives, and feta in olive oil and lemon.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Greek salad"
   },
   {
     "id": 8,
@@ -212,7 +219,8 @@
     "description": "Brioche soaked in cinnamon custard, griddled golden, with syrup.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "French toast"
   },
   {
     "id": 9,
@@ -236,7 +244,8 @@
     "difficulty": "hard",
     "time": 90,
     "description": "Rich tonkotsu broth with noodles, chashu pork, and soft egg.",
-    "categories": []
+    "categories": [],
+    "wiki": "Ramen"
   },
   {
     "id": 10,
@@ -262,7 +271,8 @@
     "categories": [
       "Vegan",
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Mango sticky rice"
   },
   {
     "id": 11,
@@ -292,7 +302,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Hummus"
   },
   {
     "id": 12,
@@ -316,7 +327,8 @@
     "difficulty": "medium",
     "time": 30,
     "description": "Pasta tossed with pancetta, egg, pecorino, and black pepper.",
-    "categories": []
+    "categories": [],
+    "wiki": "Carbonara"
   },
   {
     "id": 13,
@@ -345,7 +357,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Sushi"
   },
   {
     "id": 14,
@@ -370,7 +383,8 @@
     "difficulty": "medium",
     "time": 55,
     "description": "Tandoori chicken simmered in a silky tomato-butter gravy.",
-    "categories": []
+    "categories": [],
+    "wiki": "Butter chicken"
   },
   {
     "id": 15,
@@ -397,7 +411,8 @@
     "description": "Mozzarella, tomato, and basil pesto on toasted ciabatta.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Caprese salad"
   },
   {
     "id": 16,
@@ -425,7 +440,8 @@
     "description": "Hot-and-sour lemongrass soup with shrimp and mushrooms.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Tom yum"
   },
   {
     "id": 17,
@@ -452,7 +468,8 @@
     "description": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Breakfast burrito"
   },
   {
     "id": 18,
@@ -483,7 +500,8 @@
       "Vegetarian",
       "Vegan",
       "Fusion"
-    ]
+    ],
+    "wiki": "Buddha bowl"
   },
   {
     "id": 19,
@@ -510,7 +528,8 @@
     "difficulty": "medium",
     "time": 35,
     "description": "Mixed rice bowl with seasoned vegetables, egg, and gochujang sauce.",
-    "categories": []
+    "categories": [],
+    "wiki": "Bibimbap"
   },
   {
     "id": 20,
@@ -534,7 +553,8 @@
     "difficulty": "easy",
     "time": 30,
     "description": "Pungent kimchi stew with tofu and pork, bubbling hot.",
-    "categories": []
+    "categories": [],
+    "wiki": "Kimchi-jjigae"
   },
   {
     "id": 21,
@@ -561,7 +581,8 @@
     "difficulty": "medium",
     "time": 50,
     "description": "Fragrant beef noodle soup with star anise broth and fresh herbs.",
-    "categories": []
+    "categories": [],
+    "wiki": "Pho"
   },
   {
     "id": 22,
@@ -587,7 +608,8 @@
     "description": "Crispy baguette with pickled vegetables, cilantro, and grilled pork.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "Bánh mì"
   },
   {
     "id": 23,
@@ -610,7 +632,8 @@
     "difficulty": "easy",
     "time": 40,
     "description": "Coconut rice with sambal, fried anchovies, peanuts, and egg.",
-    "categories": []
+    "categories": [],
+    "wiki": "Nasi lemak"
   },
   {
     "id": 24,
@@ -637,7 +660,8 @@
     "description": "Creamy curry noodle soup with prawns and fresh herbs.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Laksa"
   },
   {
     "id": 25,
@@ -662,7 +686,8 @@
     "difficulty": "easy",
     "time": 20,
     "description": "Sweet-spicy fried rice with kecap manis, egg, and krupuk.",
-    "categories": []
+    "categories": [],
+    "wiki": "Nasi goreng"
   },
   {
     "id": 26,
@@ -689,7 +714,8 @@
     "description": "Blanched vegetables and egg in a rich peanut sauce.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Gado-gado"
   },
   {
     "id": 27,
@@ -715,7 +741,8 @@
     "difficulty": "medium",
     "time": 55,
     "description": "Poached chicken with silky rice, ginger-scallion sauce, and broth.",
-    "categories": []
+    "categories": [],
+    "wiki": "Hainanese chicken rice"
   },
   {
     "id": 28,
@@ -741,7 +768,8 @@
     "description": "Wok-charred flat noodles with prawns, egg, and sweet soy.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Char kway teow"
   },
   {
     "id": 29,
@@ -763,7 +791,8 @@
     "difficulty": "easy",
     "time": 45,
     "description": "Chicken braised in vinegar, soy, and garlic until tender.",
-    "categories": []
+    "categories": [],
+    "wiki": "Adobo"
   },
   {
     "id": 30,
@@ -786,7 +815,8 @@
     "difficulty": "easy",
     "time": 30,
     "description": "Stir-fried rice noodles with vegetables and calamansi.",
-    "categories": []
+    "categories": [],
+    "wiki": "Pancit"
   },
   {
     "id": 31,
@@ -811,7 +841,8 @@
     "difficulty": "medium",
     "time": 60,
     "description": "Slow-braised beef in five-spice broth over chewy noodles.",
-    "categories": []
+    "categories": [],
+    "wiki": "Beef noodle soup"
   },
   {
     "id": 32,
@@ -835,7 +866,8 @@
     "description": "Classic milk tea with tapioca pearls alongside crispy snack chicken.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "Bubble tea"
   },
   {
     "id": 33,
@@ -861,7 +893,8 @@
     "description": "Barbecue-glazed pork over rice with chili-oil greens.",
     "categories": [
       "BBQ / Grill"
-    ]
+    ],
+    "wiki": "Char siu"
   },
   {
     "id": 34,
@@ -887,7 +920,8 @@
     "description": "Har gow, siu mai, and dumplings in bamboo steamers.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Dim sum"
   },
   {
     "id": 35,
@@ -915,7 +949,8 @@
     "categories": [
       "Fast Food",
       "BBQ / Grill"
-    ]
+    ],
+    "wiki": "Döner kebab"
   },
   {
     "id": 36,
@@ -938,7 +973,8 @@
     "difficulty": "hard",
     "time": 70,
     "description": "Layers of filo, pistachio, and honey syrup.",
-    "categories": []
+    "categories": [],
+    "wiki": "Baklava"
   },
   {
     "id": 37,
@@ -965,7 +1001,8 @@
     "description": "Juicy flame-grilled patty with cheese, lettuce, and fries.",
     "categories": [
       "Fast Food"
-    ]
+    ],
+    "wiki": "Hamburger"
   },
   {
     "id": 38,
@@ -993,7 +1030,8 @@
     "description": "Fettuccine in garlic cream sauce with sautéed mushrooms.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Fettuccine Alfredo"
   },
   {
     "id": 39,
@@ -1017,7 +1055,8 @@
     "difficulty": "hard",
     "time": 90,
     "description": "Chicken braised in red wine with mushrooms and pearl onions.",
-    "categories": []
+    "categories": [],
+    "wiki": "Coq au vin"
   },
   {
     "id": 40,
@@ -1039,7 +1078,8 @@
     "difficulty": "medium",
     "time": 45,
     "description": "Silky vanilla custard under a torched caramel crust.",
-    "categories": []
+    "categories": [],
+    "wiki": "Crème brûlée"
   },
   {
     "id": 41,
@@ -1066,7 +1106,8 @@
     "categories": [
       "Seafood",
       "Fast Food"
-    ]
+    ],
+    "wiki": "Fish and chips"
   },
   {
     "id": 42,
@@ -1088,7 +1129,8 @@
     "difficulty": "medium",
     "time": 60,
     "description": "Minced lamb in rich gravy under golden mashed potato.",
-    "categories": []
+    "categories": [],
+    "wiki": "Cottage pie"
   },
   {
     "id": 43,
@@ -1115,7 +1157,8 @@
     "description": "Saffron rice with chicken, rabbit, and shellfish socarrat.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Paella"
   },
   {
     "id": 44,
@@ -1141,7 +1184,8 @@
     "description": "Thick omelette of potatoes and onions, served in wedges.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Spanish omelette"
   },
   {
     "id": 45,
@@ -1163,7 +1207,8 @@
     "difficulty": "medium",
     "time": 30,
     "description": "Pounded pork cutlet in crispy breadcrumbs with lemon.",
-    "categories": []
+    "categories": [],
+    "wiki": "Schnitzel"
   },
   {
     "id": 46,
@@ -1189,7 +1234,8 @@
     "description": "Soft Bavarian pretzel with spiced cheese spread.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Brezel"
   },
   {
     "id": 47,
@@ -1216,7 +1262,8 @@
     "description": "Seared halloumi with olives, tomato, and lemon oil.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Halloumi"
   },
   {
     "id": 48,
@@ -1243,7 +1290,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Ratatouille"
   },
   {
     "id": 49,
@@ -1268,7 +1316,8 @@
     "description": "Shredded salt cod with crispy potato matchsticks and egg.",
     "categories": [
       "Seafood"
-    ]
+    ],
+    "wiki": "Bacalhau à Brás"
   },
   {
     "id": 50,
@@ -1292,7 +1341,8 @@
     "difficulty": "hard",
     "time": 60,
     "description": "Custard tarts with blistered caramel tops and cinnamon.",
-    "categories": []
+    "categories": [],
+    "wiki": "Pastel de nata"
   },
   {
     "id": 51,
@@ -1319,7 +1369,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Falafel"
   },
   {
     "id": 52,
@@ -1343,7 +1394,8 @@
     "description": "Yogurt-marinated chicken skewers with garlic sauce.",
     "categories": [
       "BBQ / Grill"
-    ]
+    ],
+    "wiki": "Shish taouk"
   },
   {
     "id": 53,
@@ -1365,7 +1417,8 @@
     "difficulty": "hard",
     "time": 90,
     "description": "Herb stew with lamb, kidney beans, and dried lime.",
-    "categories": []
+    "categories": [],
+    "wiki": "Ghormeh sabzi"
   },
   {
     "id": 54,
@@ -1390,7 +1443,8 @@
     "description": "Saffron rice topped with barberries, pistachio, and orange zest.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Jujeh kabab"
   },
   {
     "id": 55,
@@ -1412,7 +1466,8 @@
     "difficulty": "medium",
     "time": 65,
     "description": "Slow-cooked chicken with preserved lemon, olives, and spices.",
-    "categories": []
+    "categories": [],
+    "wiki": "Tagine"
   },
   {
     "id": 56,
@@ -1433,7 +1488,8 @@
     "difficulty": "medium",
     "time": 55,
     "description": "Steamed couscous with vegetables and braised meat.",
-    "categories": []
+    "categories": [],
+    "wiki": "Couscous"
   },
   {
     "id": 57,
@@ -1456,7 +1512,8 @@
     "difficulty": "medium",
     "time": 75,
     "description": "Berbere-spiced chicken stew with egg, served on injera.",
-    "categories": []
+    "categories": [],
+    "wiki": "Doro wat"
   },
   {
     "id": 58,
@@ -1484,7 +1541,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Wat (food)"
   },
   {
     "id": 59,
@@ -1507,7 +1565,8 @@
     "difficulty": "hard",
     "time": 120,
     "description": "Black bean stew with pork, rice, and orange slices.",
-    "categories": []
+    "categories": [],
+    "wiki": "Feijoada"
   },
   {
     "id": 60,
@@ -1534,7 +1593,8 @@
     "description": "Chewy cassava cheese bread, best warm from the oven.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Pão de queijo"
   },
   {
     "id": 61,
@@ -1559,7 +1619,8 @@
     "description": "Allspice-and-scotch-bonnet grilled chicken with rice and peas.",
     "categories": [
       "BBQ / Grill"
-    ]
+    ],
+    "wiki": "Jerk chicken"
   },
   {
     "id": 62,
@@ -1586,7 +1647,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Rice and peas"
   },
   {
     "id": 63,
@@ -1614,7 +1676,8 @@
     "description": "Sourdough with smashed avo, feta, lemon, and chili flakes.",
     "categories": [
       "Vegetarian"
-    ]
+    ],
+    "wiki": "Avocado toast"
   },
   {
     "id": 64,
@@ -1639,7 +1702,8 @@
     "difficulty": "easy",
     "time": 40,
     "description": "Sponge cubes coated in chocolate and desiccated coconut.",
-    "categories": []
+    "categories": [],
+    "wiki": "Lamington (cake)"
   },
   {
     "id": 65,
@@ -1668,7 +1732,8 @@
     "categories": [
       "Vegetarian",
       "Vegan"
-    ]
+    ],
+    "wiki": "Jollof rice"
   },
   {
     "id": 66,
@@ -1691,7 +1756,8 @@
     "difficulty": "medium",
     "time": 60,
     "description": "Cape Malay spiced minced meat bake with custard topping.",
-    "categories": []
+    "categories": [],
+    "wiki": "Bobotie"
   },
   {
     "id": 67,
@@ -1714,7 +1780,8 @@
       "Steakhouse",
       "BBQ / Grill"
     ],
-    "description": "Flame-grilled ribeye with charred crust and garlic butter."
+    "description": "Flame-grilled ribeye with charred crust and garlic butter.",
+    "wiki": "Rib eye steak"
   },
   {
     "id": 68,
@@ -1738,7 +1805,8 @@
     "categories": [
       "Steakhouse"
     ],
-    "description": "Pan-seared chicken chop with mushroom sauce and fries."
+    "description": "Pan-seared chicken chop with mushroom sauce and fries.",
+    "wiki": "Chicken chop"
   },
   {
     "id": 69,
@@ -1768,7 +1836,8 @@
       "Steakhouse",
       "Fusion"
     ],
-    "description": "Char-grilled salmon with lemon herb drizzle and greens."
+    "description": "Char-grilled salmon with lemon herb drizzle and greens.",
+    "wiki": "Salmon as food"
   },
   {
     "id": 70,
@@ -1791,7 +1860,8 @@
       "BBQ / Grill",
       "Steakhouse"
     ],
-    "description": "Smoky platter of grilled meats and vegetables over charcoal."
+    "description": "Smoky platter of grilled meats and vegetables over charcoal.",
+    "wiki": "Barbecue"
   },
   {
     "id": 71,
@@ -1817,7 +1887,8 @@
     "categories": [
       "Buffet"
     ],
-    "description": "Hotpot buffet with paper-thin beef, vegetables, and dipping sauces."
+    "description": "Hotpot buffet with paper-thin beef, vegetables, and dipping sauces.",
+    "wiki": "Shabu-shabu"
   },
   {
     "id": 72,
@@ -1840,7 +1911,8 @@
       "Buffet",
       "Fusion"
     ],
-    "description": "All-you-can-eat spread of live stations, seafood, and desserts."
+    "description": "All-you-can-eat spread of live stations, seafood, and desserts.",
+    "wiki": "Buffet"
   },
   {
     "id": 73,
@@ -1866,7 +1938,8 @@
     "categories": [
       "Fast Food"
     ],
-    "description": "Golden buttermilk-brined fried chicken with crunchy crust."
+    "description": "Golden buttermilk-brined fried chicken with crunchy crust.",
+    "wiki": "Fried chicken"
   },
   {
     "id": 74,
@@ -1893,6 +1966,7 @@
       "Seafood",
       "Fast Food"
     ],
-    "description": "Buttered brioche piled with chilled lobster salad."
+    "description": "Buttered brioche piled with chilled lobster salad.",
+    "wiki": "Lobster roll"
   }
 ]
