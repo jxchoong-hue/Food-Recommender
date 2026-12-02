@@ -306,7 +306,7 @@
             : 'Could not get your location (' + err.message + '). Continuing without restaurant suggestions.';
           geoBtn.style.display = 'none';
         },
-        { timeout: 10000 }
+        { timeout: 10000, enableHighAccuracy: true, maximumAge: 60000 }
       );
     };
 
@@ -350,8 +350,15 @@
       document.getElementById('resultTitle').textContent =
         `Your top ${recs.length} match${recs.length === 1 ? '' : 'es'}`;
       box.innerHTML = '';
+      // Relative match %: scale each dish between the best and weakest dish in
+      // this result set, so the top pick always reads as the clear winner.
+      const scores = recs.map((d) => d.score);
+      const max = Math.max(...scores), min = Math.min(...scores);
+      const toPct = (s) => max === min
+        ? 75
+        : Math.round(55 + 45 * (s - min) / (max - min));
       recs.forEach((d, i) => {
-        const pct = Math.max(50, Math.min(99, Math.round(50 + d.score)));
+        const pct = toPct(d.score);
         const catEmoji = (d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️';
         const div = document.createElement('div');
         div.className = 'dish';
@@ -366,7 +373,7 @@
             <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
             ${userLocation ? '<div class="resto"><span class="loading">🔎 Finding restaurants near you…</span></div>' : ''}
           </div>
-          <div class="match ${pct >= 85 ? 'high' : ''}">${pct}% match</div>`;
+          <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% match</div>`;
         box.appendChild(div);
         attachPhoto(div.querySelector('.thumb'), d);
       });
@@ -394,6 +401,23 @@
     }
 
     // ---- Restaurant suggestions via OpenStreetMap Overpass ----
+    // ---- Nearby food venues via OpenStreetMap Overpass ----
+    // Not just restaurants: mamak stalls, roadside stores and cafes are usually
+    // tagged amenity=fast_food / food_court / cafe, and food-selling shops
+    // (bakery, convenience, etc.) carry shop=* instead of amenity=*.
+    const VENUE_LABELS = {
+      restaurant: 'Restaurant', cafe: 'Café', fast_food: 'Fast food / stall',
+      food_court: 'Food court', pub: 'Pub', bar: 'Bar',
+    };
+    const FOOD_SHOPS = '^(food|bakery|pastry|deli|convenience|greengrocer|butcher|seafood|coffee|confectionery)$';
+    const FOOD_AMENITIES = '^(restaurant|cafe|fast_food|food_court)$';
+    const shopLabel = (t) => ({
+      food: 'Food shop', bakery: 'Bakery', pastry: 'Bakery', deli: 'Deli',
+      convenience: 'Convenience store', greengrocer: 'Greengrocer', butcher: 'Butcher',
+      seafood: 'Seafood shop', coffee: 'Coffee shop', confectionery: 'Sweets shop',
+    }[t.shop] || 'Shop');
+    const venueKind = (t) => VENUE_LABELS[t.amenity] || (t.shop ? shopLabel(t) : 'Food place');
+
     // Map our cuisine names to OSM cuisine=* tags (https://wiki.openstreetmap.org/wiki/Key:cuisine)
     const OSM_CUISINE = {
       Thai: 'thai', Italian: 'italian', Japanese: 'japanese', Indian: 'indian',
@@ -413,32 +437,55 @@
 
     // Overpass endpoints to try in order: some networks/hosts 406 or throttle,
     // and instances occasionally return 502 at capacity — retry with backoff.
+    // (overpass.osm.ch is Switzerland-only and returns nothing in Malaysia.)
     const OVERPASS_ENDPOINTS = [
       'https://z.overpass-api.de/api/interpreter',
       'https://overpass-api.de/api/interpreter',
-      'https://overpass.osm.ch/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
     ];
 
-    async function overpassQuery(query) {
+    // The entire restaurant search (primary + fallback query, retries, backoff)
+    // must finish within this budget so results can't hang the cards forever.
+    const RESTAURANT_SEARCH_BUDGET = 30000;
+
+    async function overpassQuery(query, deadline) {
       for (let attempt = 0; attempt < 6; attempt++) {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) throw new Error('Restaurant search timed out');
         const url = OVERPASS_ENDPOINTS[attempt % OVERPASS_ENDPOINTS.length];
         try {
           const res = await fetch(url, {
             method: 'POST',
             body: 'data=' + encodeURIComponent(query),
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            signal: AbortSignal.timeout(Math.min(remaining, 10000)),
           });
           if (res.status === 200) return await res.json();
           if (res.status !== 502 && res.status !== 429) throw new Error('Overpass ' + res.status);
         } catch (e) {
-          if (!/Overpass (502|429)/.test(e.message)) throw e;
+          const retryable = e.name === 'TimeoutError' || e.name === 'AbortError'
+            || /Overpass (502|429)/.test(e.message);
+          if (!retryable) throw e;
         }
-        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); // backoff
+        const wait = Math.min(1500 * (attempt + 1), deadline - Date.now());
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait)); // backoff
       }
       throw new Error('Overpass unavailable');
     }
 
+    // Haversine distance in metres — latitude/longitude degrees are not equal
+    // (a longitude degree shrinks toward the poles), and Overpass returns
+    // results in map order, so every pick must be sorted by true distance.
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000, rad = Math.PI / 180;
+      const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
     async function fetchNearbyRestaurants(cuisines, lat, lon) {
+      const deadline = Date.now() + RESTAURANT_SEARCH_BUDGET;
       const tags = [...new Set(cuisines.map((c) => OSM_CUISINE[c]).filter(Boolean))];
       const radius = 5000;
       const parse = (data) => (data.elements || [])
@@ -454,22 +501,29 @@
             address: addr || `${lat0.toFixed(4)}, ${lon0.toFixed(4)}`,
             lat: lat0, lon: lon0,
             cuisine: t.cuisine || '',
-            distance: Math.hypot(lat0 - lat, lon0 - lon),
+            kind: venueKind(t),
+            distance: distanceMeters(lat, lon, lat0, lon0),
           };
         });
-      // 1st choice: restaurants tagged with one of the recommended cuisines
+      // 1st choice: food venues of any kind tagged with a recommended cuisine
       let found = [];
       if (tags.length) {
         const regex = tags.join('|');
         found = parse(await overpassQuery(`[out:json][timeout:25];
-          (nwr["amenity"="restaurant"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon}););
-          out center tags 25;`));
+          (
+            nwr["amenity"~"${FOOD_AMENITIES}"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon});
+            nwr["shop"~"${FOOD_SHOPS}"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon});
+          );
+          out center tags 25;`, deadline));
       }
-      // fallback: nearest restaurants of any kind within range
-      if (!found.length) {
+      // fallback: any food venue within range
+      if (!found.length && Date.now() < deadline) {
         found = parse(await overpassQuery(`[out:json][timeout:25];
-          (nwr["amenity"="restaurant"](around:${radius},${lat},${lon}););
-          out center tags 25;`));
+          (
+            nwr["amenity"~"${FOOD_AMENITIES}"](around:${radius},${lat},${lon});
+            nwr["shop"~"${FOOD_SHOPS}"](around:${radius},${lat},${lon});
+          );
+          out center tags 25;`, deadline));
         found = found.map((r) => ({ ...r, fallback: true }));
       }
       return found;
@@ -485,23 +539,32 @@
       } catch (e) {
         found = [];
       }
+      // Sort once by true distance from the user so every pick below is nearest-first
+      found.sort((a, b) => a.distance - b.distance);
+      const used = new Set();
       const boxes = [...document.querySelectorAll('#dishes .dish')];
       boxes.forEach((div) => {
         const restoBox = div.querySelector('.resto');
         if (!restoBox) return;
         const cuisine = div.dataset.cuisine;
-        // prefer a restaurant whose cuisine tag matches the dish's cuisine
         const tag = OSM_CUISINE[cuisine];
-        const match = found.find((r) => tag && r.cuisine.split(';').includes(tag))
-          || found.find((r) => r.cuisine.split(';').some((t) => Object.values(OSM_CUISINE).includes(t)))
-          || found.sort((a, b) => a.distance - b.distance)[0];
+        // nearest unused restaurant of the dish's exact cuisine, then any
+        // recommended cuisine, then the plain nearest unused one
+        const pick = (predicate) => found.find((r) => !used.has(r) && predicate(r));
+        const match = pick((r) => tag && r.cuisine.split(';').includes(tag))
+          || pick((r) => r.cuisine.split(';').some((t) => Object.values(OSM_CUISINE).includes(t)))
+          || found.find((r) => !used.has(r));
         if (match) {
+          used.add(match);
+          const km = (match.distance / 1000).toFixed(1);
           const note = match.fallback
-            ? ' (closest match nearby — no exact-cuisine restaurant found in range)'
+            ? ' (closest nearby — no exact-cuisine place found in range)'
             : '';
-          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(match.name)}&center=${match.lat},${match.lon}`;
-          restoBox.innerHTML = `<strong>📍 Suggested restaurant${note}:</strong> ${match.name}
-            <div class="addr">${match.address}</div>
+          // Pin the map to the venue's own coordinates so name searches don't
+          // resolve to a far-away branch with the same name.
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(match.name + ' ' + match.address)}&center=${match.lat},${match.lon}`;
+          restoBox.innerHTML = `<strong>📍 ${match.kind} suggestion${note}:</strong> ${match.name}
+            <span class="addr">${km} km away · ${match.address}</span>
             <a href="${mapUrl}" target="_blank" rel="noopener">Open in Maps →</a>`;
         } else {
           restoBox.innerHTML = `<span class="loading">No restaurant found within 5 km — try exploring the dish at home! 🏠</span>`;
