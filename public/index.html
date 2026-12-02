@@ -363,6 +363,7 @@
         const div = document.createElement('div');
         div.className = 'dish';
         div.dataset.cuisine = d.cuisine;
+        div.dataset.categories = (d.categories || []).join('|');
         div.innerHTML = `
           <div class="rank">#${i + 1}</div>
           <div class="thumb">${catEmoji}</div>
@@ -430,45 +431,54 @@
       Mediterranean: 'mediterranean', 'Middle Eastern': 'middle_eastern',
       'Persian (Iranian)': 'persian', Caribbean: 'caribbean', 'Hong Kong': 'chinese',
       Western: 'international', Fusion: 'fusion',
-      // categories
-      'Fast Food': 'burger', Seafood: 'seafood', 'BBQ / Grill': 'barbecue',
-      Steakhouse: 'steak_house', Buffet: 'buffet',
+    };
+    // Map food categories (country-agnostic) to OSM features of matching venues.
+    const OSM_CATEGORY = {
+      'Fast Food': { amenity: 'fast_food', cuisines: ['burger', 'fried_food'] },
+      Seafood: { cuisines: ['seafood', 'fish'] },
+      Vegetarian: { cuisines: ['vegetarian', 'vegan'] },
+      Vegan: { cuisines: ['vegan'] },
+      'BBQ / Grill': { cuisines: ['barbecue', 'steak_house', 'grill'] },
+      Steakhouse: { cuisines: ['steak_house', 'barbecue'] },
+      Buffet: { amenity: 'food_court', cuisines: ['buffet'] },
+      Fusion: { cuisines: ['fusion'] },
     };
 
-    // Overpass endpoints to try in order: some networks/hosts 406 or throttle,
-    // and instances occasionally return 502 at capacity — retry with backoff.
-    // (overpass.osm.ch is Switzerland-only and returns nothing in Malaysia.)
-    const OVERPASS_ENDPOINTS = [
-      'https://z.overpass-api.de/api/interpreter',
-      'https://overpass-api.de/api/interpreter',
-      'https://overpass.kumi.systems/api/interpreter',
+    // Venues are restricted to Malaysia: the Overpass query is bounded to the
+    // peninsular + Borneo bounding boxes, and results are double-checked by
+    // country/address tags so border-area bleed can't slip through.
+    const MALAYSIA_BBOXES = [
+      '0.8,99.5,6.8,104.5',   // West Malaysia
+      '0.8,109.5,7.5,119.5',  // East Malaysia (Sarawak, Sabah)
     ];
 
+    // Overpass queries are relayed through our own server (/api/nearby),
+    // which tries these hosts in order — direct browser calls are blocked
+    // on some networks and instances occasionally 502 at capacity.
+
     // The entire restaurant search (primary + fallback query, retries, backoff)
-    // must finish within this budget so results can't hang the cards forever.
-    const RESTAURANT_SEARCH_BUDGET = 30000;
+    // must finish within this budget; Overpass can legitimately take ~40s under
+    // load, so the budget is generous.
+    const RESTAURANT_SEARCH_BUDGET = 90000;
 
     async function overpassQuery(query, deadline) {
-      for (let attempt = 0; attempt < 6; attempt++) {
+      // Relay through our server (/api/nearby): direct browser fetches to
+      // Overpass are blocked on some networks, but server-side requests work.
+      for (let attempt = 0; attempt < 3; attempt++) {
         const remaining = deadline - Date.now();
         if (remaining <= 0) throw new Error('Restaurant search timed out');
-        const url = OVERPASS_ENDPOINTS[attempt % OVERPASS_ENDPOINTS.length];
         try {
-          const res = await fetch(url, {
-            method: 'POST',
-            body: 'data=' + encodeURIComponent(query),
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            signal: AbortSignal.timeout(Math.min(remaining, 10000)),
+          const res = await fetch('/api/nearby?q=' + encodeURIComponent(query), {
+            signal: AbortSignal.timeout(Math.min(remaining, 60000)),
           });
           if (res.status === 200) return await res.json();
-          if (res.status !== 502 && res.status !== 429) throw new Error('Overpass ' + res.status);
+          if (res.status !== 502) throw new Error('Overpass ' + res.status);
         } catch (e) {
           const retryable = e.name === 'TimeoutError' || e.name === 'AbortError'
             || /Overpass (502|429)/.test(e.message);
           if (!retryable) throw e;
         }
-        const wait = Math.min(1500 * (attempt + 1), deadline - Date.now());
-        if (wait > 0) await new Promise((r) => setTimeout(r, wait)); // backoff
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); // backoff
       }
       throw new Error('Overpass unavailable');
     }
@@ -484,17 +494,52 @@
       return 2 * R * Math.asin(Math.sqrt(a));
     }
 
-    async function fetchNearbyRestaurants(cuisines, lat, lon) {
+    // True if the coordinates fall inside one of the Malaysia bounding boxes.
+    function inMalaysia(lat, lon) {
+      return MALAYSIA_BBOXES.some((b) => {
+        const [s, w, n, e] = b.split(',').map(Number);
+        return lat >= s && lat <= n && lon >= w && lon <= e;
+      });
+    }
+    // Venue is kept only if its own country/address tags say Malaysia
+    // (or carry no country tag at all — inside the bbox that's fine).
+    function venueIsInMalaysia(t) {
+      const c = (t['addr:country'] || t['is_in:country'] || t['addr:country_code'] || '').toUpperCase();
+      if (!c) return true;
+      return c === 'MY' || c === 'MALAYSIA';
+    }
+
+    async function fetchNearbyRestaurants(cuisines, categories, lat, lon) {
       const deadline = Date.now() + RESTAURANT_SEARCH_BUDGET;
-      const tags = [...new Set(cuisines.map((c) => OSM_CUISINE[c]).filter(Boolean))];
       const radius = 5000;
+      // collect OSM cuisine tags from both the dishes' countries and their
+      // food categories (Fast Food, Seafood, BBQ / Grill, ...) so a venue
+      // matches by either dimension
+      const tagSet = new Set(cuisines.map((c) => OSM_CUISINE[c]).filter(Boolean));
+      categories.forEach((cat) => (OSM_CATEGORY[cat]?.cuisines || []).forEach((t) => tagSet.add(t)));
+      const tags = [...tagSet];
+      // venue-type tags from the selected categories (e.g. Fast Food -> amenity=fast_food)
+      const amenitySet = new Set();
+      categories.forEach((cat) => { if (OSM_CATEGORY[cat]?.amenity) amenitySet.add(OSM_CATEGORY[cat].amenity); });
+      const amenities = [...amenitySet, 'restaurant', 'cafe', 'fast_food', 'food_court'];
+      const amenityRegex = amenities.join('|');
+      // Malaysia-bounded area: user's radius clipped to the national boxes.
+      // Each box becomes its own filter clause in the union — Overpass can't
+      // take several boxes in one bbox filter.
+      const boxClauses = MALAYSIA_BBOXES.map((b) => {
+        const [s, w, n, e] = b.split(',').map(Number);
+        const s2 = Math.max(s, lat - 0.05), n2 = Math.min(n, lat + 0.05);
+        const w2 = Math.max(w, lon - 0.05), e2 = Math.min(e, lon + 0.05);
+        return s2 < n2 && w2 < e2 ? `(${s2.toFixed(4)},${w2.toFixed(4)},${n2.toFixed(4)},${e2.toFixed(4)})` : null;
+      }).filter(Boolean);
+      if (!boxClauses.length) return { out: true, venues: [] }; // user is nowhere near Malaysia
       const parse = (data) => (data.elements || [])
-        .filter((e) => e.tags && e.tags.name)
+        .filter((e) => e.tags && e.tags.name && venueIsInMalaysia(e.tags))
         .map((e) => {
           const t = e.tags;
           const lat0 = e.lat ?? e.center?.lat, lon0 = e.lon ?? e.center?.lon;
           const street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
-          const city = t['addr:city'] || t['addr:suburb'] || '';
+          const city = [t['addr:city'], t['addr:suburb'], t['addr:state']].filter(Boolean).join(', ');
           const addr = [street, city].filter(Boolean).join(', ');
           return {
             name: t['name:en'] || t.name,
@@ -505,54 +550,72 @@
             distance: distanceMeters(lat, lon, lat0, lon0),
           };
         });
-      // 1st choice: food venues of any kind tagged with a recommended cuisine
+      // 1st choice: Malaysian food venues matching the recommended cuisines/categories
       let found = [];
       if (tags.length) {
         const regex = tags.join('|');
-        found = parse(await overpassQuery(`[out:json][timeout:25];
-          (
-            nwr["amenity"~"${FOOD_AMENITIES}"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon});
-            nwr["shop"~"${FOOD_SHOPS}"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon});
-          );
-          out center tags 25;`, deadline));
+        const clauses = boxClauses
+          .map((box) => `
+            nwr["amenity"~"${FOOD_AMENITIES}"]["cuisine"~"^(${regex})"]${box};
+            nwr["shop"~"${FOOD_SHOPS}"]["cuisine"~"^(${regex})"]${box};`)
+          .join('');
+        found = parse(await overpassQuery(`[out:json][timeout:25];(${clauses});out center tags 25;`, deadline));
       }
-      // fallback: any food venue within range
+      // fallback: any food venue in the same Malaysia-bounded area
       if (!found.length && Date.now() < deadline) {
-        found = parse(await overpassQuery(`[out:json][timeout:25];
-          (
-            nwr["amenity"~"${FOOD_AMENITIES}"](around:${radius},${lat},${lon});
-            nwr["shop"~"${FOOD_SHOPS}"](around:${radius},${lat},${lon});
-          );
-          out center tags 25;`, deadline));
+        const clauses = boxClauses
+          .map((box) => `
+            nwr["amenity"~"${amenityRegex}"]${box};
+            nwr["shop"~"${FOOD_SHOPS}"]${box};`)
+          .join('');
+        found = parse(await overpassQuery(`[out:json][timeout:25];(${clauses});out center tags 25;`, deadline));
         found = found.map((r) => ({ ...r, fallback: true }));
       }
-      return found;
+      return { out: false, venues: found };
     }
 
     async function attachRestaurants(recs) {
       const { lat, lon } = userLocation;
-      // cuisines of the recommended dishes (fall back to their category filters)
+      const boxes = [...document.querySelectorAll('#dishes .dish')];
+      if (!inMalaysia(lat, lon)) {
+        boxes.forEach((div) => {
+          const restoBox = div.querySelector('.resto');
+          if (restoBox) restoBox.innerHTML =
+            '<span class="loading">🇲🇾 Suggestions are limited to restaurants in Malaysia — you appear to be outside the country.</span>';
+        });
+        return;
+      }
+      // match venues by the dishes' countries AND their food categories
       const cuisines = [...new Set(recs.map((d) => d.cuisine))];
+      const categories = [...new Set(recs.flatMap((d) => d.categories || []))];
       let found = [];
+      let searchFailed = false;
       try {
-        found = await fetchNearbyRestaurants(cuisines, lat, lon);
+        found = (await fetchNearbyRestaurants(cuisines, categories, lat, lon)).venues;
       } catch (e) {
+        searchFailed = /timed out|unavailable/i.test(e.message);
         found = [];
       }
       // Sort once by true distance from the user so every pick below is nearest-first
       found.sort((a, b) => a.distance - b.distance);
       const used = new Set();
-      const boxes = [...document.querySelectorAll('#dishes .dish')];
+      const KNOWN_TAGS = new Set([...Object.values(OSM_CUISINE),
+        ...Object.values(OSM_CATEGORY).flatMap((c) => c.cuisines || [])]);
       boxes.forEach((div) => {
         const restoBox = div.querySelector('.resto');
         if (!restoBox) return;
         const cuisine = div.dataset.cuisine;
+        const dishCategories = (div.dataset.categories || '').split('|').filter(Boolean);
         const tag = OSM_CUISINE[cuisine];
-        // nearest unused restaurant of the dish's exact cuisine, then any
-        // recommended cuisine, then the plain nearest unused one
+        const catTags = dishCategories.flatMap((c) => OSM_CATEGORY[c]?.cuisines || []);
+        const dishAmenity = dishCategories.map((c) => OSM_CATEGORY[c]?.amenity).find(Boolean);
+        // nearest unused venue matching the dish's exact cuisine, then its
+        // food category, then any recommended tag, then the plain nearest one
         const pick = (predicate) => found.find((r) => !used.has(r) && predicate(r));
         const match = pick((r) => tag && r.cuisine.split(';').includes(tag))
-          || pick((r) => r.cuisine.split(';').some((t) => Object.values(OSM_CUISINE).includes(t)))
+          || pick((r) => catTags.length && r.cuisine.split(';').some((t) => catTags.includes(t)))
+          || pick((r) => dishAmenity && r.kind && r.kind.toLowerCase().includes(dishAmenity.replace('_', ' ')))
+          || pick((r) => r.cuisine.split(';').some((t) => KNOWN_TAGS.has(t)))
           || found.find((r) => !used.has(r));
         if (match) {
           used.add(match);
@@ -567,7 +630,9 @@
             <span class="addr">${km} km away · ${match.address}</span>
             <a href="${mapUrl}" target="_blank" rel="noopener">Open in Maps →</a>`;
         } else {
-          restoBox.innerHTML = `<span class="loading">No restaurant found within 5 km — try exploring the dish at home! 🏠</span>`;
+          restoBox.innerHTML = searchFailed
+            ? '<span class="loading">⏳ Restaurant search timed out (OpenStreetMap is busy) — try again in a moment.</span>'
+            : '<span class="loading">No restaurant found in Malaysia within range — try exploring the dish at home! 🏠</span>';
         }
       });
     }

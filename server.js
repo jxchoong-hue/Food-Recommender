@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const https = require('https');
 const dishes = require('./data/dishes');
 
 const app = express();
@@ -72,6 +73,61 @@ function scoreDish(dish, prefs) {
 
   return score;
 }
+
+// Proxy Overpass queries: the browser's direct fetch to Overpass is blocked on
+// some networks, but the same query from Node works — so the server relays it.
+const OVERPASS_ENDPOINTS = [
+  'z.overpass-api.de',
+  'overpass-api.de',
+  'overpass.kumi.systems',
+];
+
+function overpassGet(query) {
+  const path = '/api/interpreter?data=' + encodeURIComponent(query);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const tryHost = (host) => new Promise((resolve, reject) => {
+    const req = https.get(
+      // Under load, Overpass can take ~40s to answer even valid queries,
+      // so the per-request timeout is generous.
+      { hostname: host, path, headers: { 'User-Agent': 'FoodFinder/1.0' }, timeout: 50000 },
+      (res) => {
+        let body = '';
+        res.on('data', (d) => (body += d));
+        res.on('end', () => {
+          if (res.statusCode === 200) return resolve(body);
+          reject(new Error('HTTP ' + res.statusCode));
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); reject(new Error('timeout')); });
+    req.on('error', (e) => reject(e));
+  });
+  // z.overpass-api.de intermittently 502s under load but recovers within
+  // seconds, so retry each host with spacing before moving to the next.
+  return (async () => {
+    let lastErr;
+    for (const host of OVERPASS_ENDPOINTS) {
+      for (let i = 0; i < 2; i++) {
+        try {
+          return await tryHost(host);
+        } catch (e) {
+          lastErr = e;
+          if (!/HTTP (502|504|429|406)|timeout|hang up|ECONN/i.test(e.message)) throw e;
+          await sleep(2000 * (i + 1));
+        }
+      }
+    }
+    throw new Error('Overpass unavailable: ' + lastErr.message);
+  })();
+}
+
+app.get('/api/nearby', (req, res) => {
+  const query = req.query.q;
+  if (!query || query.length > 2000) return res.status(400).json({ error: 'missing/oversized q' });
+  overpassGet(query)
+    .then((body) => res.type('json').send(body))
+    .catch((e) => res.status(502).json({ error: e.message }));
+});
 
 app.get('/api/dishes', (req, res) => {
   res.json(dishes);
