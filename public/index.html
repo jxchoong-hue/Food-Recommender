@@ -24,6 +24,7 @@
       font-size: .85rem; text-transform: uppercase; letter-spacing: 1px;
       color: #888; margin: 18px 0 10px;
     }
+    .section-title:first-child { margin-top: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .cuisine-group { margin-bottom: 10px; }
     .cuisine-group-label {
@@ -37,18 +38,36 @@
     }
     .chip:hover { border-color: #ff6b95; }
     .chip.active { background: #ff6b95; border-color: #ff6b95; color: #fff; }
-    select, .btn {
-      font-size: 1rem; padding: 10px 16px; border-radius: 10px;
-      border: 2px solid #eee; background: #fafafa; width: 100%; max-width: 280px;
-    }
     .btn {
-      background: #ff6b95; color: #fff; border: none; cursor: pointer;
-      font-weight: 600; max-width: 100%; margin-top: 22px; padding: 14px;
-      font-size: 1.1rem; transition: transform .1s;
+      font-size: 1rem; padding: 10px 16px; border-radius: 10px;
+      border: 2px solid #eee; background: #fafafa; cursor: pointer;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:disabled { opacity: .6; cursor: wait; }
-    .result { display: none; }
+    .btn-primary {
+      background: #ff6b95; color: #fff; border: none; font-weight: 600;
+      width: 100%; margin-top: 22px; padding: 14px; font-size: 1.1rem;
+      transition: transform .1s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:disabled { opacity: .6; cursor: wait; }
+    .btn-secondary {
+      background: #fff; color: #666; border-color: #ddd; font-weight: 600;
+      padding: 12px 22px;
+    }
+    .btn-secondary:hover { border-color: #ff6b95; color: #ff6b95; }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 24px; }
+    /* Step wizard */
+    .steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 24px; }
+    .step-dot {
+      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+      border-radius: 999px; background: rgba(255,255,255,.35); color: #fff;
+      font-size: .9rem; font-weight: 600;
+    }
+    .step-dot.current { background: #fff; color: #ff6b95; }
+    .step-dot.done { background: rgba(255,255,255,.7); color: #b03a63; }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+    .hint { font-size: .85rem; color: #999; margin-top: 14px; }
+    /* Results */
     .result h2 { margin-bottom: 16px; color: #333; }
     .dish {
       display: flex; gap: 16px; padding: 16px; border-radius: 14px;
@@ -65,8 +84,26 @@
     }
     .match.high { background: #d1f5d9; color: #1c7c36; }
     .tag { display: inline-block; background: #f3e8ff; color: #7c3aed; border-radius: 6px; padding: 2px 8px; font-size: .78rem; margin: 4px 4px 0 0; }
-    .error { background: #ffe3e3; color: #b91c1c; padding: 12px; border-radius: 10px; display: none; }
+    .error { background: #ffe3e3; color: #b91c1c; padding: 12px; border-radius: 10px; display: none; margin-top: 12px; }
     .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
+    /* Restaurant suggestions */
+    .resto {
+      margin-top: 10px; background: #fff8ec; border: 1px solid #ffe1b3;
+      border-radius: 10px; padding: 10px 14px; font-size: .88rem; color: #7a5b2e;
+    }
+    .resto strong { color: #b4661c; }
+    .resto .addr { color: #9a7a4a; margin-top: 2px; }
+    .resto a { color: #e07b00; text-decoration: none; font-weight: 600; }
+    .resto .loading { color: #a98; font-style: italic; }
+    .geo-banner {
+      display: none; margin-top: 16px; padding: 12px 16px; border-radius: 12px;
+      font-size: .92rem; background: #f0f7ff; border: 1px solid #cfe5ff; color: #2b5f9e;
+    }
+    .geo-banner.on { display: flex; align-items: center; gap: 10px; }
+    .geo-banner button {
+      margin-left: auto; background: #2b5f9e; color: #fff; border: none;
+      border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: .85rem; font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -76,63 +113,108 @@
       <p>Tell us what you love — we'll find dishes made for you.</p>
     </header>
 
-    <div class="card">
-      <div class="section-title">Cuisines you enjoy</div>
-      <div id="cuisineGroups"></div>
+    <div class="card" id="wizardCard">
+      <div class="steps" id="stepDots"></div>
 
-      <div class="section-title">Taste profile</div>
-      <div class="chips" id="tasteChips"></div>
+      <!-- Step 1: cuisine & categories -->
+      <div class="step-panel active" data-step="0">
+        <div class="section-title">🍴 Cuisines you enjoy</div>
+        <div id="cuisineGroups"></div>
 
-      <div class="section-title">Dietary needs (things to avoid)</div>
-      <div class="chips" id="dietChips"></div>
+        <div class="section-title">🥡 Food categories</div>
+        <div class="chips" id="categoryChips"></div>
+        <div class="hint">Not tied to any country — think Fast Food, Seafood, BBQ and more.</div>
+      </div>
 
-      <div class="section-title">Preferred spice level</div>
-      <div class="chips" id="spiceChips"></div>
+      <!-- Step 2: taste & diet -->
+      <div class="step-panel" data-step="1">
+        <div class="section-title">👅 Taste profile</div>
+        <div class="chips" id="tasteChips"></div>
 
-      <div class="section-title">Meal type</div>
-      <div class="chips" id="mealChips"></div>
+        <div class="section-title">🥦 Dietary needs (things to avoid)</div>
+        <div class="chips" id="dietChips"></div>
+      </div>
 
-      <button class="btn" id="findBtn">Find My Dishes 🍜</button>
+      <!-- Step 3: spice, meal & location -->
+      <div class="step-panel" data-step="2">
+        <div class="section-title">🌶️ Preferred spice level</div>
+        <div class="chips" id="spiceChips"></div>
+
+        <div class="section-title">🕐 Meal type</div>
+        <div class="chips" id="mealChips"></div>
+
+        <div class="section-title">📍 Nearby restaurants</div>
+        <div class="geo-banner" id="geoBanner">
+          <span id="geoText">Share your location so we can suggest real restaurants near you for each dish.</span>
+          <button id="geoBtn">Share location</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="backBtn" style="visibility:hidden">← Back</button>
+        <button class="btn btn-secondary" id="nextBtn">Next →</button>
+      </div>
+
+      <button class="btn btn-primary" id="findBtn" style="display:none">Find My Dishes 🍜</button>
       <div class="error" id="error"></div>
     </div>
 
-    <div class="card result" id="result">
+    <div class="card result" id="result" style="display:none">
       <h2 id="resultTitle">Your recommendations</h2>
       <div id="dishes"></div>
+      <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:8px">← Change my preferences</button>
     </div>
   </div>
 
   <script>
     const OPTIONS = {
       cuisineGroups: [
-        { label: "East Asian", cuisines: ["Chinese", "Japanese", "Korean", "Taiwanese", "Hong Kong"] },
-        { label: "Southeast Asian", cuisines: ["Thai", "Vietnamese", "Malaysian", "Indonesian", "Singaporean", "Filipino"] },
-        { label: "South Asian", cuisines: ["Indian"] },
-        { label: "Middle Eastern & African", cuisines: ["Middle Eastern", "Lebanese", "Persian (Iranian)", "Turkish", "Moroccan", "Ethiopian"] },
-        { label: "European", cuisines: ["Italian", "Greek", "French", "Spanish", "Portuguese", "British", "German", "Mediterranean"] },
-        { label: "American", cuisines: ["American", "Mexican", "Brazilian", "Caribbean"] },
-        { label: "Western Cuisines", cuisines: ["Western"] },
-        { label: "Other Cuisines", cuisines: ["Fusion", "Australian", "African"] },
+        { emoji: "🥢", label: "East Asian", cuisines: ["Chinese", "Japanese", "Korean", "Taiwanese", "Hong Kong"] },
+        { emoji: "🌶️", label: "Southeast Asian", cuisines: ["Thai", "Vietnamese", "Malaysian", "Indonesian", "Singaporean", "Filipino"] },
+        { emoji: "🍛", label: "South Asian", cuisines: ["Indian"] },
+        { emoji: "🧆", label: "Middle Eastern & African", cuisines: ["Middle Eastern", "Lebanese", "Persian (Iranian)", "Turkish", "Moroccan", "Ethiopian"] },
+        { emoji: "🧀", label: "European", cuisines: ["Italian", "Greek", "French", "Spanish", "Portuguese", "British", "German", "Mediterranean"] },
+        { emoji: "🍔", label: "American", cuisines: ["American", "Mexican", "Brazilian", "Caribbean"] },
+        { emoji: "🍽️", label: "Western Cuisines", cuisines: ["Western"] },
+        { emoji: "🌍", label: "Other Cuisines", cuisines: ["Australian", "African"] },
       ],
-      tastes: ["sweet", "savory", "sour", "spicy", "umami", "fresh"],
-      diets: ["vegetarian", "vegan", "gluten-free", "dairy-free", "peanut-free", "fish-free", "shellfish-free"],
+      foodCategories: [
+        ["🍟 Fast Food", "Fast Food"], ["🦐 Seafood", "Seafood"], ["🥗 Vegetarian", "Vegetarian"],
+        ["🌱 Vegan", "Vegan"], ["🔥 BBQ / Grill", "BBQ / Grill"], ["🥩 Steakhouse", "Steakhouse"],
+        ["🍱 Buffet", "Buffet"], ["🍜 Fusion", "Fusion"]
+      ],
+      tastes: [
+        ["🍬 Sweet", "sweet"], ["🍖 Savory", "savory"], ["🍋 Sour", "sour"],
+        ["🌶️ Spicy", "spicy"], ["🍄 Umami", "umami"], ["🥬 Fresh", "fresh"]
+      ],
+      diets: [
+        ["🥦 Vegetarian", "vegetarian"], ["🌱 Vegan", "vegan"], ["🌾 Gluten-free", "gluten-free"],
+        ["🥛 Dairy-free", "dairy-free"], ["🥜 Peanut-free", "peanut-free"], ["🐟 Fish-free", "fish-free"],
+        ["🦐 Shellfish-free", "shellfish-free"]
+      ],
       spice: [["None 😌", 0], ["Mild 🌶", 1], ["Medium 🌶🌶", 2], ["Hot 🌶🌶🌶", 3], ["Fire 🌶🌶🌶🌶🌶", 5]],
-      meals: ["breakfast", "lunch", "dinner", "dessert"]
+      meals: [
+        ["🌅 Breakfast", "breakfast"], ["☀️ Lunch", "lunch"], ["🌙 Dinner", "dinner"], ["🍰 Dessert", "dessert"]
+      ]
     };
     const SPICE_LABEL = { 0: "None 😌", 1: "Mild", 2: "Medium", 3: "Hot", 4: "Hot", 5: "Fire 🔥" };
+    const DISH_EMOJI = {
+      "Fast Food": "🍟", "Seafood": "🦐", "Vegetarian": "🥗", "Vegan": "🌱",
+      "BBQ / Grill": "🔥", "Steakhouse": "🥩", "Buffet": "🍱", "Fusion": "🍜"
+    };
 
-    const prefs = { cuisines: [], tastes: [], diets: [], spice: null, mealType: null };
+    const prefs = { cuisines: [], categories: [], tastes: [], diets: [], spice: null, mealType: null };
 
     function buildChips(el, values, key, isSpice = false, isMeal = false) {
       values.forEach((v) => {
         const chip = document.createElement('div');
         chip.className = 'chip';
-        const label = isSpice ? v[0] : v;
-        const value = isSpice ? v[1] : v;
+        // plain string chips vs [label, value] pairs (spice, meals, emoji labels)
+        const label = typeof v === 'string' ? v : v[0];
+        const value = typeof v === 'string' ? v : v[1];
         chip.textContent = label;
         chip.onclick = () => {
           if (isSpice || isMeal) {
-            // single-select
             [...el.children].forEach((c) => c.classList.remove('active'));
             chip.classList.add('active');
             prefs[key] = value;
@@ -153,7 +235,7 @@
       wrap.className = 'cuisine-group';
       const label = document.createElement('div');
       label.className = 'cuisine-group-label';
-      label.textContent = group.label;
+      label.textContent = `${group.emoji} ${group.label}`;
       const chips = document.createElement('div');
       chips.className = 'chips';
       wrap.appendChild(label);
@@ -161,11 +243,67 @@
       document.getElementById('cuisineGroups').appendChild(wrap);
       buildChips(chips, group.cuisines, 'cuisines');
     });
+    buildChips(document.getElementById('categoryChips'), OPTIONS.foodCategories, 'categories');
     buildChips(document.getElementById('tasteChips'), OPTIONS.tastes, 'tastes');
     buildChips(document.getElementById('dietChips'), OPTIONS.diets, 'diets');
     buildChips(document.getElementById('spiceChips'), OPTIONS.spice, 'spice', true);
     buildChips(document.getElementById('mealChips'), OPTIONS.meals, 'mealType', false, true);
 
+    // ---- Step wizard ----
+    const STEP_NAMES = ['🍴 Cuisine', '👅 Taste & Diet', '🌶️ Final touches'];
+    let currentStep = 0;
+    const panels = [...document.querySelectorAll('.step-panel')];
+    const dotsEl = document.getElementById('stepDots');
+
+    function renderSteps() {
+      dotsEl.innerHTML = '';
+      STEP_NAMES.forEach((name, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'step-dot' + (i === currentStep ? ' current' : i < currentStep ? ' done' : '');
+        dot.textContent = (i < currentStep ? '✓ ' : '') + name;
+        dotsEl.appendChild(dot);
+      });
+      panels.forEach((p, i) => p.classList.toggle('active', i === currentStep));
+      document.getElementById('backBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').style.display = currentStep === panels.length - 1 ? 'none' : 'inline-block';
+      document.getElementById('findBtn').style.display = currentStep === panels.length - 1 ? 'block' : 'none';
+    }
+    document.getElementById('nextBtn').onclick = () => { currentStep = Math.min(currentStep + 1, panels.length - 1); renderSteps(); };
+    document.getElementById('backBtn').onclick = () => { currentStep = Math.max(currentStep - 1, 0); renderSteps(); };
+    renderSteps();
+
+    // ---- Geolocation ----
+    let userLocation = null; // { lat, lon }
+    const geoBanner = document.getElementById('geoBanner');
+    const geoText = document.getElementById('geoText');
+    const geoBtn = document.getElementById('geoBtn');
+    geoBanner.classList.add('on');
+
+    geoBtn.onclick = () => {
+      if (!navigator.geolocation) {
+        geoText.textContent = 'Your browser does not support location sharing.';
+        geoBtn.style.display = 'none';
+        return;
+      }
+      geoBtn.disabled = true;
+      geoBtn.textContent = 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          geoText.textContent = `📍 Location shared — we'll suggest restaurants near you (${userLocation.lat.toFixed(3)}, ${userLocation.lon.toFixed(3)}).`;
+          geoBtn.style.display = 'none';
+        },
+        (err) => {
+          geoText.textContent = err.code === 1
+            ? 'No worries — location declined. Results will show without restaurant suggestions.'
+            : 'Could not get your location (' + err.message + '). Continuing without restaurant suggestions.';
+          geoBtn.style.display = 'none';
+        },
+        { timeout: 10000 }
+      );
+    };
+
+    // ---- Find dishes ----
     document.getElementById('findBtn').onclick = async () => {
       const btn = document.getElementById('findBtn');
       const errBox = document.getElementById('error');
@@ -181,6 +319,10 @@
         if (!res.ok) throw new Error('Server returned ' + res.status);
         const data = await res.json();
         render(data.recommendations);
+        document.getElementById('wizardCard').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (userLocation) attachRestaurants(data.recommendations);
       } catch (e) {
         errBox.textContent = 'Could not get recommendations: ' + e.message;
         errBox.style.display = 'block';
@@ -190,28 +332,151 @@
       }
     };
 
+    document.getElementById('againBtn').onclick = () => {
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('wizardCard').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     function render(recs) {
       const box = document.getElementById('dishes');
-      document.getElementById('result').style.display = 'block';
       document.getElementById('resultTitle').textContent =
         `Your top ${recs.length} match${recs.length === 1 ? '' : 'es'}`;
       box.innerHTML = '';
       recs.forEach((d, i) => {
         const pct = Math.max(50, Math.min(99, Math.round(50 + d.score)));
+        const catEmoji = (d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '';
         const div = document.createElement('div');
         div.className = 'dish';
+        div.dataset.cuisine = d.cuisine;
         div.innerHTML = `
           <div class="rank">#${i + 1}</div>
           <div style="flex:1">
-            <h3>${d.name}</h3>
+            <h3>${catEmoji ? catEmoji + ' ' : ''}${d.name}</h3>
             <div class="meta">${d.cuisine} · ${d.time} min · ${d.difficulty} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
             <div class="desc">${d.description}</div>
             <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            ${userLocation ? '<div class="resto"><span class="loading">🔎 Finding restaurants near you…</span></div>' : ''}
           </div>
           <div class="match ${pct >= 85 ? 'high' : ''}">${pct}% match</div>`;
         box.appendChild(div);
       });
-      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---- Restaurant suggestions via OpenStreetMap Overpass ----
+    // Map our cuisine names to OSM cuisine=* tags (https://wiki.openstreetmap.org/wiki/Key:cuisine)
+    const OSM_CUISINE = {
+      Thai: 'thai', Italian: 'italian', Japanese: 'japanese', Indian: 'indian',
+      Chinese: 'chinese', Mexican: 'mexican', Greek: 'greek', American: 'american',
+      Korean: 'korean', Vietnamese: 'vietnamese', Malaysian: 'malaysian',
+      Indonesian: 'indonesian', Singaporean: 'singaporean', Filipino: 'filipino',
+      Taiwanese: 'taiwanese', Turkish: 'turkish', French: 'french', Spanish: 'spanish',
+      Portuguese: 'portuguese', British: 'british', German: 'german', Lebanese: 'lebanese',
+      Brazilian: 'brazilian', Australian: 'australian', African: 'african',
+      Mediterranean: 'mediterranean', 'Middle Eastern': 'middle_eastern',
+      'Persian (Iranian)': 'persian', Caribbean: 'caribbean', 'Hong Kong': 'chinese',
+      Western: 'international', Fusion: 'fusion',
+      // categories
+      'Fast Food': 'burger', Seafood: 'seafood', 'BBQ / Grill': 'barbecue',
+      Steakhouse: 'steak_house', Buffet: 'buffet',
+    };
+
+    // Overpass endpoints to try in order: some networks/hosts 406 or throttle,
+    // and instances occasionally return 502 at capacity — retry with backoff.
+    const OVERPASS_ENDPOINTS = [
+      'https://z.overpass-api.de/api/interpreter',
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.osm.ch/api/interpreter',
+    ];
+
+    async function overpassQuery(query) {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const url = OVERPASS_ENDPOINTS[attempt % OVERPASS_ENDPOINTS.length];
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            body: 'data=' + encodeURIComponent(query),
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+          });
+          if (res.status === 200) return await res.json();
+          if (res.status !== 502 && res.status !== 429) throw new Error('Overpass ' + res.status);
+        } catch (e) {
+          if (!/Overpass (502|429)/.test(e.message)) throw e;
+        }
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); // backoff
+      }
+      throw new Error('Overpass unavailable');
+    }
+
+    async function fetchNearbyRestaurants(cuisines, lat, lon) {
+      const tags = [...new Set(cuisines.map((c) => OSM_CUISINE[c]).filter(Boolean))];
+      const radius = 5000;
+      const parse = (data) => (data.elements || [])
+        .filter((e) => e.tags && e.tags.name)
+        .map((e) => {
+          const t = e.tags;
+          const lat0 = e.lat ?? e.center?.lat, lon0 = e.lon ?? e.center?.lon;
+          const street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+          const city = t['addr:city'] || t['addr:suburb'] || '';
+          const addr = [street, city].filter(Boolean).join(', ');
+          return {
+            name: t['name:en'] || t.name,
+            address: addr || `${lat0.toFixed(4)}, ${lon0.toFixed(4)}`,
+            lat: lat0, lon: lon0,
+            cuisine: t.cuisine || '',
+            distance: Math.hypot(lat0 - lat, lon0 - lon),
+          };
+        });
+      // 1st choice: restaurants tagged with one of the recommended cuisines
+      let found = [];
+      if (tags.length) {
+        const regex = tags.join('|');
+        found = parse(await overpassQuery(`[out:json][timeout:25];
+          (nwr["amenity"="restaurant"]["cuisine"~"^(${regex})"](around:${radius},${lat},${lon}););
+          out center tags 25;`));
+      }
+      // fallback: nearest restaurants of any kind within range
+      if (!found.length) {
+        found = parse(await overpassQuery(`[out:json][timeout:25];
+          (nwr["amenity"="restaurant"](around:${radius},${lat},${lon}););
+          out center tags 25;`));
+        found = found.map((r) => ({ ...r, fallback: true }));
+      }
+      return found;
+    }
+
+    async function attachRestaurants(recs) {
+      const { lat, lon } = userLocation;
+      // cuisines of the recommended dishes (fall back to their category filters)
+      const cuisines = [...new Set(recs.map((d) => d.cuisine))];
+      let found = [];
+      try {
+        found = await fetchNearbyRestaurants(cuisines, lat, lon);
+      } catch (e) {
+        found = [];
+      }
+      const boxes = [...document.querySelectorAll('#dishes .dish')];
+      boxes.forEach((div) => {
+        const restoBox = div.querySelector('.resto');
+        if (!restoBox) return;
+        const cuisine = div.dataset.cuisine;
+        // prefer a restaurant whose cuisine tag matches the dish's cuisine
+        const tag = OSM_CUISINE[cuisine];
+        const match = found.find((r) => tag && r.cuisine.split(';').includes(tag))
+          || found.find((r) => r.cuisine.split(';').some((t) => Object.values(OSM_CUISINE).includes(t)))
+          || found.sort((a, b) => a.distance - b.distance)[0];
+        if (match) {
+          const note = match.fallback
+            ? ' (closest match nearby — no exact-cuisine restaurant found in range)'
+            : '';
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(match.name)}&center=${match.lat},${match.lon}`;
+          restoBox.innerHTML = `<strong>📍 Suggested restaurant${note}:</strong> ${match.name}
+            <div class="addr">${match.address}</div>
+            <a href="${mapUrl}" target="_blank" rel="noopener">Open in Maps →</a>`;
+        } else {
+          restoBox.innerHTML = `<span class="loading">No restaurant found within 5 km — try exploring the dish at home! 🏠</span>`;
+        }
+      });
     }
   </script>
 </body>
