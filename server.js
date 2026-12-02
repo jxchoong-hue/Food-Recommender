@@ -135,14 +135,27 @@ app.get('/api/dishes', (req, res) => {
 
 app.post('/api/recommend', (req, res) => {
   const prefs = req.body || {};
-  let results = dishes
+  let results = dishes;
+
+  // Selected cuisines are a hard filter, not a bonus: if the user picked
+  // Malaysian, non-Malaysian dishes (Tacos, Banh Mi, ...) must not appear.
+  if (prefs.cuisines?.length) {
+    results = results.filter((d) => prefs.cuisines.includes(d.cuisine));
+  }
+
+  results = results
     .map((dish) => ({ ...dish, score: scoreDish(dish, prefs) }))
     .sort((a, b) => b.score - a.score);
 
   // Serve only dishes the algorithm actually likes, fallback to top 5 otherwise.
   results = results.filter((d) => d.score > 0).slice(0, 6);
   if (results.length === 0) {
-    results = dishes.slice(0, 5).map((d) => ({ ...d, score: 0 }));
+    results = (prefs.cuisines?.length ? results : dishes).slice(0, 5).map((d) => ({ ...d, score: 0 }));
+    if (!results.length) {
+      // cuisine filter matched nothing — show that cuisine's dishes unranked
+      results = dishes.filter((d) => prefs.cuisines.includes(d.cuisine)).slice(0, 5)
+        .map((d) => ({ ...d, score: 0 }));
+    }
   }
   res.json({ count: results.length, recommendations: results });
 });
