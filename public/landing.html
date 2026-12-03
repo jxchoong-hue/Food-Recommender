@@ -266,6 +266,9 @@
     .cat-card.expanded { transform: none; border-color: var(--orange); box-shadow: var(--shadow-md); }
     .cat-emoji { font-size: 2.2rem; display: block; margin-bottom: 10px; transition: transform .25s; }
     .cat-card:hover .cat-emoji { transform: scale(1.28) rotate(6deg); }
+    .cat-emoji-img { width: 40px; height: 27px; display: block; margin-bottom: 10px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .25s; }
+    .cat-card:hover .cat-emoji-img { transform: scale(1.18) rotate(6deg); }
+    .cat-dishes-head .cat-emoji-img { display: inline-block; width: 28px; height: 19px; vertical-align: -3px; margin: 0 4px 0 0; }
     .cat-card b { font-size: .95rem; font-weight: 700; }
     .cat-card .cat-tag { display: block; font-size: .76rem; color: var(--brown-soft); margin-top: 4px; }
     .cat-count {
@@ -717,6 +720,12 @@
     }, { passive: true });
 
     // ---------- popular categories ----------
+    // Windows doesn't render flag emoji (🇲🇾 shows as "MY"), so the Malaysian
+    // card uses a real flag image; other categories keep their emoji.
+    const CAT_FLAG = { Malaysian: 'https://flagcdn.com/w160/my.png' };
+    const catIcon = (name, emoji) => CAT_FLAG[name]
+      ? `<img class="cat-emoji-img" src="${CAT_FLAG[name]}" alt="Malaysian flag">`
+      : `<span class="cat-emoji">${emoji}</span>`;
     const CATEGORIES = [
       ['Malaysian', '🇲🇾', 'nasi lemak & more', 'Nasi lemak'],
       ['Chinese', '🥡', 'wok favourites', 'Char siu'],
@@ -768,7 +777,7 @@
         </div>`).join('');
       dishListRow.innerHTML = `
         <div class="cat-dishes-head">
-          <h3>${emoji} ${name} <span>· ${unique.length} dish${unique.length === 1 ? '' : 'es'}</span></h3>
+          <h3>${CAT_FLAG[name] ? catIcon(name, emoji) : emoji + ' '} ${name} <span>· ${unique.length} dish${unique.length === 1 ? '' : 'es'}</span></h3>
           <button class="cat-close">✕ Close</button>
         </div>
         <div class="mini-dish-grid">${dishes}</div>`;
@@ -803,7 +812,7 @@
       const card = document.createElement('div');
       card.className = 'cat-card reveal';
       card.style.transitionDelay = `${i * 60}ms`;
-      card.innerHTML = `<span class="cat-emoji">${emoji}</span><b>${name}</b>
+      card.innerHTML = `${catIcon(name, emoji)}<b>${name}</b>
         <span class="cat-tag">${tag}</span><span class="cat-count">— dishes</span>
         <span class="cat-hint">▾ tap to view</span>`;
       card.onclick = () => toggleCat(card, name, emoji);
