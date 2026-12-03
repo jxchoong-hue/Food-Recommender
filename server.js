@@ -82,20 +82,26 @@ const OVERPASS_ENDPOINTS = [
   'overpass.kumi.systems',
 ];
 
-function overpassGet(query) {
+function overpassGet(query, budgetMs = 50000) {
+  const deadline = Date.now() + budgetMs;
   const path = '/api/interpreter?data=' + encodeURIComponent(query);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const tryHost = (host) => new Promise((resolve, reject) => {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) return reject(new Error('timeout'));
     const req = https.get(
-      // Under load, Overpass can take ~40s to answer even valid queries,
-      // so the per-request timeout is generous.
-      { hostname: host, path, headers: { 'User-Agent': 'FoodFinder/1.0' }, timeout: 50000 },
+      // Overpass can take ~40s per query under load; the caller's budget
+      // caps it so the user isn't left waiting on a slow instance.
+      { hostname: host, path, headers: { 'User-Agent': 'FoodFinder/1.0' }, timeout: Math.min(remaining, 50000) },
       (res) => {
         let body = '';
         res.on('data', (d) => (body += d));
         res.on('end', () => {
-          if (res.statusCode === 200) return resolve(body);
-          reject(new Error('HTTP ' + res.statusCode));
+          // Overpass occasionally answers 200 with an XML/HTML error page
+          // (capacity/rate limit); treat those as failures so they are retried
+          // and never cached as good results.
+          if (res.statusCode === 200 && body.trimStart().startsWith('{')) return resolve(body);
+          reject(new Error('HTTP ' + res.statusCode + (body ? ' (error body)' : '')));
         });
       }
     );
@@ -103,11 +109,13 @@ function overpassGet(query) {
     req.on('error', (e) => reject(e));
   });
   // z.overpass-api.de intermittently 502s under load but recovers within
-  // seconds, so retry each host with spacing before moving to the next.
+  // seconds, so retry each host with spacing before moving to the next —
+  // only while the budget allows it.
   return (async () => {
     let lastErr;
     for (const host of OVERPASS_ENDPOINTS) {
       for (let i = 0; i < 2; i++) {
+        if (Date.now() >= deadline) break;
         try {
           return await tryHost(host);
         } catch (e) {
@@ -117,16 +125,60 @@ function overpassGet(query) {
         }
       }
     }
-    throw new Error('Overpass unavailable: ' + lastErr.message);
+    throw new Error('Overpass unavailable: ' + (lastErr ? lastErr.message : 'budget exhausted'));
   })();
+}
+
+// Venue result cache: Overpass takes 30-40s per real query, far beyond the
+// user-facing 3s budget. Successful responses (and the query in flight) are
+// cached here so repeat searches for the same area return instantly; a slow
+// full-budget background fetch keeps the cache warm.
+const venueCache = new Map(); // cacheKey -> Promise<body>
+const VENUE_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const venueCacheAt = new Map(); // cacheKey -> timestamp
+
+// Cache key: the query's bounding boxes, normalized. Whitespace/indentation
+// differences between otherwise identical queries must not split the cache.
+function venueCacheKey(query) {
+  const boxes = [...query.matchAll(/\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\)/g)]
+    .map((m) => m.slice(1, 5).map(Number));
+  if (!boxes.length) return query; // no bbox -> fall back to raw query text
+  return boxes.map((b) => b.join(',')).sort().join('|');
 }
 
 app.get('/api/nearby', (req, res) => {
   const query = req.query.q;
+  const budget = Math.min(Number(req.query.budget) || 50000, 50000);
   if (!query || query.length > 2000) return res.status(400).json({ error: 'missing/oversized q' });
-  overpassGet(query)
-    .then((body) => res.type('json').send(body))
-    .catch((e) => res.status(502).json({ error: e.message }));
+  const key = venueCacheKey(query);
+  const cached = venueCacheAt.get(key);
+  if (cached && Date.now() - cached < VENUE_CACHE_TTL) {
+    venueCache.get(key).then((body) => res.type('json').send(body))
+      .catch(() => res.status(502).json({ error: 'cache entry failed' }));
+    return;
+  }
+  // Start (or reuse) a full-budget fetch that outlives this request: even when
+  // the caller times out at 3s, the result lands in the cache for next time.
+  // A failed fetch evicts the in-flight entry so the next request retries
+  // instead of reusing a dead promise.
+  if (!venueCache.has(key)) {
+    const fetchPromise = overpassGet(query, 50000)
+      .catch((e) => { venueCache.delete(key); venueCacheAt.delete(key); throw e; })
+      .finally(() => setTimeout(() => { // expire eventually
+        venueCache.delete(key); venueCacheAt.delete(key);
+      }, VENUE_CACHE_TTL));
+    venueCache.set(key, fetchPromise);
+  }
+  venueCacheAt.set(key, Date.now());
+  // Respond within the caller's budget if the fetch finishes in time;
+  // otherwise the client times out and later hits the (now warm) cache.
+  let settled = false;
+  const timer = setTimeout(() => {
+    if (!settled) { settled = true; res.status(502).json({ error: 'budget exhausted' }); }
+  }, budget);
+  venueCache.get(key)
+    .then((body) => { if (!settled) { settled = true; clearTimeout(timer); res.type('json').send(body); } })
+    .catch((e) => { if (!settled) { settled = true; clearTimeout(timer); res.status(502).json({ error: e.message }); } });
 });
 
 app.get('/api/dishes', (req, res) => {

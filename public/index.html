@@ -512,20 +512,23 @@
     // which tries these hosts in order — direct browser calls are blocked
     // on some networks and instances occasionally 502 at capacity.
 
-    // The entire restaurant search (primary + fallback query, retries, backoff)
-    // must finish within this budget; Overpass can legitimately take ~40-50s
-    // per query under load, and the primary + fallback run sequentially.
-    const RESTAURANT_SEARCH_BUDGET = 150000;
+    // The entire restaurant search (query + any retry) must finish within this
+    // budget so users aren't kept waiting: a snappy "no results" beats a long
+    // spinner. Overpass regularly takes 40-50s under load, so slow responses
+    // will time out here — that's the accepted trade-off.
+    const RESTAURANT_SEARCH_BUDGET = 3000;
 
     async function overpassQuery(query, deadline) {
       // Relay through our server (/api/nearby): direct browser fetches to
       // Overpass are blocked on some networks, but server-side requests work.
+      // The remaining budget is passed along so the server stops too.
       for (let attempt = 0; attempt < 3; attempt++) {
         const remaining = deadline - Date.now();
         if (remaining <= 0) throw new Error('Restaurant search timed out');
         try {
-          const res = await fetch('/api/nearby?q=' + encodeURIComponent(query), {
-            signal: AbortSignal.timeout(Math.min(remaining, 60000)),
+          const res = await fetch('/api/nearby?q=' + encodeURIComponent(query)
+            + '&budget=' + Math.max(1, Math.floor(remaining)), {
+            signal: AbortSignal.timeout(Math.max(1, remaining)),
           });
           if (res.status === 200) return await res.json();
           if (res.status !== 502) throw new Error('Overpass ' + res.status);
@@ -534,7 +537,9 @@
             || /Overpass (502|429)/.test(e.message);
           if (!retryable) throw e;
         }
-        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); // backoff
+        // backoff, but never beyond the deadline
+        await new Promise((r) => setTimeout(r, Math.min(1500 * (attempt + 1), Math.max(0, deadline - Date.now()))));
+        if (Date.now() >= deadline) throw new Error('Restaurant search timed out');
       }
       throw new Error('Overpass unavailable');
     }
@@ -606,11 +611,17 @@
       const amenityRegex = [...amenitySet, 'restaurant', 'cafe', 'fast_food', 'food_court'].join('|');
       // Malaysia-bounded area: user's 10 km window clipped to the national boxes.
       // 0.09 deg ≈ 10 km latitude; each box becomes its own union clause.
+      // Snap the search box to a coarse grid (~0.04° ≈ 4.4 km cells): GPS
+      // jitter would otherwise make every reading a different query, defeating
+      // the server-side cache. Snapping means everyone in the same
+      // neighbourhood shares one cached result set.
+      const SNAP = 0.04;
+      const snap = (v) => (Math.round(v / SNAP) * SNAP);
       const boxClauses = MALAYSIA_BBOXES.map((b) => {
         const [s, w, n, e] = b.split(',').map(Number);
-        const s2 = Math.max(s, lat - 0.09), n2 = Math.min(n, lat + 0.09);
-        const w2 = Math.max(w, lon - 0.09), e2 = Math.min(e, lon + 0.09);
-        return s2 < n2 && w2 < e2 ? `(${s2.toFixed(4)},${w2.toFixed(4)},${n2.toFixed(4)},${e2.toFixed(4)})` : null;
+        const s2 = Math.max(s, snap(lat) - 0.11), n2 = Math.min(n, snap(lat) + 0.11);
+        const w2 = Math.max(w, snap(lon) - 0.11), e2 = Math.min(e, snap(lon) + 0.11);
+        return s2 < n2 && w2 < e2 ? `(${s2.toFixed(3)},${w2.toFixed(3)},${n2.toFixed(3)},${e2.toFixed(3)})` : null;
       }).filter(Boolean);
       if (!boxClauses.length) return { out: true, venues: [] }; // user is nowhere near Malaysia
       const parse = (data) => (data.elements || [])
