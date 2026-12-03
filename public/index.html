@@ -73,6 +73,7 @@
       display: flex; gap: 16px; padding: 16px; border-radius: 14px;
       border: 1px solid #eee; margin-bottom: 12px; align-items: flex-start;
     }
+    .dish .dish-body { flex: 1; }
     .dish .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
     .dish .thumb {
       width: 86px; height: 86px; border-radius: 14px; background: #fafafa;
@@ -169,6 +170,10 @@
 
     <div class="card result" id="result" style="display:none">
       <h2 id="resultTitle">Your recommendations</h2>
+      <div class="geo-banner" id="resGeoBanner">
+        <span id="resGeoText"></span>
+        <button id="resGeoBtn">Share location</button>
+      </div>
       <div id="dishes"></div>
       <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:8px">← Change my preferences</button>
     </div>
@@ -277,17 +282,40 @@
     // Ask for location permission on page load, not after preferences are
     // picked — the browser prompt appears the moment the user opens the site.
     let userLocation = null; // { lat, lon }
+    let geoBlocked = false; // browser permission hard-denied; retry needs site settings
+    let currentRecs = []; // latest rendered recommendations, for late location sharing
     const geoBanner = document.getElementById('geoBanner');
     const geoText = document.getElementById('geoText');
     const geoBtn = document.getElementById('geoBtn');
     const geoStatus = document.getElementById('geoStatus');
+    const resGeoBanner = document.getElementById('resGeoBanner');
+    const resGeoText = document.getElementById('resGeoText');
+    const resGeoBtn = document.getElementById('resGeoBtn');
     geoBanner.classList.add('on');
+
+    // Update the banner that belongs to whichever view is on screen:
+    // the wizard banner and the results banner stay in sync.
+    function paintGeoBanner() {
+      if (userLocation) {
+        resGeoBanner.classList.remove('on');
+        return;
+      }
+      resGeoBanner.classList.add('on');
+      resGeoBtn.textContent = geoBlocked ? 'Retry location' : 'Share location';
+      resGeoBtn.disabled = false;
+      // A hard browser denial can only be undone via the padlock icon in the
+      // address bar — clicking Retry will fail silently until then.
+      resGeoText.textContent = geoBlocked
+        ? '📍 Location is blocked for this site. Click the 🔒 lock icon in the address bar, set Location to "Allow", then press Retry — restaurant suggestions will appear.'
+        : '📍 Share your location to see restaurants near you that serve these dishes.';
+    }
 
     function requestLocation() {
       if (!navigator.geolocation) {
         geoText.textContent = 'Your browser does not support location sharing.';
         geoBtn.style.display = 'none';
         geoStatus.textContent = '📍 Location unavailable';
+        paintGeoBanner();
         return;
       }
       geoBtn.disabled = true;
@@ -299,8 +327,26 @@
           geoText.textContent = `📍 Location shared — we'll suggest restaurants near you (${userLocation.lat.toFixed(3)}, ${userLocation.lon.toFixed(3)}).`;
           geoBtn.style.display = 'none';
           geoStatus.textContent = '📍 Location shared';
+          geoBlocked = false;
+          // Results are already on screen (location shared late): inject
+          // restaurant slots into the rendered cards and fill them now.
+          if (document.getElementById('result').style.display !== 'none') {
+            const dishes = [...document.querySelectorAll('#dishes .dish')];
+            if (dishes.length) {
+              dishes.forEach((div) => {
+                if (!div.querySelector('.resto')) {
+                  const r = document.createElement('div');
+                  r.className = 'resto';
+                  r.innerHTML = '<span class="loading">🔎 Finding restaurants within 10 km of you…</span>';
+                  div.querySelector('.dish-body').appendChild(r);
+                }
+              });
+              attachRestaurants(currentRecs);
+            }
+          }
         },
         (err) => {
+          geoBlocked = err.code === 1; // PERMISSION_DENIED
           geoText.textContent = err.code === 1
             ? 'No worries — location declined. Results will show without restaurant suggestions.'
             : 'Could not get your location (' + err.message + '). Continuing without restaurant suggestions.';
@@ -308,11 +354,13 @@
           geoBtn.disabled = false;
           geoBtn.textContent = 'Try again';
           geoStatus.textContent = '📍 Location off';
+          paintGeoBanner();
         },
         { timeout: 10000, enableHighAccuracy: true, maximumAge: 60000 }
       );
     }
     geoBtn.onclick = requestLocation;
+    resGeoBtn.onclick = requestLocation;
     requestLocation(); // fired at page load — this triggers the permission prompt
 
     // ---- Find dishes ----
@@ -330,10 +378,12 @@
         });
         if (!res.ok) throw new Error('Server returned ' + res.status);
         const data = await res.json();
+        currentRecs = data.recommendations;
         render(data.recommendations);
         document.getElementById('wizardCard').style.display = 'none';
         document.getElementById('result').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        paintGeoBanner();
         if (userLocation) attachRestaurants(data.recommendations);
       } catch (e) {
         errBox.textContent = 'Could not get recommendations: ' + e.message;
@@ -373,7 +423,7 @@
         div.innerHTML = `
           <div class="rank">#${i + 1}</div>
           <div class="thumb">${catEmoji}</div>
-          <div style="flex:1">
+          <div class="dish-body">
             <h3>${d.name}</h3>
             <div class="meta">${d.cuisine} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
             <div class="desc">${d.description}</div>
@@ -520,7 +570,7 @@
     // "McDonald's"). Matching names catches those Google-Maps-visible places
     // that a tag-only query would miss.
     const CUISINE_KEYWORDS = {
-      thai: /\b(thai|tomyam|tom yam|pad thai|som tam|green curry)\b/i,
+      thai: /\b(thai|tomyam|tom\s?yam|tom\s?yum|pad\s?thai|som\s?tam|green curry|massaman|basil (chicken|pork|beef)|khao soi|kraprao|kra pao)\b/i,
       malaysian: /\b(malaysian|nasi|mamak|kedai|warung|restoran|asam|rendang|satay|kuih|roti canai|kampung|ayam penyet|mee|laksa|char kway|murtabak|cendol|kopi)\b/i,
       indonesian: /\b(indonesia|indonesian|padang|ayam penyet|bakso|mie|soto|warung|nasi goreng|masakan)\b/i,
       singaporean: /\b(singapore|hainanese|bak kut teh|char kway|kway teow|prata|katong)\b/i,
@@ -530,10 +580,15 @@
     };
     // Dish-name keywords: match the venue to the actual dish (e.g. a place
     // named "Nasi Lemak Corner" for the Nasi Lemak card), finer than cuisine.
+    // The full dish name (minus stopwords) is matched too, so compound names
+    // like "Tom Yum" or "Bak Kut Teh" survive: word-by-word matching alone
+    // drops every word under 4 chars and leaves the dish with no keywords.
     function dishKeywords(dishName) {
-      const words = dishName.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3);
-      const stops = new Set(['rice', 'soup', 'bowl', 'mixed', 'selection', 'platter', 'plate', 'curry', 'noodle']);
-      return words.filter((w) => !stops.has(w));
+      const words = dishName.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+      const stops = new Set(['rice', 'soup', 'bowl', 'mixed', 'selection', 'platter', 'plate', 'curry', 'noodle', 'and', 'with', 'the', 'a', 'set']);
+      const kept = words.filter((w) => w.length >= 3 && !stops.has(w));
+      const joined = kept.join(' ');
+      return joined ? kept.concat([joined]) : kept;
     }
 
     async function fetchNearbyRestaurants(cuisines, categories, lat, lon, dishNames) {
@@ -578,13 +633,15 @@
         .filter((r) => r.distance <= MAX_DISTANCE);
       // Primary: every food venue (any kind, with or without cuisine tags) in
       // the 10 km window — we match cuisines/categories/names client-side so
-      // no venue is lost to a tag-only query.
+      // no venue is lost to a tag-only query. No result cap: Overpass returns
+      // elements in map (ID) order, not distance order, so a cap silently
+      // drops the venues nearest the user.
       const clauses = boxClauses
         .map((box) => `
           nwr["amenity"~"${amenityRegex}"]${box};
           nwr["shop"~"${FOOD_SHOPS}"]${box};`)
         .join('');
-      const found = parse(await overpassQuery(`[out:json][timeout:25];(${clauses});out center tags 60;`, deadline));
+      const found = parse(await overpassQuery(`[out:json][timeout:25];(${clauses});out center tags;`, deadline));
       return { out: false, venues: found, dishNames };
     }
 
@@ -648,7 +705,9 @@
             return -1;
           }
           if (tag && kw && kw.test(r.name)) return 3;
-          if (dkw.length && dkw.some((w) => r.name.toLowerCase().includes(w))) return 2;
+          if (tag && kw && r.cuisine && kw.test(r.cuisine)) return 3;
+          const nameLower = r.name.toLowerCase();
+          if (dkw.length && dkw.some((w) => nameLower.includes(w))) return 2;
           return 0;
         };
 
