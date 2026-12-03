@@ -7,6 +7,13 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+// The landing page is the app's front door; the preference wizard it links to
+// lives at /find. Registered BEFORE express.static — otherwise the static
+// middleware's default index serves index.html for "/" and these never run.
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'landing.html')));
+app.get('/find', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Weighted scoring: how much each preference match contributes to a dish's score.
@@ -179,6 +186,49 @@ app.get('/api/nearby', (req, res) => {
   venueCache.get(key)
     .then((body) => { if (!settled) { settled = true; clearTimeout(timer); res.type('json').send(body); } })
     .catch((e) => { if (!settled) { settled = true; clearTimeout(timer); res.status(502).json({ error: e.message }); } });
+});
+
+// Geocoding proxy for manual location entry / reverse location labels.
+// Nominatim (OpenStreetMap) requires a User-Agent and is rate-limited to
+// ~1 req/s, so keep requests minimal — the frontend caches per session.
+function nominatim(pathAndQuery) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      { hostname: 'nominatim.openstreetmap.org', path: pathAndQuery,
+        headers: { 'User-Agent': 'FoodFinder/1.0 (hackathon demo)', 'Accept': 'application/json' },
+        timeout: 10000 },
+      (res) => {
+        let body = '';
+        res.on('data', (d) => (body += d));
+        res.on('end', () => {
+          // search returns [...], reverse returns {...} — both are valid JSON
+          if (res.statusCode === 200 && body.trimStart().startsWith('[')) return resolve(body);
+          if (res.statusCode === 200 && body.trimStart().startsWith('{') && !body.includes('"error"')) return resolve(body);
+          reject(new Error('nominatim HTTP ' + res.statusCode));
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); reject(new Error('timeout')); });
+    req.on('error', reject);
+  });
+}
+
+// Forward geocode: ?q=Kuala Lumpur -> [{ lat, lon, label }]
+app.get('/api/geocode', (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (!q || q.length > 200) return res.status(400).json({ error: 'missing/oversized q' });
+  nominatim('/search?format=json&limit=5&countrycodes=my&q=' + encodeURIComponent(q))
+    .then((body) => res.type('json').send(body))
+    .catch((e) => res.status(502).json({ error: e.message }));
+});
+
+// Reverse geocode: ?lat=..&lon=.. -> { address } for "Showing near X"
+app.get('/api/geocode/reverse', (req, res) => {
+  const lat = Number(req.query.lat), lon = Number(req.query.lon);
+  if (!isFinite(lat) || !isFinite(lon)) return res.status(400).json({ error: 'bad coords' });
+  nominatim(`/reverse?format=json&zoom=14&lat=${lat}&lon=${lon}`)
+    .then((body) => res.type('json').send(body))
+    .catch((e) => res.status(502).json({ error: e.message }));
 });
 
 app.get('/api/dishes', (req, res) => {

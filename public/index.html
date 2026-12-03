@@ -3,156 +3,476 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Finder — Personalized Dish Recommendations</title>
+  <title>Food Finder — Discover Your Perfect Meal</title>
   <style>
+    :root {
+      --cream: #fdf6ec; --cream-2: #f8ead5;
+      --orange: #f0762b; --orange-2: #ff9a56; --orange-deep: #d95f16;
+      --brown: #3b2417; --brown-soft: #5d3d29;
+      --gold: #d4a24e; --gold-soft: #e8c583;
+      --white: #fffdf9;
+      --shadow-sm: 0 4px 14px rgba(59,36,23,.10);
+      --shadow-md: 0 10px 30px rgba(59,36,23,.16);
+      --shadow-lg: 0 24px 60px rgba(59,36,23,.22);
+      --radius: 22px;
+      --nav-h: 72px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: linear-gradient(135deg, #ff9a56 0%, #ff6b95 100%);
-      min-height: 100vh;
-      padding: 40px 20px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream); color: var(--brown);
+      overflow-x: hidden; line-height: 1.6;
+      padding: 0 0 0 0;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { text-align: center; color: #fff; margin-bottom: 30px; }
-    header h1 { font-size: 2.6rem; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
-    header p { font-size: 1.1rem; opacity: .92; margin-top: 8px; }
-    .card {
-      background: #fff; border-radius: 18px; padding: 30px;
-      box-shadow: 0 10px 40px rgba(0,0,0,.18); margin-bottom: 24px;
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; padding: 0 24px; }
+
+    /* ---------- animated background & cursor effects (shared with landing) ---------- */
+    .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .bg-gradient {
+      background: linear-gradient(160deg, var(--cream) 0%, var(--cream-2) 45%, #f3ddba 100%);
+      animation: bgShift 18s ease-in-out infinite alternate;
     }
-    .section-title {
-      font-size: .85rem; text-transform: uppercase; letter-spacing: 1px;
-      color: #888; margin: 18px 0 10px;
+    @keyframes bgShift { to { filter: hue-rotate(-6deg) saturate(1.08); } }
+    .bg-glow {
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(240,118,43,.14), transparent 65%);
+      transition: background .18s ease-out;
     }
-    .section-title:first-child { margin-top: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cuisine-group { margin-bottom: 10px; }
-    .cuisine-group-label {
-      font-size: .8rem; font-weight: 600; color: #ff6b95;
-      margin-bottom: 6px; letter-spacing: .3px;
+    .bg-orbs { overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5;
+      animation: orbFloat 22s ease-in-out infinite alternate;
     }
-    .chip {
-      padding: 8px 16px; border-radius: 999px; border: 2px solid #eee;
-      background: #fafafa; cursor: pointer; font-size: .95rem; transition: all .15s;
-      user-select: none;
+    .orb:nth-child(1) { width: 380px; height: 380px; background: #ffd9a8; top: -90px; left: -110px; }
+    .orb:nth-child(2) { width: 300px; height: 300px; background: #ffc4a0; bottom: 10%; right: -80px; animation-delay: -7s; }
+    .orb:nth-child(3) { width: 240px; height: 240px; background: #eddc9e; top: 46%; left: 58%; animation-delay: -14s; }
+    @keyframes orbFloat { to { transform: translate(70px, 50px) scale(1.12); } }
+    .bg-particles { overflow: hidden; }
+    .particle {
+      position: absolute; font-size: 1.15rem; opacity: 0; will-change: transform, opacity;
+      top: 0; left: 0;
+      pointer-events: none; user-select: none;
     }
-    .chip:hover { border-color: #ff6b95; }
-    .chip.active { background: #ff6b95; border-color: #ff6b95; color: #fff; }
-    .btn {
-      font-size: 1rem; padding: 10px 16px; border-radius: 10px;
-      border: 2px solid #eee; background: #fafafa; cursor: pointer;
+    .particle.fx-live { opacity: .5; }
+
+    /* sparkle + click-burst elements */
+    .fx-sparkle {
+      position: fixed; z-index: 998; pointer-events: none; font-size: 0.9rem;
+      animation: fxSparkle .8s ease-out forwards;
     }
-    .btn-primary {
-      background: #ff6b95; color: #fff; border: none; font-weight: 600;
-      width: 100%; margin-top: 22px; padding: 14px; font-size: 1.1rem;
-      transition: transform .1s;
+    @keyframes fxSparkle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx, 20px), var(--dy, -30px)) scale(0.3); opacity: 0; }
     }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-primary:disabled { opacity: .6; cursor: wait; }
-    .btn-secondary {
-      background: #fff; color: #666; border-color: #ddd; font-weight: 600;
-      padding: 12px 22px;
+
+    /* interactive cursor: orange dot + trailing ring */
+    .fx-cursor { width: 12px; height: 12px; opacity: 1 !important; mix-blend-mode: normal; }
+    .fx-cursor-ring {
+      position: absolute; left: 0; top: 0; width: 34px; height: 34px;
+      border: 2px solid rgba(240, 118, 43, .55); border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, border-color .2s, background .2s;
     }
-    .btn-secondary:hover { border-color: #ff6b95; color: #ff6b95; }
-    .nav-row { display: flex; justify-content: space-between; margin-top: 24px; }
-    /* Step wizard */
-    .steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 24px; }
+    .fx-cursor.fx-hover .fx-cursor-ring {
+      width: 46px; height: 46px;
+      border-color: rgba(212, 162, 78, .9);
+      background: rgba(240, 118, 43, .12);
+    }
+    .fx-cursor.fx-down .fx-cursor-ring {
+      width: 22px; height: 22px; border-color: var(--orange-deep);
+    }
+
+    /* dish card tilt toward the cursor */
+    .dish {
+      transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+    @media (prefers-reduced-motion: reduce) { .dish { transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-gradient, .orb, .particle, .floaty, .page-emoji { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    .cursor-glow {
+      position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,118,43,.9), rgba(240,118,43,.25) 60%, transparent 70%);
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 999;
+      transition: width .2s, height .2s, opacity .2s; opacity: 0;
+    }
+    @media (hover: hover) and (pointer: fine) { .cursor-glow { opacity: .85; } }
+
+    /* ---------- sticky nav (shared with landing) ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 44px);
+      background: rgba(253, 246, 236, .62); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(59,36,23,.08);
+      transition: box-shadow .3s, background .3s;
+    }
+    .nav.scrolled { background: rgba(253,246,236,.9); box-shadow: var(--shadow-sm); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+    .nav-logo .badge {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      font-size: 1.25rem; box-shadow: 0 4px 12px rgba(217,95,22,.4);
+    }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      padding: 9px 15px; border-radius: 12px; font-weight: 600; font-size: .95rem;
+      color: var(--brown-soft); transition: background .2s, color .2s, transform .15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--cream-2); color: var(--orange-deep); }
+    .nav-links a.active { box-shadow: inset 0 0 0 2px var(--gold-soft); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep)) !important;
+      color: #fff !important; box-shadow: 0 6px 18px rgba(217,95,22,.35);
+      font-weight: 800;
+    }
+    .nav-cta:hover { transform: translateY(-2px); color: #fff !important; background: linear-gradient(135deg, var(--orange-2), var(--orange)) !important; }
+    .nav-burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+    @media (max-width: 840px) {
+      .nav-links {
+        position: fixed; top: var(--nav-h); right: 0; flex-direction: column; gap: 2px;
+        background: rgba(253,246,236,.97); padding: 14px 18px; border-radius: 0 0 0 18px;
+        box-shadow: var(--shadow-md); display: none; min-width: 210px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: block; }
+    }
+
+    /* ---------- page header ---------- */
+    .page-head {
+      text-align: center; padding: calc(var(--nav-h) + 48px) 20px 8px; position: relative; z-index: 2;
+    }
+    .page-head .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--orange-deep); background: var(--cream-2);
+      padding: 7px 16px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .page-head h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; }
+    .page-head h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, var(--orange), var(--gold));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-head p { color: var(--brown-soft); margin-top: 12px; font-size: 1.05rem; }
+    .page-emoji {
+      font-size: 1.8rem; display: inline-block; margin: 0 8px; animation: floaty 5s ease-in-out infinite;
+    }
+    .page-emoji:nth-child(2) { animation-delay: -1.6s; }
+    .page-emoji:nth-child(3) { animation-delay: -3.2s; }
+    @keyframes floaty { 50% { transform: translateY(-10px) rotate(4deg); } }
+
+    /* ---------- wizard dashboard ---------- */
+    .board { position: relative; z-index: 2; max-width: 980px; margin: 30px auto 90px; padding: 0 20px; }
+    .glass {
+      background: rgba(255, 253, 249, .72); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59,36,23,.08);
+      border-radius: var(--radius); box-shadow: var(--shadow-md);
+    }
+    .card { padding: 34px; }
+    @media (max-width: 640px) { .card { padding: 22px; } }
+
+    /* step progress */
+    .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
     .step-dot {
       display: flex; align-items: center; gap: 8px; padding: 8px 16px;
-      border-radius: 999px; background: rgba(255,255,255,.35); color: #fff;
-      font-size: .9rem; font-weight: 600;
+      border-radius: 999px; background: var(--cream-2); color: var(--brown-soft);
+      font-size: .88rem; font-weight: 700; border: 2px solid transparent;
+      transition: all .25s;
     }
-    .step-dot.current { background: #fff; color: #ff6b95; }
-    .step-dot.done { background: rgba(255,255,255,.7); color: #b03a63; }
+    .step-dot.current {
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep)); color: #fff;
+      box-shadow: 0 6px 16px rgba(217,95,22,.35);
+    }
+    .step-dot.done { background: var(--white); color: var(--orange-deep); border-color: var(--gold-soft); }
     .step-panel { display: none; }
-    .step-panel.active { display: block; }
-    .hint { font-size: .85rem; color: #999; margin-top: 14px; }
-    /* Results */
-    .result h2 { margin-bottom: 16px; color: #333; }
-    .dish {
-      display: flex; gap: 16px; padding: 16px; border-radius: 14px;
-      border: 1px solid #eee; margin-bottom: 12px; align-items: flex-start;
+    .step-panel.active { display: block; animation: pop .35s ease; }
+    @keyframes pop { from { transform: scale(.97); opacity: 0; } }
+
+    .section-title {
+      font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--orange-deep); margin: 24px 0 12px; display: flex; align-items: center; gap: 8px;
     }
-    .dish .dish-body { flex: 1; }
-    .dish .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
-    .dish .thumb {
-      width: 86px; height: 86px; border-radius: 14px; background: #fafafa;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.4rem; overflow: hidden; flex-shrink: 0;
-      border: 1px solid #eee;
+    .section-title:first-child { margin-top: 0; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
+    .hint { font-size: .82rem; color: var(--brown-soft); margin-top: 10px; }
+    .cuisine-group-label {
+      font-size: .8rem; font-weight: 700; color: var(--brown-soft); margin: 14px 0 8px;
+      letter-spacing: .3px;
     }
-    .dish .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .dish h3 { color: #ff6b95; font-size: 1.15rem; }
-    .dish .meta { color: #777; font-size: .88rem; margin-top: 4px; }
-    .dish .desc { color: #444; margin-top: 6px; font-size: .95rem; }
-    .match {
-      margin-left: auto; background: #eee; border-radius: 999px;
-      padding: 6px 12px; font-weight: 700; color: #555; white-space: nowrap;
-      font-size: .9rem;
+    .cuisine-group { margin-bottom: 6px; }
+
+    /* selectable chips/cards */
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      padding: 9px 16px; border-radius: 14px; border: 2px solid rgba(59,36,23,.10);
+      background: rgba(255,253,249,.85); cursor: pointer; font-size: .93rem; font-weight: 600;
+      transition: all .18s; user-select: none; position: relative; color: var(--brown);
+      display: inline-flex; align-items: center; gap: 7px;
     }
-    .match.high { background: #d1f5d9; color: #1c7c36; }
-    .tag { display: inline-block; background: #f3e8ff; color: #7c3aed; border-radius: 6px; padding: 2px 8px; font-size: .78rem; margin: 4px 4px 0 0; }
-    .error { background: #ffe3e3; color: #b91c1c; padding: 12px; border-radius: 10px; display: none; margin-top: 12px; }
-    .rank { font-weight: 800; color: #ccc; font-size: 1.3rem; min-width: 30px; }
-    /* Restaurant suggestions */
-    .resto {
-      margin-top: 10px; background: #fff8ec; border: 1px solid #ffe1b3;
-      border-radius: 10px; padding: 10px 14px; font-size: .88rem; color: #7a5b2e;
+    .chip .chip-emoji { font-size: 1.1rem; }
+    .chip:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .chip.active {
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      border-color: var(--orange-deep); color: #fff;
+      box-shadow: 0 6px 16px rgba(217,95,22,.35);
     }
-    .resto strong { color: #b4661c; }
-    .resto .addr { color: #9a7a4a; margin-top: 2px; }
-    .resto a { color: #e07b00; text-decoration: none; font-weight: 600; }
-    .resto .loading { color: #a98; font-style: italic; }
+    .chip.active::before { content: "✓ "; font-weight: 800; }
+
+    /* budget slider */
+    .budget-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .budget-slider { flex: 1; min-width: 220px; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--orange); height: 8px; cursor: pointer;
+    }
+    .budget-display {
+      font-size: 1.25rem; font-weight: 800; color: var(--orange-deep);
+      background: var(--cream-2); padding: 10px 20px; border-radius: 999px;
+      border: 2px solid var(--gold-soft); white-space: nowrap;
+    }
+
+    /* location banner */
     .geo-banner {
-      display: none; margin-top: 16px; padding: 12px 16px; border-radius: 12px;
-      font-size: .92rem; background: #f0f7ff; border: 1px solid #cfe5ff; color: #2b5f9e;
+      display: none; margin-top: 14px; padding: 14px 18px; border-radius: 16px;
+      font-size: .92rem; background: rgba(232,197,131,.18); border: 1px solid var(--gold-soft);
+      color: var(--brown-soft);
     }
     .geo-banner.on { display: flex; align-items: center; gap: 10px; }
     .geo-banner button {
-      margin-left: auto; background: #2b5f9e; color: #fff; border: none;
-      border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: .85rem; font-weight: 600;
+      margin-left: auto; background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      color: #fff; border: none; border-radius: 999px; padding: 9px 18px; cursor: pointer;
+      font-size: .85rem; font-weight: 700; font-family: inherit;
+      box-shadow: 0 4px 12px rgba(217,95,22,.3); transition: transform .15s;
     }
+    .geo-banner button:hover { transform: translateY(-2px); }
+    .geo-banner button:disabled { opacity: .6; cursor: wait; }
+
+    /* buttons */
+    .btn {
+      font-size: 1rem; padding: 12px 20px; border-radius: 999px;
+      border: 2px solid rgba(59,36,23,.12); background: var(--white); cursor: pointer;
+      font-family: inherit; font-weight: 700; color: var(--brown-soft);
+      transition: all .18s;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange-deep); transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-2), var(--orange-deep)); color: #fff;
+      border: none; font-weight: 800; padding: 16px 34px; font-size: 1.08rem;
+      box-shadow: 0 10px 26px rgba(217,95,22,.42);
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 34px rgba(217,95,22,.5); }
+    .btn-primary:disabled { opacity: .6; cursor: wait; transform: none; }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
+    .actions {
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: center;
+      margin-top: 26px; padding-top: 24px; border-top: 1px dashed var(--gold-soft);
+    }
+    .cheer {
+      text-align: center; width: 100%; color: var(--brown-soft); font-size: .9rem; font-weight: 600;
+    }
+    .cheer em { font-style: normal; color: var(--orange-deep); }
+    .error {
+      background: #ffe3e3; color: #b91c1c; padding: 14px 18px; border-radius: 14px;
+      display: none; margin-top: 16px; font-size: .95rem;
+    }
+
+    /* ---------- results ---------- */
+    .result-head { text-align: center; margin-bottom: 26px; }
+    .result-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 800; }
+    .result-head h2 em { font-style: normal; color: var(--orange); }
+    .result-head .result-desc { color: var(--brown-soft); margin-top: 10px; max-width: 620px; margin-inline: auto; }
+    .dish {
+      display: flex; gap: 16px; padding: 18px; border-radius: 18px;
+      background: var(--white); border: 1px solid rgba(59,36,23,.07);
+      box-shadow: var(--shadow-sm); margin-bottom: 14px; align-items: flex-start;
+      transition: transform .22s, box-shadow .22s;
+      opacity: 0; transform: translateY(24px);
+    }
+    .dish.in { opacity: 1; transform: none; }
+    .dish:hover { box-shadow: var(--shadow-md); }
+    .dish .dish-body { flex: 1; min-width: 0; }
+    .dish .rank { font-weight: 800; color: var(--gold); font-size: 1.25rem; min-width: 34px; }
+    .dish .thumb {
+      width: 92px; height: 92px; border-radius: 16px; background: var(--cream-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(59,36,23,.06);
+    }
+    .dish .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .dish h3 { color: var(--orange-deep); font-size: 1.18rem; }
+    .dish .meta { color: var(--brown-soft); font-size: .88rem; margin-top: 4px; }
+    .dish .desc { color: var(--brown); margin-top: 6px; font-size: .95rem; }
+    .dish .detail-link {
+      display: inline-block; margin-top: 8px; color: var(--orange-deep); font-weight: 700;
+      font-size: .88rem; background: none; border: none; cursor: pointer;
+      font-family: inherit; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px;
+      transition: color .15s;
+    }
+    .dish .detail-link:hover { color: var(--orange); }
+
+    /* ---------- dish details modal ---------- */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000; display: flex;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(59, 36, 23, .45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      opacity: 0; transition: opacity .2s ease;
+    }
+    .modal-overlay.open { opacity: 1; }
+    .modal {
+      position: relative; background: rgba(255, 253, 249, .92); width: min(440px, 100%);
+      max-height: 88vh; overflow-y: auto; padding: 0;
+      transform: translateY(26px) scale(.95); transition: transform .22s ease;
+    }
+    .modal-overlay.open .modal { transform: none; }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,253,249,.92); color: var(--brown-soft); font-size: 1rem; font-weight: 700;
+      box-shadow: var(--shadow-sm); transition: background .2s, color .2s, transform .15s;
+    }
+    .modal-close:hover { background: var(--cream-2); color: var(--orange-deep); transform: rotate(90deg); }
+    .modal-media {
+      height: 190px; background: linear-gradient(135deg, var(--cream-2), var(--gold-soft));
+      display: grid; place-items: center; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .modal-media img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-emoji { font-size: 3.4rem; }
+    .modal-body { padding: 22px 26px 28px; }
+    .modal-eyebrow {
+      font-size: .72rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--orange-deep); background: var(--cream-2); border-radius: 999px;
+      padding: 5px 12px; display: inline-block; margin-bottom: 10px;
+    }
+    .modal-body h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+    .modal-body p { color: var(--brown); font-size: .95rem; }
+    .modal-section { margin-top: 12px; font-size: .9rem; color: var(--brown-soft); }
+    .modal-section b { color: var(--orange-deep); }
+    .modal-tags { margin-top: 14px; }
+    .match {
+      margin-left: auto; background: var(--cream-2); border-radius: 999px;
+      padding: 7px 14px; font-weight: 800; color: var(--brown-soft); white-space: nowrap;
+      font-size: .88rem; border: 1px solid rgba(59,36,23,.06);
+    }
+    .match.high { background: #d1f5d9; color: #1c7c36; border-color: #b5e8c2; }
+    .tag {
+      display: inline-block; background: var(--cream-2); color: var(--orange-deep);
+      border: 1px solid var(--gold-soft); border-radius: 999px;
+      padding: 3px 11px; font-size: .76rem; font-weight: 700; margin: 4px 4px 0 0;
+    }
+    .resto {
+      margin-top: 12px; background: rgba(232,197,131,.14); border: 1px solid var(--gold-soft);
+      border-radius: 14px; padding: 12px 16px; font-size: .88rem; color: var(--brown-soft);
+    }
+    .resto strong { color: var(--orange-deep); }
+    .resto .addr { color: var(--brown-soft); margin-top: 2px; }
+    .resto a { color: var(--orange-deep); text-decoration: none; font-weight: 700; }
+    .resto a:hover { text-decoration: underline; }
+    .resto .loading { color: var(--brown-soft); font-style: italic; }
+    .empty-state { text-align: center; padding: 40px 20px; }
+    .empty-state .empty-emoji { font-size: 3.2rem; display: block; margin-bottom: 14px; }
+    .empty-state h3 { font-size: 1.3rem; font-weight: 800; }
+    .empty-state p { color: var(--brown-soft); margin: 10px 0 22px; }
+
+    /* ---------- footer (shared with landing) ---------- */
+    footer {
+      background: var(--brown); color: #e9dcc8; padding: 54px 24px 26px; position: relative; z-index: 2;
+    }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 38px; }
+    .footer-grid h4 { color: #fff; font-size: .95rem; margin-bottom: 16px; letter-spacing: .5px; }
+    .footer-grid ul { list-style: none; }
+    .footer-grid ul li { margin: 9px 0; }
+    .footer-grid a { color: #e9dcc8; font-size: .92rem; cursor: pointer; }
+    .footer-grid a:hover { color: var(--orange-2); }
+    .footer-brand p { font-size: .92rem; margin-top: 12px; max-width: 300px; color: #cbb79c; }
+    .footer-bottom {
+      max-width: 1180px; margin: 36px auto 0; padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      text-align: center; font-size: .85rem; color: #cbb79c;
+    }
+    @media (max-width: 840px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🍽️ Food Finder</h1>
-      <p>Tell us what you love — we'll find dishes made for you.</p>
-      <p id="geoStatus" style="font-size:.95rem; margin-top:6px">📍 Locating you…</p>
-    </header>
+  <!-- animated background layers (identical to landing) -->
+  <div class="bg-layer bg-gradient"></div>
+  <div class="bg-layer bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+  <div class="bg-layer bg-particles" id="particles"></div>
+  <div class="bg-layer bg-glow" id="spotlight"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-    <div class="card" id="wizardCard">
+  <!-- ---------- navigation (identical to landing; Discover Food is plain —
+       no active styling and no reload when already on /find) ---------- -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="/">
+      <span class="badge">🍽️</span> Food<span style="color:var(--orange)">Finder</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#discover" id="navDiscover">Discover Food</a></li>
+      <li><a href="/#restaurants">Restaurants</a></li>
+      <li><a href="/#promos">Promotions</a></li>
+      <li><a href="/#about">About Us</a></li>
+      <li><a href="/find" class="nav-cta" id="navFindBtn">Find My Food</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- ---------- page header ---------- -->
+  <div class="page-head">
+    <span class="eyebrow">Food Discovery Wizard</span>
+    <h1>Let's Find Something <em>Delicious!</em></h1>
+    <div><span class="page-emoji">🍜</span><span class="page-emoji">🌶️</span><span class="page-emoji">🍛</span></div>
+    <p>Tell us what you're craving, and we'll find the perfect food for you.</p>
+    <p id="geoStatus" style="font-size:.9rem; margin-top:10px; color:var(--brown-soft)">📍 Locating you…</p>
+  </div>
+
+  <!-- ---------- wizard dashboard ---------- -->
+  <div class="board">
+    <div class="glass card" id="wizardCard">
       <div class="steps" id="stepDots"></div>
 
-      <!-- Step 1: cuisine & categories -->
+      <!-- Step 1: cuisine & food type -->
       <div class="step-panel active" data-step="0">
-        <div class="section-title">🍴 Cuisines you enjoy</div>
+        <div class="section-title">🍴 Cuisine Selection</div>
         <div id="cuisineGroups"></div>
 
-        <div class="section-title">🥡 Food categories</div>
+        <div class="section-title">🥡 Food Type</div>
         <div class="chips" id="categoryChips"></div>
         <div class="hint">Not tied to any country — think Fast Food, Seafood, BBQ and more.</div>
       </div>
 
       <!-- Step 2: taste & diet -->
       <div class="step-panel" data-step="1">
-        <div class="section-title">👅 Taste profile</div>
+        <div class="section-title">👅 Taste Profile</div>
         <div class="chips" id="tasteChips"></div>
 
-        <div class="section-title">🥦 Dietary needs (things to avoid)</div>
+        <div class="section-title">🥦 Dietary Preferences (things to avoid)</div>
         <div class="chips" id="dietChips"></div>
       </div>
 
-      <!-- Step 3: spice, meal & location -->
+      <!-- Step 3: budget, spice, meal & location -->
       <div class="step-panel" data-step="2">
+        <div class="section-title">💰 Budget per person</div>
+        <div class="budget-row">
+          <div class="budget-slider">
+            <input type="range" id="budgetSlider" min="5" max="200" step="5" value="30" />
+            <div class="hint">Slide to set how much you'd like to spend — RM5 to RM200.</div>
+          </div>
+          <div class="budget-display" id="budgetDisplay">RM 30</div>
+        </div>
+
         <div class="section-title">🌶️ Preferred spice level</div>
         <div class="chips" id="spiceChips"></div>
 
         <div class="section-title">🕐 Meal type</div>
         <div class="chips" id="mealChips"></div>
 
-        <div class="section-title">📍 Nearby restaurants</div>
+        <div class="section-title">📍 Location</div>
         <div class="geo-banner" id="geoBanner">
           <span id="geoText">Checking your location — we asked when you opened the site, so suggestions are ready when your dishes are.</span>
           <button id="geoBtn">Share location</button>
@@ -164,25 +484,83 @@
         <button class="btn btn-secondary" id="nextBtn">Next →</button>
       </div>
 
-      <button class="btn btn-primary" id="findBtn" style="display:none">Find My Dishes 🍜</button>
+      <div class="actions">
+        <button class="btn btn-secondary" id="resetBtn">↺ Reset Filters</button>
+        <button class="btn btn-primary" id="findBtn" style="display:none">✨ Find My Food</button>
+        <div class="cheer">Your next <em>favourite meal</em> is just one click away! 🍀</div>
+      </div>
       <div class="error" id="error"></div>
     </div>
 
-    <div class="card result" id="result" style="display:none">
-      <h2 id="resultTitle">Your recommendations</h2>
+    <!-- ---------- results ---------- -->
+    <div class="glass card result" id="result" style="display:none">
+      <div class="result-head">
+        <h2>Your Food <em>Matches!</em> 🎉</h2>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
       <div class="geo-banner" id="resGeoBanner">
         <span id="resGeoText"></span>
         <button id="resGeoBtn">Share location</button>
       </div>
       <div id="dishes"></div>
-      <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:8px">← Change my preferences</button>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <span class="empty-emoji">🔍🍽️</span>
+        <h3>No matching dishes found</h3>
+        <p>Your filters are a little too specific — try removing a cuisine or two, or loosen your dietary needs.</p>
+        <button class="btn btn-primary" id="emptyAdjustBtn">↺ Adjust My Filters</button>
+      </div>
+      <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:10px">← Change my preferences</button>
     </div>
   </div>
 
+  <!-- ---------- footer (identical to landing) ---------- -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="/" style="color:#fff">
+          <span class="badge">🍽️</span> Food<span style="color:var(--orange-2)">Finder</span>
+        </a>
+        <p>Malaysia's friendly food discovery prototype — good food, great mood, zero guesswork.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/find">Discover Food</a></li>
+          <li><a href="/#restaurants">Restaurants</a></li>
+          <li><a href="/#promos">Promotions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a>✉️ hello@foodfinder.demo</a></li>
+          <li><a>📞 +60 12-345 6789</a></li>
+          <li><a>📍 Kuala Lumpur, Malaysia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 FoodFinder · Jom Bina Hackathon 2026</div>
+  </footer>
+
   <script>
+    // ====================================================================
+    // Preference options — all original options preserved, cuisine groups
+    // expanded so every cuisine in the dish data is selectable.
+    // ====================================================================
     const OPTIONS = {
       cuisineGroups: [
-        { emoji: "🌏", label: "Asian", cuisines: ["Chinese", "Japanese", "Korean", "Thai", "Malaysian", "Indonesian", "Singaporean"] },
+        { emoji: "🌏", label: "Asian", cuisines: ["Chinese", "Japanese", "Korean", "Thai", "Vietnamese", "Malaysian", "Singaporean", "Indonesian", "Filipino", "Taiwanese", "Hong Kong"] },
+        { emoji: "🍔", label: "Western", cuisines: ["Western", "Italian", "French", "Spanish", "Portuguese", "British", "German", "American", "Mediterranean", "Australian"] },
+        { emoji: "🧆", label: "Indian & Middle Eastern", cuisines: ["Indian", "Middle Eastern", "Turkish", "Lebanese", "Persian (Iranian)"] },
+        { emoji: "🌍", label: "Others", cuisines: ["Mexican", "Greek", "Fusion", "Moroccan", "Ethiopian", "Brazilian", "Caribbean", "African"] },
       ],
       foodCategories: [
         ["🍟 Fast Food", "Fast Food"], ["🦐 Seafood", "Seafood"], ["🥗 Vegetarian", "Vegetarian"],
@@ -208,8 +586,19 @@
       "Fast Food": "🍟", "Seafood": "🦐", "Vegetarian": "🥗", "Vegan": "🌱",
       "BBQ / Grill": "🔥", "Steakhouse": "🥩", "Buffet": "🍱", "Fusion": "🍜"
     };
+    // Decorative emoji per cuisine chip (display only — values unchanged)
+    const CUISINE_EMOJI = {
+      Chinese: "🥡", Japanese: "🍣", Korean: "🍲", Thai: "🌶️", Vietnamese: "🍜",
+      Malaysian: "🇲🇾", Singaporean: "🦀", Indonesian: "🍢", Filipino: "🍗",
+      Taiwanese: "🥟", "Hong Kong": "🥟", Western: "🍔", Italian: "🍕", French: "🥐",
+      Spanish: "🥘", Portuguese: "🐟", British: "🫖", German: "🥨", American: "🍔",
+      Mediterranean: "🫒", Australian: "🥑", Indian: "🍛", "Middle Eastern": "🧆",
+      Turkish: "🥙", Lebanese: "🥙", "Persian (Iranian)": "🍚", Mexican: "🌮",
+      Greek: "🫒", Fusion: "🍜", Moroccan: "🍲", Ethiopian: "🍲", Brazilian: " BBQ",
+      Caribbean: "🥭", African: "🌍"
+    };
 
-    const prefs = { cuisines: [], categories: [], tastes: [], diets: [], spice: null, mealType: null };
+    const prefs = { cuisines: [], categories: [], tastes: [], diets: [], spice: null, mealType: null, budget: 30 };
 
     function buildChips(el, values, key, isSpice = false, isMeal = false) {
       values.forEach((v) => {
@@ -218,7 +607,8 @@
         // plain string chips vs [label, value] pairs (spice, meals, emoji labels)
         const label = typeof v === 'string' ? v : v[0];
         const value = typeof v === 'string' ? v : v[1];
-        chip.textContent = label;
+        const emoji = CUISINE_EMOJI[value] || '';
+        chip.innerHTML = emoji ? `<span class="chip-emoji">${emoji}</span>${label}` : label;
         chip.onclick = () => {
           if (isSpice || isMeal) {
             [...el.children].forEach((c) => c.classList.remove('active'));
@@ -255,8 +645,16 @@
     buildChips(document.getElementById('spiceChips'), OPTIONS.spice, 'spice', true);
     buildChips(document.getElementById('mealChips'), OPTIONS.meals, 'mealType', false, true);
 
+    // Budget slider — display only; sent along with prefs for future use
+    const budgetSlider = document.getElementById('budgetSlider');
+    const budgetDisplay = document.getElementById('budgetDisplay');
+    budgetSlider.addEventListener('input', () => {
+      prefs.budget = Number(budgetSlider.value);
+      budgetDisplay.textContent = 'RM ' + budgetSlider.value;
+    });
+
     // ---- Step wizard ----
-    const STEP_NAMES = ['🍴 Cuisine', '👅 Taste & Diet', '🌶️ Final touches'];
+    const STEP_NAMES = ['🍴 Cuisine', '👅 Taste & Diet', '✨ Final Touches'];
     let currentStep = 0;
     const panels = [...document.querySelectorAll('.step-panel')];
     const dotsEl = document.getElementById('stepDots');
@@ -272,11 +670,23 @@
       panels.forEach((p, i) => p.classList.toggle('active', i === currentStep));
       document.getElementById('backBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
       document.getElementById('nextBtn').style.display = currentStep === panels.length - 1 ? 'none' : 'inline-block';
-      document.getElementById('findBtn').style.display = currentStep === panels.length - 1 ? 'block' : 'none';
+      document.getElementById('findBtn').style.display = currentStep === panels.length - 1 ? 'inline-block' : 'none';
     }
     document.getElementById('nextBtn').onclick = () => { currentStep = Math.min(currentStep + 1, panels.length - 1); renderSteps(); };
     document.getElementById('backBtn').onclick = () => { currentStep = Math.max(currentStep - 1, 0); renderSteps(); };
     renderSteps();
+
+    // ---- Reset Filters ----
+    document.getElementById('resetBtn').onclick = () => {
+      prefs.cuisines = []; prefs.categories = []; prefs.tastes = []; prefs.diets = [];
+      prefs.spice = null; prefs.mealType = null; prefs.budget = 30;
+      document.querySelectorAll('.chip.active').forEach((c) => c.classList.remove('active'));
+      budgetSlider.value = 30;
+      budgetDisplay.textContent = 'RM 30';
+      document.getElementById('error').style.display = 'none';
+      currentStep = 0;
+      renderSteps();
+    };
 
     // ---- Geolocation ----
     // Ask for location permission on page load, not after preferences are
@@ -390,20 +800,50 @@
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Find My Dishes 🍜';
+        btn.textContent = '✨ Find My Food';
       }
     };
 
-    document.getElementById('againBtn').onclick = () => {
+    function backToWizard() {
       document.getElementById('result').style.display = 'none';
       document.getElementById('wizardCard').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+    }
+    document.getElementById('againBtn').onclick = backToWizard;
+    document.getElementById('emptyAdjustBtn').onclick = backToWizard;
+
+    // Discover Food from /find: go home and land on the categories section.
+    // The href (/#discover) does the navigation; the smooth scroll itself
+    // runs on the landing page (see landing.html's hash handler).
+
+    // Nav "Find My Food": when we're already on /find, return to the wizard
+    // dashboard instead of navigating (which would reload the page and lose
+    // whatever step the user is on).
+    document.getElementById('navFindBtn').addEventListener('click', (e) => {
+      if (document.getElementById('wizardCard').style.display === 'none') {
+        e.preventDefault();
+        backToWizard();
+      }
+    });
+
+    // Results intro line, built from what the user actually selected
+    function describePrefs() {
+      const bits = [];
+      if (prefs.cuisines.length) bits.push(prefs.cuisines.slice(0, 3).join(', ') + (prefs.cuisines.length > 3 ? ' and more' : '') + ' food');
+      if (prefs.tastes.length) bits.push(prefs.tastes.join(' & ') + ' flavours');
+      if (prefs.spice !== null) bits.push(SPICE_LABEL[prefs.spice].replace(/[^A-Za-z ]/g, '').trim().toLowerCase() + ' spice');
+      if (prefs.mealType) bits.push('for ' + prefs.mealType);
+      if (prefs.diets.length) bits.push(prefs.diets.join(', '));
+      return bits.length
+        ? 'Based on your preferences — ' + bits.join(' · ') + ' — here are the dishes we think you\'ll love:'
+        : 'Here are the dishes we think you\'ll love:';
+    }
 
     function render(recs) {
       const box = document.getElementById('dishes');
-      document.getElementById('resultTitle').textContent =
-        `Your top ${recs.length} match${recs.length === 1 ? '' : 'es'}`;
+      document.getElementById('resultDesc').textContent = describePrefs();
+      document.getElementById('emptyState').style.display = recs.length ? 'none' : 'block';
+      document.getElementById('againBtn').style.display = recs.length ? 'block' : 'none';
       box.innerHTML = '';
       // Relative match %: scale each dish between the best and weakest dish in
       // this result set, so the top pick always reads as the clear winner.
@@ -428,13 +868,62 @@
             <div class="meta">${d.cuisine} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
             <div class="desc">${d.description}</div>
             <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <button class="detail-link" data-dish-index="${i}">View Details →</button>
             ${userLocation ? '<div class="resto"><span class="loading">🔎 Finding restaurants within 10 km of you…</span></div>' : ''}
           </div>
           <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% match</div>`;
+        div.querySelector('.detail-link').onclick = () => openDishModal(d, div.querySelector('.thumb'));
         box.appendChild(div);
         attachPhoto(div.querySelector('.thumb'), d);
+        // staggered reveal
+        setTimeout(() => div.classList.add('in'), 80 * i);
       });
     }
+
+    // ---- Dish details modal (in-page, no external navigation) ----
+    // Modal shows verified dish fields only: description and taste tags come
+    // from dishes.json; there is no ingredients field, so none are listed —
+    // allergens are shown as the closest verified "contains" info.
+    let modalOpen = false;
+    function openDishModal(d, thumbEl) {
+      closeModal();
+      modalOpen = true;
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-overlay';
+      overlay.id = 'dishModal';
+      const img = thumbEl?.querySelector('img');
+      const photo = img ? img.outerHTML : `<span class="modal-emoji">${(d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️'}</span>`;
+      const tasteLine = (d.taste || []).join(', ') || 'balanced';
+      overlay.innerHTML = `
+        <div class="modal glass" role="dialog" aria-modal="true" aria-label="${d.name} details">
+          <button class="modal-close" aria-label="Close">✕</button>
+          <div class="modal-media">${photo}</div>
+          <div class="modal-body">
+            <span class="modal-eyebrow">${d.cuisine} · ${SPICE_LABEL[d.spice] || 'No spice'}</span>
+            <h3>${d.name}</h3>
+            <p>${d.description}</p>
+            <div class="modal-section"><b>Taste Profile:</b> ${tasteLine}.</div>
+            <div class="modal-section"><b>Good for:</b> ${(d.mealTypes || []).join(', ') || 'any time'}.</div>
+            ${(d.allergens || []).length ? `<div class="modal-section"><b>Contains:</b> ${d.allergens.join(', ')}.</div>` : ''}
+            ${d.vegetarian ? '<div class="modal-section">🌱 Vegetarian</div>' : ''}
+            ${(d.categories || []).length ? `<div class="modal-tags">${d.categories.map((c) => `<span class="tag">${c}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>`;
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+      overlay.querySelector('.modal-close').onclick = closeModal;
+      requestAnimationFrame(() => overlay.classList.add('open'));
+    }
+    function closeModal() {
+      const m = document.getElementById('dishModal');
+      if (!m) return;
+      m.classList.remove('open');
+      setTimeout(() => { m.remove(); }, 200);
+      document.body.style.overflow = '';
+      modalOpen = false;
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalOpen) closeModal(); });
 
     // ---- Dish photos from Wikipedia (free images, CORS-friendly REST API) ----
     // Each dish carries a `wiki` article title in dishes.json; falls back to emoji.
@@ -457,7 +946,6 @@
       img.src = url;
     }
 
-    // ---- Restaurant suggestions via OpenStreetMap Overpass ----
     // ---- Nearby food venues via OpenStreetMap Overpass ----
     // Not just restaurants: mamak stalls, roadside stores and cafes are usually
     // tagged amenity=fast_food / food_court / cafe, and food-selling shops
@@ -752,6 +1240,27 @@
         }
       });
     }
+
+    // ====================================================================
+    // Shared landing-page ambience: nav, spotlight, cursor glow, particles
+    // ====================================================================
+    const nav = document.getElementById('nav');
+    const navLinks = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+    document.getElementById('navBurger').onclick = () => navLinks.classList.toggle('open');
+    navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      const spot = document.getElementById('spotlight');
+      addEventListener('mousemove', (e) => {
+        spot.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
+        spot.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
+      }, { passive: true });
+    }
+
+    // interactive cursor + emoji physics: shared effects.js (loaded last)
   </script>
+  <script src="/effects.js"></script>
 </body>
 </html>

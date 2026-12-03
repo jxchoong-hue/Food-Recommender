@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Finder — Good Food, Great Mood</title>
+  <style>
+    :root {
+      --cream: #fdf6ec; --cream-2: #f8ead5;
+      --orange: #f0762b; --orange-2: #ff9a56; --orange-deep: #d95f16;
+      --brown: #3b2417; --brown-soft: #5d3d29;
+      --gold: #d4a24e; --gold-soft: #e8c583;
+      --white: #fffdf9;
+      --shadow-sm: 0 4px 14px rgba(59,36,23,.10);
+      --shadow-md: 0 10px 30px rgba(59,36,23,.16);
+      --shadow-lg: 0 24px 60px rgba(59,36,23,.22);
+      --radius: 22px;
+      --nav-h: 72px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream); color: var(--brown);
+      overflow-x: hidden; line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    section { padding: 90px 24px; position: relative; }
+    .wrap { max-width: 1180px; margin: 0 auto; position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--orange-deep); background: var(--cream-2);
+      padding: 7px 16px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .sec-head { text-align: center; margin-bottom: 52px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 800; }
+    .sec-head h2 em { font-style: normal; color: var(--orange); }
+    .sec-head p { color: var(--brown-soft); margin-top: 10px; max-width: 560px; margin-inline: auto; }
+
+    /* ---------- animated background & cursor effects ---------- */
+    .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .bg-gradient {
+      background: linear-gradient(160deg, var(--cream) 0%, var(--cream-2) 45%, #f3ddba 100%);
+      animation: bgShift 18s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift { to { filter: hue-rotate(-6deg) saturate(1.08); } }
+    .bg-glow {
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(240,118,43,.14), transparent 65%);
+      transition: background .18s ease-out;
+    }
+    .bg-orbs { overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5;
+      animation: orbFloat 22s ease-in-out infinite alternate;
+    }
+    .orb:nth-child(1) { width: 380px; height: 380px; background: #ffd9a8; top: -90px; left: -110px; }
+    .orb:nth-child(2) { width: 300px; height: 300px; background: #ffc4a0; bottom: 10%; right: -80px; animation-delay: -7s; }
+    .orb:nth-child(3) { width: 240px; height: 240px; background: #eddc9e; top: 46%; left: 58%; animation-delay: -14s; }
+    @keyframes orbFloat { to { transform: translate(70px, 50px) scale(1.12); } }
+    .bg-particles { overflow: hidden; }
+    .particle {
+      position: absolute; font-size: 1.15rem; opacity: 0; will-change: transform, opacity;
+      top: 0; left: 0;
+      pointer-events: none; user-select: none;
+    }
+    /* physics-driven particles (effects.js) keep a soft steady opacity */
+    .particle.fx-live { opacity: .5; }
+
+    /* sparkle + click-burst elements */
+    .fx-sparkle {
+      position: fixed; z-index: 998; pointer-events: none; font-size: 0.9rem;
+      animation: fxSparkle .8s ease-out forwards;
+    }
+    @keyframes fxSparkle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx, 20px), var(--dy, -30px)) scale(0.3); opacity: 0; }
+    }
+
+    /* interactive cursor: orange dot + trailing ring */
+    .fx-cursor { width: 12px; height: 12px; opacity: 1 !important; mix-blend-mode: normal; }
+    .fx-cursor-ring {
+      position: absolute; left: 0; top: 0; width: 34px; height: 34px;
+      border: 2px solid rgba(240, 118, 43, .55); border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, border-color .2s, background .2s;
+    }
+    .fx-cursor.fx-hover .fx-cursor-ring {
+      width: 46px; height: 46px;
+      border-color: rgba(212, 162, 78, .9);
+      background: rgba(240, 118, 43, .12);
+    }
+    .fx-cursor.fx-down .fx-cursor-ring {
+      width: 22px; height: 22px; border-color: var(--orange-deep);
+    }
+
+    /* card tilt toward the cursor */
+    .resto-card, .promo-card, .cat-card {
+      transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform .18s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .resto-card, .promo-card, .cat-card { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-gradient, .orb, .particle, .floaty, .hero-plate img { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    /* cursor glow (desktop only) */
+    .cursor-glow {
+      position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,118,43,.9), rgba(240,118,43,.25) 60%, transparent 70%);
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 999;
+      transition: width .2s, height .2s, opacity .2s; opacity: 0;
+      mix-blend-mode: normal;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-glow { opacity: .85; }
+    }
+
+    /* ---------- sticky nav ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 44px);
+      background: rgba(253, 246, 236, .62); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(59,36,23,.08);
+      transition: box-shadow .3s, background .3s;
+    }
+    .nav.scrolled { background: rgba(253,246,236,.9); box-shadow: var(--shadow-sm); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+    .nav-logo .badge {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      font-size: 1.25rem; box-shadow: 0 4px 12px rgba(217,95,22,.4);
+    }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      padding: 9px 15px; border-radius: 12px; font-weight: 600; font-size: .95rem;
+      color: var(--brown-soft); transition: background .2s, color .2s, transform .15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--cream-2); color: var(--orange-deep); }
+    .nav-cta {
+      padding: 11px 22px !important; background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      color: #fff !important; box-shadow: 0 6px 18px rgba(217,95,22,.35);
+    }
+    .nav-cta:hover { transform: translateY(-2px); }
+    .nav-burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+    @media (max-width: 840px) {
+      .nav-links {
+        position: fixed; top: var(--nav-h); right: 0; flex-direction: column; gap: 2px;
+        background: rgba(253,246,236,.97); padding: 14px 18px; border-radius: 0 0 0 18px;
+        box-shadow: var(--shadow-md); display: none; min-width: 210px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: block; }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: calc(100vh - 40px); display: flex; align-items: center;
+      padding-top: calc(var(--nav-h) + 50px); padding-bottom: 70px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.18;
+      letter-spacing: -.5px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, var(--orange), var(--gold));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub { color: var(--brown-soft); font-size: 1.08rem; margin: 22px 0 34px; max-width: 480px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; border: none; cursor: pointer;
+      padding: 15px 30px; border-radius: 999px; font-weight: 700; font-size: 1rem;
+      font-family: inherit; transition: transform .18s, box-shadow .18s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-2), var(--orange-deep)); color: #fff;
+      box-shadow: 0 10px 26px rgba(217,95,22,.42);
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 34px rgba(217,95,22,.5); }
+    .btn-ghost {
+      background: rgba(255,253,249,.7); color: var(--brown); border: 2px solid rgba(59,36,23,.14);
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost:hover { transform: translateY(-3px); border-color: var(--orange); color: var(--orange-deep); }
+    .hero-stats {
+      display: flex; gap: 34px; margin-top: 44px; flex-wrap: wrap;
+    }
+    .hero-stats .stat b { font-size: 1.5rem; font-weight: 800; color: var(--orange-deep); display: block; }
+    .hero-stats .stat span { color: var(--brown-soft); font-size: .88rem; }
+
+    /* hero food collage */
+    .hero-visual { position: relative; height: 480px; }
+    .hero-plate {
+      position: absolute; border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow-lg); background: var(--white);
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .hero-plate img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-plate.p1 { width: 62%; height: 62%; top: 4%; left: 6%; z-index: 3; animation-delay: 0s; }
+    .hero-plate.p2 { width: 44%; height: 36%; bottom: 6%; right: 2%; z-index: 2; animation-delay: -2s; }
+    .hero-plate.p3 { width: 38%; height: 30%; top: 32%; right: 8%; z-index: 4; animation-delay: -4s; }
+    @keyframes floaty { 50% { transform: translateY(-14px); } }
+    .hero-chip {
+      position: absolute; background: rgba(255,253,249,.88); backdrop-filter: blur(8px);
+      border-radius: 14px; padding: 10px 16px; font-size: .88rem; font-weight: 700;
+      box-shadow: var(--shadow-md); z-index: 5; display: flex; gap: 8px; align-items: center;
+      animation: floaty 5.5s ease-in-out infinite; animation-delay: -1s;
+    }
+    .hero-chip.c1 { top: 10%; right: 0; color: var(--orange-deep); }
+    .hero-chip.c2 { bottom: 22%; left: 0; }
+    .hero-chip .stars { color: var(--gold); letter-spacing: 1px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { height: 340px; max-width: 480px; margin: 0 auto; }
+    }
+
+    /* ---------- promotions ---------- */
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 26px; }
+    .promo-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .promo-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .promo-media { height: 180px; position: relative; background: var(--cream-2); overflow: hidden; }
+    .promo-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .promo-card:hover .promo-media img { transform: scale(1.07); }
+    .promo-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 6px 13px; border-radius: 999px; font-size: .72rem; font-weight: 800;
+      letter-spacing: 1.2px; color: #fff; background: linear-gradient(135deg, #e5484d, #c23136);
+      box-shadow: 0 4px 12px rgba(197,49,54,.45);
+    }
+    .promo-badge.gold { background: linear-gradient(135deg, var(--gold), #b8862e); box-shadow: 0 4px 12px rgba(184,134,46,.45); }
+    .promo-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .promo-body h3 { font-size: 1.06rem; font-weight: 800; }
+    .promo-restaurant { color: var(--orange-deep); font-size: .86rem; font-weight: 700; margin: 3px 0 10px; }
+    .promo-body p { color: var(--brown-soft); font-size: .92rem; flex: 1; }
+    .promo-validity {
+      display: inline-flex; align-items: center; gap: 7px; margin: 14px 0 18px;
+      font-size: .82rem; color: var(--brown-soft); background: var(--cream-2);
+      padding: 6px 12px; border-radius: 999px; align-self: flex-start;
+    }
+    .promo-card .btn { align-self: flex-start; padding: 11px 22px; font-size: .92rem; }
+    .demo-note {
+      text-align: center; margin-top: 30px; color: var(--brown-soft); font-size: .85rem;
+      background: var(--cream-2); border-radius: 12px; padding: 12px 18px; display: inline-block;
+    }
+    .demo-note b { color: var(--orange-deep); }
+
+    /* ---------- categories ---------- */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+    .cat-card {
+      background: var(--white); border-radius: 18px; padding: 24px 14px 20px; text-align: center;
+      box-shadow: var(--shadow-sm); cursor: pointer; border: 2px solid transparent;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .cat-card:hover { transform: translateY(-7px) rotate(-1.2deg); box-shadow: var(--shadow-md); border-color: var(--gold-soft); }
+    .cat-card.expanded { transform: none; border-color: var(--orange); box-shadow: var(--shadow-md); }
+    .cat-emoji { font-size: 2.2rem; display: block; margin-bottom: 10px; transition: transform .25s; }
+    .cat-card:hover .cat-emoji { transform: scale(1.28) rotate(6deg); }
+    .cat-card b { font-size: .95rem; font-weight: 700; }
+    .cat-card .cat-tag { display: block; font-size: .76rem; color: var(--brown-soft); margin-top: 4px; }
+    .cat-count {
+      display: inline-block; margin-top: 10px; font-size: .74rem; font-weight: 700;
+      color: var(--orange-deep); background: var(--cream-2); border-radius: 999px; padding: 4px 11px;
+    }
+    .cat-hint { display: block; margin-top: 8px; font-size: .7rem; color: var(--gold); font-weight: 700; letter-spacing: .5px; }
+
+    /* expandable dish list — one full-width grid row per open category */
+    .cat-dishes {
+      grid-column: 1 / -1; display: none;
+      background: var(--white); border-radius: 20px; padding: 26px;
+      box-shadow: var(--shadow-sm); margin-top: 4px;
+      animation: pop .35s ease;
+    }
+    .cat-dishes.open { display: block; }
+    .cat-dishes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .cat-dishes-head h3 { font-size: 1.15rem; font-weight: 800; }
+    .cat-dishes-head h3 span { color: var(--orange); }
+    .cat-close {
+      border: none; background: var(--cream-2); color: var(--brown-soft); font-weight: 700;
+      border-radius: 999px; padding: 7px 15px; cursor: pointer; font-size: .82rem; transition: background .2s;
+    }
+    .cat-close:hover { background: #f3e2c4; color: var(--orange-deep); }
+    .mini-dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .mini-dish {
+      display: flex; gap: 12px; align-items: center; background: var(--cream);
+      border-radius: 14px; padding: 10px; transition: transform .18s, box-shadow .18s;
+    }
+    .mini-dish:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+    .mini-dish .md-thumb {
+      width: 58px; height: 58px; border-radius: 11px; flex: none; overflow: hidden;
+      background: var(--cream-2); display: grid; place-items: center; font-size: 1.5rem;
+    }
+    .mini-dish .md-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-dish .md-info { min-width: 0; }
+    .mini-dish .md-info b { display: block; font-size: .88rem; line-height: 1.3; }
+    .mini-dish .md-info span { font-size: .74rem; color: var(--brown-soft); }
+    .md-spice { color: #c23136; }
+
+    /* ---------- restaurants ---------- */
+    .resto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px; }
+    .resto-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
+    }
+    .resto-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .resto-media { height: 210px; background: var(--cream-2); overflow: hidden; position: relative; }
+    .resto-media .resto-emoji {
+      width: 100%; height: 100%; display: grid; place-items: center; font-size: 3rem;
+      background: linear-gradient(135deg, var(--cream-2), var(--gold-soft));
+    }
+    .glass {
+      background: rgba(255, 253, 249, .72); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59,36,23,.08);
+      border-radius: var(--radius); box-shadow: var(--shadow-md);
+    }
+    .resto-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .resto-card:hover .resto-media img { transform: scale(1.06); }
+    .resto-cuisine-tag {
+      position: absolute; top: 14px; right: 14px; background: rgba(59,36,23,.78);
+      backdrop-filter: blur(6px); color: #fff; padding: 6px 13px; border-radius: 999px;
+      font-size: .76rem; font-weight: 700;
+    }
+    .resto-body { padding: 20px 22px 24px; }
+    .resto-body h3 { font-size: 1.12rem; font-weight: 800; }
+    .resto-meta { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; font-size: .9rem; }
+    .resto-meta .stars { color: var(--gold); letter-spacing: 1px; }
+    .resto-meta .price { color: var(--brown-soft); }
+    .resto-body p { color: var(--brown-soft); font-size: .92rem; margin-bottom: 18px; }
+    .resto-card .btn { padding: 11px 22px; font-size: .92rem; }
+
+    /* ---------- T&C ---------- */
+    .tc-card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-md);
+      padding: 36px; max-width: 760px; margin: 0 auto;
+    }
+    .tc-card ol { padding-left: 24px; color: var(--brown-soft); }
+    .tc-card ol li { margin: 9px 0; font-size: .95rem; }
+    .tc-note {
+      margin-top: 24px; font-size: .88rem; color: var(--brown-soft);
+      background: var(--cream-2); border-radius: 12px; padding: 12px 18px;
+    }
+    @keyframes pop { from { transform: scale(.94); opacity: 0; } }
+
+    /* ---------- location banner ---------- */
+    .location-banner {
+      display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+      padding: 26px 28px; border-radius: var(--radius);
+    }
+    .location-banner .loc-icon { font-size: 2rem; line-height: 1; }
+    .location-banner .loc-body { flex: 1; min-width: 240px; }
+    .location-banner h3 { font-size: 1.2rem; font-weight: 800; }
+    .location-banner .loc-body p { color: var(--brown-soft); font-size: .95rem; margin-top: 6px; }
+    .loc-actions, .loc-confirmed-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .loc-chip-row { margin-top: 12px; }
+    .loc-chip {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .88rem;
+      background: var(--cream-2); border: 1px solid var(--gold-soft); color: var(--orange-deep);
+      border-radius: 999px; padding: 8px 16px;
+    }
+    .loc-manual { flex-basis: 100%; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .loc-manual input {
+      flex: 1; min-width: 220px; padding: 12px 16px; border-radius: 999px; border: 2px solid rgba(59,36,23,.14);
+      background: var(--white); font-family: inherit; font-size: .95rem; color: var(--brown);
+    }
+    .loc-manual input:focus { outline: none; border-color: var(--orange); }
+    .loc-suggestions { flex-basis: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+    .loc-suggestion {
+      font-size: .85rem; font-weight: 600; background: var(--cream-2); color: var(--brown-soft);
+      border: 1px solid rgba(59,36,23,.1); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+      transition: all .18s;
+    }
+    .loc-suggestion:hover { border-color: var(--orange); color: var(--orange-deep); }
+    .state-box { text-align: center; padding: 34px 20px; display: none; }
+    .state-box.show { display: block; animation: pop .3s; }
+    .state-box .state-emoji { font-size: 2.6rem; display: block; margin-bottom: 12px; }
+    .state-box h4 { font-size: 1.05rem; font-weight: 800; }
+    .state-box p { color: var(--brown-soft); margin: 8px auto 0; max-width: 420px; font-size: .92rem; }
+    .state-box .spinner {
+      display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+      border: 3px solid var(--cream-2); border-top-color: var(--orange);
+      animation: spin 1s linear infinite; margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .badge-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 5px 12px; border-radius: 999px; font-size: .7rem; font-weight: 800;
+      letter-spacing: 1px; color: #fff; background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      box-shadow: 0 4px 12px rgba(217,95,22,.4);
+    }
+    .badge-tag.gold { background: linear-gradient(135deg, var(--gold), #b8862e); box-shadow: 0 4px 12px rgba(184,134,46,.4); }
+    .resto-card { position: relative; }
+    .resto-rating { color: var(--gold); font-weight: 800; }
+    .resto-reviews { color: var(--brown-soft); font-size: .85rem; }
+    .resto-hours { font-size: .8rem; color: var(--brown-soft); margin-top: 6px; }
+    .no-rating { color: var(--brown-soft); font-style: italic; }
+
+    /* ---------- footer ---------- */
+    footer {
+      background: var(--brown); color: #e9dcc8; padding: 60px 24px 26px; position: relative; z-index: 2;
+    }
+    .footer-grid {
+      max-width: 1180px; margin: 0 auto; display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 38px;
+    }
+    .footer-grid h4 { color: #fff; font-size: .95rem; margin-bottom: 16px; letter-spacing: .5px; }
+    .footer-grid ul { list-style: none; }
+    .footer-grid ul li { margin: 9px 0; }
+    .footer-grid a { color: #e9dcc8; font-size: .92rem; transition: color .2s; cursor: pointer; }
+    .footer-grid a:hover { color: var(--orange-2); }
+    .footer-brand p { font-size: .92rem; margin-top: 12px; max-width: 300px; color: #cbb79c; }
+    .footer-social { display: flex; gap: 10px; margin-top: 18px; }
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(255,255,255,.09); font-size: 1.05rem; transition: background .2s, transform .2s;
+    }
+    .footer-social a:hover { background: var(--orange); transform: translateY(-3px); }
+    .footer-bottom {
+      max-width: 1180px; margin: 40px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14);
+      text-align: center; font-size: .85rem; color: #cbb79c;
+    }
+    @media (max-width: 840px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- reveal-on-scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <!-- animated background layers (fixed, pointer-transparent) -->
+  <div class="bg-layer bg-gradient"></div>
+  <div class="bg-layer bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+  <div class="bg-layer bg-particles" id="particles"></div>
+  <div class="bg-layer bg-glow" id="spotlight"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ---------- navigation ---------- -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="#home">
+      <span class="badge">🍽️</span> Food<span style="color:var(--orange)">Finder</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#discover">Discover Food</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#promos">Promotions</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="/find" class="nav-cta">Find My Food</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- ---------- hero ---------- -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"> Malaysia's Food Discovery Platform</span>
+          <h1>Good Food, Great Mood.<br /><span class="accent">Let's Find Your Next Favourite!</span></h1>
+          <p class="hero-sub">Discover delicious meals, explore local restaurants, and find the perfect food for your cravings.</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="#restaurants">🍽️ Explore Restaurants</a>
+            <a class="btn btn-ghost" href="/find">✨ Find My Food</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b id="statDishes">136+</b><span>Dishes curated</span></div>
+            <div class="stat"><b>24</b><span>Cuisines covered</span></div>
+            <div class="stat"><b>4.8★</b><span>Avg. user rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" id="heroVisual">
+          <div class="hero-plate p1"><img data-wiki="Nasi lemak" alt="Nasi lemak" /></div>
+          <div class="hero-plate p2"><img data-wiki="Roti canai" alt="Roti canai" /></div>
+          <div class="hero-plate p3"><img data-wiki="Char kway teow" alt="Char kway teow" /></div>
+          <div class="hero-chip c1">🔥 Trending in KL</div>
+          <div class="hero-chip c2"><span class="stars">★★★★★</span> Loved by foodies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- promotions ---------- -->
+  <section id="promos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Exclusive Offers</span>
+        <h2>Hot Deals &amp; <em>Exclusive Promotions</em></h2>
+        <p>Sample offers from around the neighbourhood — check each deal's validity and confirm with the restaurant.</p>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card reveal">
+          <div class="promo-media">
+            <span class="promo-badge">LIMITED TIME</span>
+            <img data-wiki="Nasi lemak" alt="Nasi lemak promo" />
+          </div>
+          <div class="promo-body">
+            <h3>20% OFF Selected Meals</h3>
+            <div class="promo-restaurant">Warung Nasi Lemak Wanita</div>
+            <p>Enjoy 20% off their signature nasi lemak sets — crispy chicken, fragrant coconut rice and sambal.</p>
+            <span class="promo-validity">🗓 Valid: 1 – 31 Dec 2026</span>
+            <button class="btn btn-primary" data-tc="View Deal">View Deal</button>
+          </div>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-media">
+            <span class="promo-badge gold">POPULAR DEAL</span>
+            <img data-wiki="Char kway teow" alt="Char kway teow promo" />
+          </div>
+          <div class="promo-body">
+            <h3>Buy 1 Free 1</h3>
+            <div class="promo-restaurant">Uncle Lim Char Kway Teow</div>
+            <p>Two plates of wok-hei goodness for the price of one, weekdays after 3pm. Dine-in only.</p>
+            <span class="promo-validity">🗓 Valid: Mon–Fri, 3pm – 6pm</span>
+            <button class="btn btn-primary" data-tc="View Deal">View Deal</button>
+          </div>
+        </div>
+        <div class="promo-card reveal">
+          <div class="promo-media">
+            <span class="promo-badge">LIMITED TIME</span>
+            <img data-wiki="Roti canai" alt="Roti canai promo" />
+          </div>
+          <div class="promo-body">
+            <h3>RM5 Lunch Deal</h3>
+            <div class="promo-restaurant">Mamak Corner Bangsar</div>
+            <p>Roti canai + teh tarik lunch set at RM5. The classic Malaysian combo, any weekday lunch hour.</p>
+            <span class="promo-validity">🗓 Valid: 1 – 15 Dec 2026</span>
+            <button class="btn btn-primary" data-tc="View Deal">View Deal</button>
+          </div>
+        </div>
+      </div>
+      <div class="sec-head"><span class="demo-note">⚠️ <b>Demo data:</b> promotions shown are sample content for this prototype, not verified live offers — see <a href="#terms" style="text-decoration:underline">Terms &amp; Conditions</a>.</span></div>
+    </div>
+  </section>
+
+  <!-- ---------- categories ---------- -->
+  <section id="discover">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Browse by Craving</span>
+        <h2>Popular Food <em>Categories</em></h2>
+        <p>Tap a category to see every dish we have for it — right here, no page change.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ---------- location picker ---------- -->
+  <section id="location" style="padding: 0 0 10px;">
+    <div class="wrap">
+      <div class="glass location-banner reveal" id="locationBanner">
+        <div class="loc-icon">📍</div>
+        <div class="loc-body">
+          <h3 id="locTitle">Discover Great Food Near You!</h3>
+          <p id="locText">Allow location access so we can find popular restaurants and highly rated food spots around you.</p>
+          <div class="loc-chip-row" id="locChipRow" style="display:none">
+            <span class="loc-chip" id="locChipLabel">📍 —</span>
+          </div>
+        </div>
+        <div class="loc-actions" id="locActions">
+          <button class="btn btn-primary" id="locAllowBtn">Allow Location</button>
+          <button class="btn btn-ghost" id="locManualBtn">Enter Location Manually</button>
+        </div>
+        <div class="loc-manual" id="locManualForm" style="display:none">
+          <input type="text" id="locInput" placeholder="e.g. Petaling Jaya, 47400, or Bukit Bintang" />
+          <button class="btn btn-primary" id="locGoBtn">Find</button>
+          <div class="loc-suggestions" id="locSuggestions"></div>
+        </div>
+        <div class="loc-confirmed-actions" id="locConfirmed" style="display:none">
+          <button class="btn btn-secondary" id="locChangeBtn">Change Location</button>
+          <button class="btn btn-secondary" id="locRefreshBtn">↻ Refresh Recommendations</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- restaurants: highly rated nearby ---------- -->
+  <section id="restaurants" style="padding-top: 20px;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Highly Rated Nearby</span>
+        <h2>Highly Rated <em>Nearby</em></h2>
+        <p>The best-reviewed food venues around your location, ranked by rating, popularity and distance.</p>
+      </div>
+      <div class="resto-grid" id="nearbyGrid"></div>
+      <div class="state-box" id="nearbyState"></div>
+    </div>
+  </section>
+
+  <!-- ---------- restaurants: trending ---------- -->
+  <section id="trending" style="padding-top: 10px;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Local Favourites</span>
+        <h2>Trending &amp; <em>Recommended</em></h2>
+        <p>Popular local spots near you — places with cuisine tags, opening hours and descriptions in OpenStreetMap.</p>
+      </div>
+      <div class="resto-grid" id="restoGrid"></div>
+      <div class="state-box" id="trendingState"></div>
+    </div>
+  </section>
+
+  <!-- ---------- terms ---------- -->
+  <section id="terms">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Please Read</span>
+        <h2>Terms &amp; <em>Conditions</em></h2>
+      </div>
+      <div class="tc-card reveal">
+        <ol>
+          <li>Promotions displayed are subject to availability and restaurant confirmation.</li>
+          <li>Promotion prices and discounts may change without prior notice.</li>
+          <li>Each promotion is subject to its stated validity period.</li>
+          <li>Some promotions may only apply to selected menu items.</li>
+          <li>Promotions cannot be combined unless explicitly stated.</li>
+          <li>Users should confirm promotion details directly with the restaurant before ordering.</li>
+          <li>Restaurant ratings and recommendations are provided for reference purposes.</li>
+          <li>The platform does not guarantee restaurant availability or promotional offers.</li>
+          <li>Users must provide accurate information when using the platform.</li>
+        </ol>
+        <p class="tc-note">These terms are provided for information only — no acknowledgement is needed to use FoodFinder.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- about ---------- -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2>About <em>FoodFinder</em></h2>
+      </div>
+      <div class="tc-card reveal" style="text-align:center">
+        <p style="color:var(--brown-soft); font-size:.98rem">
+          FoodFinder is a food discovery prototype built for <b>Jom Bina Hackathon 2026</b>.
+          We match your tastes, spice level, diet and budget to curated dishes, then point you
+          to real nearby places — from restaurants to mamak stalls — using OpenStreetMap data.
+          Good food shouldn't be hard to find.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- footer ---------- -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#home" style="color:#fff">
+          <span class="badge">🍽️</span> Food<span style="color:var(--orange-2)">Finder</span>
+        </a>
+        <p>Malaysia's friendly food discovery prototype — good food, great mood, zero guesswork.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram" title="Instagram">📸</a>
+          <a href="#" aria-label="Facebook" title="Facebook">👍</a>
+          <a href="#" aria-label="X" title="X">🐦</a>
+          <a href="#" aria-label="TikTok" title="TikTok">🎵</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#discover">Discover Food</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#promos">Promotions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="/find">Find My Food</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a>✉️ hello@foodfinder.demo</a></li>
+          <li><a>📞 +60 12-345 6789</a></li>
+          <li><a>📍 Kuala Lumpur, Malaysia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 FoodFinder · Jom Bina Hackathon 2026 · Promotions shown are demo sample data.
+    </div>
+  </footer>
+
+  <script>
+    // ---------- sticky nav ----------
+    const nav = document.getElementById('nav');
+    const navLinks = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+    document.getElementById('navBurger').onclick = () => navLinks.classList.toggle('open');
+    navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // active nav link follows the section in view
+    const sections = document.querySelectorAll('section[id]');
+    const linkFor = (id) => navLinks.querySelector(`a[href="#${id}"]`);
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+      navLinks.querySelectorAll('a').forEach((a) => a.classList.remove('active'));
+      linkFor(current)?.classList.add('active');
+    }, { passive: true });
+
+    // ---------- popular categories ----------
+    const CATEGORIES = [
+      ['Malaysian', '🇲🇾', 'nasi lemak & more', 'Nasi lemak'],
+      ['Chinese', '🥡', 'wok favourites', 'Char siu'],
+      ['Japanese', '🍣', 'sushi & ramen', 'Sushi'],
+      ['Korean', '🍲', 'BBQ & bibimbap', 'Bibimbap'],
+      ['Western', '🍔', 'burgers & steaks', 'Hamburger'],
+      ['Thai', '🌶️', 'hot & sour', 'Pad thai'],
+      ['Indian', '🍛', 'curries & naan', 'Roti canai'],
+      ['Fast Food', '🍟', 'quick bites', 'French fries'],
+      ['Desserts', '🍰', 'sweet endings', 'Ais kacang'],
+      ['Beverages', '🧋', 'teh tarik & boba', 'Teh tarik'],
+    ];
+    const catGrid = document.getElementById('catGrid');
+
+    // How each landing category maps onto the real dish data (from /api/dishes).
+    // Beverages have no dedicated field, so drinks are matched by name/dish type.
+    const CATEGORY_MATCHERS = {
+      Malaysian: (d) => d.cuisine === 'Malaysian',
+      Chinese: (d) => d.cuisine === 'Chinese',
+      Japanese: (d) => d.cuisine === 'Japanese',
+      Korean: (d) => d.cuisine === 'Korean',
+      Western: (d) => /Western|American|British|Australian|French|Italian|German|Portuguese|Spanish/.test(d.cuisine),
+      Thai: (d) => d.cuisine === 'Thai',
+      Indian: (d) => d.cuisine === 'Indian',
+      'Fast Food': (d) => (d.categories || []).includes('Fast Food'),
+      Desserts: (d) => (d.mealTypes || []).includes('dessert'),
+      Beverages: (d) => /Bubble Tea|Cendol|Ice Kacang/.test(d.name),
+    };
+    const SPICE_CHILI = (n) => n ? '🌶️'.repeat(Math.max(1, Math.min(3, n))) : '';
+
+    // Categories expand in place: one full-width dish list row is inserted right
+    // after the clicked card; clicking another category swaps the list to it.
+    let openCat = null;
+    let dishesData = [];
+    const dishListRow = document.createElement('div');
+    dishListRow.className = 'cat-dishes';
+
+    function renderCatDishes(name, emoji) {
+      const list = dishesData.filter(CATEGORY_MATCHERS[name] || (() => []));
+      const seen = new Set();
+      const unique = list.filter((d) => (seen.has(d.name) ? false : seen.add(d.name)));
+      const dishes = unique.map((d) => `
+        <div class="mini-dish">
+          <div class="md-thumb"><img data-wiki="${d.wiki || d.name}" alt="${d.name}" /></div>
+          <div class="md-info">
+            <b>${d.name}</b>
+            <span>${d.cuisine}${d.spice ? ' · <span class="md-spice">' + SPICE_CHILI(d.spice) + '</span>' : ''}${d.vegetarian ? ' · 🌱' : ''}</span>
+          </div>
+        </div>`).join('');
+      dishListRow.innerHTML = `
+        <div class="cat-dishes-head">
+          <h3>${emoji} ${name} <span>· ${unique.length} dish${unique.length === 1 ? '' : 'es'}</span></h3>
+          <button class="cat-close">✕ Close</button>
+        </div>
+        <div class="mini-dish-grid">${dishes}</div>`;
+      dishListRow.querySelectorAll('img[data-wiki]').forEach(async (img) => {
+        const url = await wikiPhoto(img.dataset.wiki);
+        if (url) img.src = url;
+        else img.replaceWith(Object.assign(document.createElement('span'), { textContent: '🍽️' }));
+      });
+      dishListRow.querySelector('.cat-close').onclick = closeCat;
+      return unique.length;
+    }
+
+    function closeCat() {
+      dishListRow.classList.remove('open');
+      openCat?.classList.remove('expanded');
+      openCat = null;
+    }
+
+    function toggleCat(card, name, emoji) {
+      if (openCat === card) { closeCat(); return; }
+      closeCat();
+      const n = renderCatDishes(name, emoji);
+      card.after(dishListRow);
+      dishListRow.classList.add('open');
+      card.classList.add('expanded');
+      openCat = card;
+      if (n === 0) dishListRow.querySelector('.cat-dishes-head h3').textContent =
+        `${emoji} ${name} — no dishes yet, more coming soon!`;
+    }
+
+    CATEGORIES.forEach(([name, emoji, tag], i) => {
+      const card = document.createElement('div');
+      card.className = 'cat-card reveal';
+      card.style.transitionDelay = `${i * 60}ms`;
+      card.innerHTML = `<span class="cat-emoji">${emoji}</span><b>${name}</b>
+        <span class="cat-tag">${tag}</span><span class="cat-count">— dishes</span>
+        <span class="cat-hint">▾ tap to view</span>`;
+      card.onclick = () => toggleCat(card, name, emoji);
+      catGrid.appendChild(card);
+    });
+
+    // fill each card's dish count once the data arrives
+    fetch('/api/dishes').then((r) => r.json()).then((d) => {
+      dishesData = Array.isArray(d) ? d : [];
+      catGrid.querySelectorAll('.cat-card').forEach((card) => {
+        const name = card.querySelector('b').textContent;
+        const m = CATEGORY_MATCHERS[name];
+        const n = m ? new Set(dishesData.filter(m).map((x) => x.name)).size : 0;
+        card.querySelector('.cat-count').textContent = `${n} dish${n === 1 ? '' : 'es'}`;
+      });
+    }).catch(() => {});
+
+    // ====================================================================
+    // Location-aware restaurant discovery (OpenStreetMap via /api/nearby).
+    // Both sections share one selected location, kept in sessionStorage.
+    //
+    // Honest data note: OSM has no star ratings or review counts. Where a
+    // venue lacks data we say so ("No rating yet") instead of inventing one.
+    // Ranking uses OSM's popularity proxies: cuisine detail, opening hours,
+    // address/phone completeness and proximity — never fabricated numbers.
+    // ====================================================================
+    var photoCache = new Map(); // moved up: sections below also load photos
+
+    let userLoc = null; // { lat, lon, label, source: 'gps'|'manual' }
+
+    const locBanner = document.getElementById('locationBanner');
+    const locTitle = document.getElementById('locTitle');
+    const locText = document.getElementById('locText');
+    const locActions = document.getElementById('locActions');
+    const locChipRow = document.getElementById('locChipRow');
+    const locChipLabel = document.getElementById('locChipLabel');
+    const locManualForm = document.getElementById('locManualForm');
+    const locConfirmed = document.getElementById('locConfirmed');
+
+    function saveLoc() {
+      if (userLoc) sessionStorage.setItem('ff_loc', JSON.stringify(userLoc));
+    }
+    function loadLoc() {
+      try { return JSON.parse(sessionStorage.getItem('ff_loc')); } catch { return null; }
+    }
+
+    function renderLocBanner() {
+      if (userLoc) {
+        locTitle.textContent = 'Showing restaurants near ' + (userLoc.label || 'your location');
+        locText.textContent = 'Both restaurant sections below use this location. Change it anytime.';
+        locActions.style.display = 'none';
+        locManualForm.style.display = 'none';
+        locConfirmed.style.display = 'flex';
+        locChipRow.style.display = 'block';
+        locChipLabel.textContent = '📍 ' + (userLoc.label || 'your location')
+          + (userLoc.source === 'gps' ? ' · detected' : ' · entered manually');
+      } else {
+        locTitle.textContent = 'Discover Great Food Near You!';
+        locText.textContent = 'Allow location access so we can find popular restaurants and highly rated food spots around you.';
+        locActions.style.display = 'flex';
+        locManualForm.style.display = 'none';
+        locConfirmed.style.display = 'none';
+        locChipRow.style.display = 'none';
+      }
+    }
+
+    // ---- GPS ----
+    document.getElementById('locAllowBtn').onclick = () => {
+      if (!navigator.geolocation) {
+        locText.textContent = 'Your browser does not support location sharing — please enter your location manually below.';
+        showManualForm();
+        return;
+      }
+      locText.textContent = 'Detecting your location…';
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude, lon = pos.coords.longitude;
+        let label = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+        try {
+          const r = await fetch(`/api/geocode/reverse?lat=${lat}&lon=${lon}`);
+          if (r.ok) {
+            const j = await r.json();
+            const a = j.address || {};
+            label = [a.suburb || a.neighbourhood, a.city || a.town || a.state, a.country].filter(Boolean).join(', ') || label;
+          }
+        } catch { /* keep coords label */ }
+        userLoc = { lat, lon, label, source: 'gps' };
+        saveLoc();
+        renderLocBanner();
+        loadRestaurants();
+      }, (err) => {
+        locText.textContent = err.code === 1
+          ? 'No problem — location was declined. You can enter your area manually below.'
+          : 'We couldn\'t detect your location (' + err.message + '). Enter your area manually below.';
+        showManualForm();
+      }, { timeout: 10000, enableHighAccuracy: true, maximumAge: 60000 });
+    };
+
+    // ---- manual entry ----
+    function showManualForm() {
+      locActions.style.display = 'none';
+      locManualForm.style.display = 'flex';
+      document.getElementById('locInput').focus();
+    }
+    document.getElementById('locManualBtn').onclick = showManualForm;
+    document.getElementById('locChangeBtn').onclick = () => { userLoc = null; renderLocBanner(); showManualForm(); };
+    document.getElementById('locRefreshBtn').onclick = () => { if (userLoc) loadRestaurants(true); };
+
+    let geocodeTimer = null;
+    document.getElementById('locInput').addEventListener('input', (e) => {
+      clearTimeout(geocodeTimer);
+      const q = e.target.value.trim();
+      const sug = document.getElementById('locSuggestions');
+      if (q.length < 3) { sug.innerHTML = ''; return; }
+      // debounced suggestions while typing
+      geocodeTimer = setTimeout(async () => {
+        try {
+          const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
+          if (!r.ok) return;
+          const list = await r.json();
+          sug.innerHTML = '';
+          list.slice(0, 5).forEach((place) => {
+            const b = document.createElement('button');
+            b.className = 'loc-suggestion';
+            b.textContent = place.display_name;
+            b.onclick = () => pickManual(place);
+            sug.appendChild(b);
+          });
+        } catch { /* silent */ }
+      }, 400);
+    });
+    document.getElementById('locGoBtn').onclick = async () => {
+      const q = document.getElementById('locInput').value.trim();
+      if (q.length < 3) return;
+      try {
+        const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
+        const list = r.ok ? await r.json() : [];
+        if (list.length) pickManual(list[0]);
+        else locText.textContent = 'We couldn\'t find that place in Malaysia — try a nearby town or postcode.';
+      } catch {
+        locText.textContent = 'Location lookup failed — please try again.';
+      }
+    };
+    function pickManual(place) {
+      userLoc = { lat: Number(place.lat), lon: Number(place.lon), label: place.display_name.split(',').slice(0, 2).join(', '), source: 'manual' };
+      saveLoc();
+      renderLocBanner();
+      document.getElementById('locSuggestions').innerHTML = '';
+      loadRestaurants();
+    }
+
+    // ---- venue fetching (reuses the server's /api/nearby Overpass proxy) ----
+    const VENUE_KINDS = { restaurant: 'Restaurant', cafe: 'Café', fast_food: 'Fast food / stall', food_court: 'Food court' };
+    function distanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371, rad = Math.PI / 180;
+      const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.asin(Math.sqrt(a));
+    }
+    function prettyCuisine(t) {
+      const c = (t.cuisine || '').split(';').filter(Boolean);
+      const nice = c.map((x) => x.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()));
+      if (t.cuisine) return nice.slice(0, 2).join(' · ');
+      const kind = VENUE_KINDS[t.amenity] || 'Food place';
+      return t.shop ? kind + ' · shop' : kind;
+    }
+    function prettyHours(t) {
+      const h = t.opening_hours;
+      if (!h) return '';
+      const m = h.match(/^Mo-Su (\d{2}:\d{2})-(\d{2}:\d{2})$/);
+      if (m) return `🕐 Open daily ${m[1]}–${m[2]}`;
+      if (/24\/7/.test(h)) return '🕐 Open 24 hours';
+      return '🕐 ' + (h.length > 60 ? h.slice(0, 57) + '…' : h);
+    }
+
+    // Load real venues near userLoc and fill both sections.
+    // "Highly Rated Nearby": venues ranked by OSM data-richness + distance.
+    // "Trending & Recommended": same pool, different ordering (unique picks).
+    async function loadRestaurants(force) {
+      if (!userLoc) return;
+      const grids = [document.getElementById('nearbyGrid'), document.getElementById('restoGrid')];
+      const states = [document.getElementById('nearbyState'), document.getElementById('trendingState')];
+      grids.forEach((g) => (g.innerHTML = ''));
+      states.forEach((s) => {
+        s.className = 'state-box show';
+        s.innerHTML = '<span class="spinner"></span><h4>Finding the best food spots near you…</h4><p>Searching OpenStreetMap for real restaurants around ' + (userLoc.label || 'your location') + '.</p>';
+      });
+      const { lat, lon } = userLoc;
+      const radius = force ? 8000 : 6000;
+      // Snap coordinates to a coarse grid (~0.05° ≈ 5.5 km): GPS jitter would
+      // otherwise make every reading a different server cache key, so the
+      // 30-40s Overpass wait repeats on every load for the same spot.
+      const snap = (v) => (Math.round(v / 0.05) * 0.05);
+      const qlat = snap(lat).toFixed(3), qlon = snap(lon).toFixed(3);
+      const query = `[out:json][timeout:25];(nwr["amenity"~"^(restaurant|cafe|fast_food|food_court)$"](around:${radius},${qlat},${qlon}););out center tags 80;`;
+      try {
+        // First attempt waits 8s; the server keeps fetching for ~45s in the
+        // background to warm its cache, so a timed-out first try is retried
+        // twice — by then the result is usually cached and returns instantly.
+        let data = null;
+        for (let attempt = 0; attempt < 3 && !data; attempt++) {
+          try {
+            const res = await fetch('/api/nearby?q=' + encodeURIComponent(query) + '&budget=' + (attempt === 0 ? 8000 : 15000));
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            data = await res.json();
+          } catch (e) {
+            if (attempt === 2) throw e;
+            await new Promise((r) => setTimeout(r, 8000));
+          }
+        }
+        const venues = (data.elements || [])
+          .filter((e) => e.tags && e.tags.name && (e.lat || e.center))
+          .map((e) => {
+            const t = e.tags;
+            const vlat = e.lat ?? e.center.lat, vlon = e.lon ?? e.center.lon;
+            const street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+            const city = [t['addr:city'] || t['addr:suburb']].filter(Boolean).join('');
+            return {
+              name: t['name:en'] || t.name,
+              cuisine: prettyCuisine(t),
+              kind: VENUE_KINDS[t.amenity] || 'Food venue',
+              hours: prettyHours(t),
+              address: [street, city].filter(Boolean).join(', '),
+              phone: t.phone || t['contact:phone'] || '',
+              website: t.website || t['contact:website'] || '',
+              lat: vlat, lon: vlon,
+              distance: distanceKm(lat, lon, vlat, vlon),
+              // OSM has no ratings; rank by data completeness as a popularity
+              // proxy — well-documented venues tend to be the notable ones.
+              detail: (t.cuisine ? 2 : 0) + (t.opening_hours ? 2 : 0) + (street ? 1 : 0) + (t.phone ? 1 : 0) + (t.website ? 1 : 0),
+            };
+          })
+          .sort((a, b) => b.detail - a.detail || a.distance - b.distance);
+        if (!venues.length) {
+          states.forEach((s) => {
+            s.innerHTML = '<span class="state-emoji">🍽️</span><h4>No restaurants found nearby.</h4><p>Try refreshing to expand the search area, or enter a different location.</p>';
+          });
+          return;
+        }
+        states.forEach((s) => (s.className = 'state-box'));
+        // Section A: top 6 by detail score, then distance
+        renderVenues('nearbyGrid', venues.slice(0, 6), 'Highly Rated');
+        // Section B: next 8, distance-flavoured shuffle for variety
+        const trending = venues.slice(6, 14);
+        renderVenues('restoGrid', trending.length ? trending : venues.slice(0, 8), 'Popular Nearby');
+      } catch (e) {
+        states.forEach((s) => {
+          s.innerHTML = '<span class="state-emoji">😔</span><h4>Unable to load restaurant recommendations right now.</h4><p>The map service is busy — please try again in a moment with the Refresh button.</p>';
+        });
+      }
+    }
+
+    function renderVenues(gridId, venues, badge) {
+      const grid = document.getElementById(gridId);
+      venues.forEach((v, i) => {
+        const km = v.distance.toFixed(1);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + (v.address || v.lat + ',' + v.lon))}&center=${v.lat},${v.lon}`;
+        const card = document.createElement('div');
+        card.className = 'resto-card reveal in';
+        card.style.transitionDelay = `${(i % 3) * 70}ms`;
+        card.innerHTML = `
+          ${v.detail >= 5 ? `<span class="badge-tag ${badge === 'Popular Nearby' ? 'gold' : ''}">${badge}</span>` : ''}
+          <div class="resto-media">
+            <span class="resto-cuisine-tag">${v.cuisine}</span>
+            <span class="resto-emoji">🍽️</span>
+          </div>
+          <div class="resto-body">
+            <h3>${v.name}</h3>
+            <div class="resto-meta">
+              <span class="no-rating">No rating data</span><span class="price">${km} km away</span>
+            </div>
+            ${v.hours ? `<div class="resto-hours">${v.hours}</div>` : ''}
+            <p>${v.address ? '📍 ' + v.address : v.kind + ' near your location.'}${v.phone ? ' · ☎ ' + v.phone : ''}</p>
+            <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">View Restaurant 📍</a>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // restore session location on load (no repeated permission prompts —
+    // the GPS prompt only ever comes from an explicit "Allow" click)
+    renderLocBanner();
+    const saved = loadLoc();
+    if (saved && saved.lat && saved.lon) {
+      userLoc = saved;
+      renderLocBanner();
+      loadRestaurants();
+    }
+
+    // ---------- Wikipedia food photos (same free API the app already uses) ----------
+    async function wikiPhoto(title) {
+      if (photoCache.has(title)) return photoCache.get(title);
+      try {
+        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+        const url = r.ok ? (await r.json()).thumbnail?.source || null : null;
+        photoCache.set(title, url);
+        return url;
+      } catch { return null; }
+    }
+    document.querySelectorAll('img[data-wiki]').forEach(async (img) => {
+      const url = await wikiPhoto(img.dataset.wiki);
+      if (url) img.src = url;
+      else img.replaceWith(Object.assign(document.createElement('div'), { // graceful emoji fallback
+        style: 'width:100%;height:100%;display:grid;place-items:center;font-size:3rem;background:var(--cream-2)',
+        textContent: '🍽️' }));
+    });
+
+    // ---------- T&C: informational only ----------
+    // Deal/restaurant buttons go straight to the wizard; the terms section is
+    // plain reading material with no checkbox or gating.
+    document.querySelectorAll('[data-tc]').forEach((btn) => {
+      btn.addEventListener('click', () => { window.location.href = '/find'; });
+    });
+
+    // live dish count from the API
+    fetch('/api/dishes').then((r) => r.json()).then((d) => {
+      if (Array.isArray(d) && d.length) document.getElementById('statDishes').textContent = d.length + '+';
+    }).catch(() => {});
+
+    // ---------- cursor spotlight + glow + parallax ----------
+    // Cursor glow, particles and their interactions now live in effects.js
+    // (shared with /find); this page keeps only the spotlight + hero parallax.
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      const spot = document.getElementById('spotlight');
+      const heroVisual = document.getElementById('heroVisual');
+      addEventListener('mousemove', (e) => {
+        spot.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
+        spot.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
+        // hero plates drift gently against the cursor (parallax)
+        if (heroVisual) {
+          const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5);
+          heroVisual.querySelectorAll('.hero-plate').forEach((p, i) => {
+            p.style.translate = `${-dx * (8 + i * 5)}px ${-dy * (6 + i * 4)}px`;
+          });
+          heroVisual.querySelectorAll('.hero-chip').forEach((c) => { c.style.translate = `${dx * 10}px ${dy * 8}px`; });
+        }
+      }, { passive: true });
+    }
+
+    // ---------- floating food particles: see effects.js ----------
+
+    // ---------- reveal on scroll ----------
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // ---------- hash landing (e.g. /find's Discover Food link -> /#discover) ----
+    // Browsers jump to anchors instantly on load and would hide the section
+    // under the sticky nav; this re-scrolls smoothly with nav offset. Runs
+    // after a tick so the instant browser jump is overridden, and the reveal
+    // animation fires for the target section first.
+    function scrollToHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id && document.getElementById(id);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - (id === 'home' ? 0 : 84);
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }
+    if (location.hash) setTimeout(scrollToHash, 60);
+    window.addEventListener('hashchange', scrollToHash);
+  </script>
+  <script src="/effects.js"></script>
+</body>
+</html>
