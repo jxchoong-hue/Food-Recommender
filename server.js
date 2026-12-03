@@ -147,16 +147,13 @@ app.post('/api/recommend', (req, res) => {
     .map((dish) => ({ ...dish, score: scoreDish(dish, prefs) }))
     .sort((a, b) => b.score - a.score);
 
-  // Serve only dishes the algorithm actually likes, fallback to top 5 otherwise.
-  results = results.filter((d) => d.score > 0).slice(0, 6);
-  if (results.length === 0) {
-    results = (prefs.cuisines?.length ? results : dishes).slice(0, 5).map((d) => ({ ...d, score: 0 }));
-    if (!results.length) {
-      // cuisine filter matched nothing — show that cuisine's dishes unranked
-      results = dishes.filter((d) => prefs.cuisines.includes(d.cuisine)).slice(0, 5)
-        .map((d) => ({ ...d, score: 0 }));
-    }
-  }
+  // Serve dishes the algorithm actually likes, padded up to a minimum of 10
+  // with the next-best dishes from the (already cuisine-filtered) pool.
+  const scored = results.filter((d) => d.score > 0);
+  const extras = results
+    .filter((d) => d.score === 0 && !scored.some((s) => s.name === d.name))
+    .map((d) => ({ ...d, score: 0 }));
+  results = scored.concat(extras).slice(0, 10);
   res.json({ count: results.length, recommendations: results });
 });
 
