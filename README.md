@@ -1,2 +1,161 @@
-# Food-Recommender
-Jom Bina Hackathon 2026
+# Food Recommender Web Application
+
+A location-aware food discovery platform built for **Jom Bina Hackathon 2026**. FoodFinder matches your tastes, spice level, dietary needs and budget to a curated catalogue of 217 dishes, then points you to real places nearby — from restaurants to mamak stalls — using live OpenStreetMap data.
+
+---
+
+## Project Overview
+
+Choosing where or what to eat in Malaysia is surprisingly hard: hundreds of cuisines, unclear dietary options, and generic review sites that don't know what you actually feel like eating today.
+
+FoodFinder solves this with a **preference-based recommendation engine**. Instead of browsing endless listings, users answer a short, visual wizard — cuisines, food types, tastes, diet restrictions, spice level, meal time and budget — and the app's weighted scoring algorithm ranks the best-matching dishes. For each recommendation, it searches OpenStreetMap for real venues within 10 km in Malaysia that plausibly serve that dish and shows them with distances and Google Maps links.
+
+---
+
+## Key Features
+
+### Landing Page (`/`)
+- **Hero section** with live dish statistics pulled from the API
+- **Hot Deals & Promotions** — clearly labelled demo offers with validity periods and badges
+- **Popular Food Categories** — 10 interactive category cards (Malaysian, Chinese, Japanese, Korean, Western, Thai, Indian, Fast Food, Desserts, Beverages) that expand in place to list every dish in that category with photos, spice level and vegetarian markers
+- **Location-aware restaurant discovery** — share your GPS location or enter a city/area/postcode manually; two sections (*Highly Rated Nearby* and *Trending & Recommended*) display real OpenStreetMap venues with cuisine, distance, opening hours, address and Google Maps links
+- **Location persistence** — the selected location is remembered for the session and can be changed or refreshed anytime
+- **Informational Terms & Conditions** — all 9 clauses displayed on the page, no acknowledgement gating
+
+### Food Discovery Wizard (`/find`)
+- **Three-step preference wizard**: cuisine groups, food categories, taste profile, dietary needs, budget slider (RM), spice level, meal type
+- **Hard cuisine filter** — only dishes from the selected cuisines are ever recommended
+- **Live recommendation results** with relative match percentages, ranked cards, dish photos and dietary tags
+- **Dish details pop-up** — an in-page modal showing the dish's photo, cuisine, description, taste profile, suitable meal times and allergen info (closes via X, outside click, or Escape)
+- **Nearby venue suggestions per dish** — real restaurants, mamak stalls, cafés, food courts and food shops within 10 km, matched by cuisine tags, category tags and venue-name keywords, ranked by true (haversine) distance
+- **Interactive cursor and ambient effects** — custom cursor with trailing ring, wandering floating food emojis that react to the cursor (gentle attraction, soft repulsion, occasional lazy following), card tilts, sparkles on click, and mouse-following spotlight — all disabled on touch devices and under `prefers-reduced-motion`
+
+### Backend
+- **Weighted scoring engine** — cuisine, taste overlap, dietary compatibility (with hard allergen filtering), spice proximity, meal type and category matching
+- **Overpass relay proxy** with server-side result caching (grid-snapped queries defeat GPS jitter; background fetches warm the cache)
+- **Nominatim geocoding proxies** for manual location search and reverse location labels
+- Every recommendation and venue comes from real data — no fabricated ratings, reviews or restaurants (OpenStreetMap has no rating data, so the UI says so honestly)
+
+---
+
+## Technologies Used
+
+| Layer | Technology |
+|---|---|
+| Backend | Node.js, Express 4 |
+| Frontend | Vanilla HTML, CSS, JavaScript (no framework) |
+| Restaurant/venue data | OpenStreetMap via the Overpass API (relayed through the Express server) |
+| Geocoding | OpenStreetMap Nominatim (forward and reverse) |
+| Food photos | Wikimedia REST API (Wikipedia page thumbnails) |
+| Maps links | Google Maps URL API |
+| Package manager | npm |
+
+---
+
+## How It Works
+
+1. **Arrive** — the landing page loads, showing promotions, categories and (once a location is set) real nearby restaurants.
+2. **Pick a location** — allow GPS access or type a city/area/postcode; the app remembers it for the session.
+3. **Start the wizard** — "Find My Food" opens a three-step preference flow: cuisines and food types, tastes and dietary needs, then budget, spice level and meal type.
+4. **Get matched** — the Express backend scores every dish in the 217-dish catalogue against the preferences with a weighted algorithm, applies the cuisine hard filter, and returns the top 10.
+5. **See results** — ranked dish cards show match percentages, photos, descriptions and dietary tags; "View Details" opens an in-page modal with the full profile.
+6. **Find it nearby** — with a shared location, each dish card lists up to five real venues within 10 km in Malaysia that plausibly serve that dish, with distance, venue type and a Google Maps link.
+
+---
+
+## Project Structure
+
+```
+food-recommender/
+├── server.js               # Express server: routes, scoring engine,
+│                           #   Overpass relay proxy, geocode proxies
+├── package.json            # npm manifest (Express dependency, start script)
+├── data/
+│   └── dishes.json         # 217-dish catalogue (cuisine, taste, diet,
+│                           #   allergens, spice, meal types, price, wiki link)
+├── public/                 # Static files served by Express
+│   ├── landing.html        # Landing page (/) — hero, promos, categories,
+│   │                       #   location picker, nearby restaurant sections
+│   ├── index.html          # Food discovery wizard (/find) — preference steps,
+│   │                       #   results, dish modal, venue matching
+│   └── effects.js          # Shared ambient effects — interactive cursor and
+│                           #   floating food emoji physics
+└── scripts/                # One-off seed scripts used to build dishes.json
+    ├── add-dishes.js       #   (v1, v2, v3), add-categories.js,
+    └── ...                 #   add-wiki-names.js
+```
+
+---
+
+## Installation and Setup
+
+**Prerequisites:** [Node.js](https://nodejs.org/) 18 or newer (LTS recommended).
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/jxchoong-hue/Food-Recommender.git
+cd Food-Recommender
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the server
+npm start
+```
+
+The app runs at **http://localhost:3000**. No environment variables or API keys are required — all external data sources are public and accessed server-side.
+
+---
+
+## Usage Guide
+
+- **Finding food:** open `/find`, step through the wizard selecting any combination of preferences, then press **Find My Food**. Use **Reset Filters** to start over, or **Change my preferences** from the results view.
+- **Dish details:** on any result card, press **View Details** to open the pop-up; close it with the X button, clicking outside, or the Escape key.
+- **Nearby restaurants:** when the browser asks for location, allow it (or enter a location manually on the landing page). Each recommendation then lists real venues nearby with distances — click **Open in Maps** for directions.
+- **Browsing by category:** on the landing page, tap any category card to expand its full dish list without leaving the page.
+- **Tips:** the first venue search for a new area can take up to ~30 s (the public Overpass servers are slow); repeat searches return instantly from the cache. Location sharing works best on GPS-equipped devices; desktop accuracy depends on the browser.
+
+---
+
+## Screenshots
+
+| Landing page | Food discovery wizard |
+|---|---|
+| _placeholder — homepage hero and categories_ | _placeholder — preference steps_ |
+
+| Food matches | Dish details pop-up |
+|---|---|
+| _placeholder — ranked recommendations_ | _placeholder — dish detail modal_ |
+
+_Screenshots to be added._
+
+---
+
+## Team Members
+
+| Name | Contribution |
+|---|---|
+| _Add team member_ | _e.g. recommendation engine, backend API_ |
+| _Add team member_ | _e.g. landing page UI, wizard design_ |
+| _Add team member_ | _e.g. restaurant integration, data curation_ |
+
+---
+
+## Future Improvements
+
+- Real star ratings and review counts via the Google Places or Foursquare API (requires an API key configured server-side)
+- User accounts and saved preference profiles across sessions
+- Machine-learning recommendations that learn from accepted or dismissed suggestions
+- Price-aware scoring using the dish price data already in the catalogue
+- Direct integration with food-delivery platforms for ordering
+- Progressive Web App support for offline browsing of the dish catalogue
+
+---
+
+## Acknowledgements
+
+- **[OpenStreetMap](https://www.openstreetmap.org/copyright)** and the **Overpass API** — all restaurant and venue data, under ODbL
+- **[Nominatim](https://nominatim.org/)** — geocoding for manual location entry and reverse location labels
+- **[Wikimedia REST API](https://www.mediawiki.org/wiki/Wikipedia_API)** — free food photography via Wikipedia thumbnails
+- **[Express](https://expressjs.com/)** — web server framework
+- Built for **Jom Bina Hackathon 2026**
