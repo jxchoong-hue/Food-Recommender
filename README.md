@@ -133,11 +133,10 @@ _Screenshots to be added._
 
 ## Team Members
 
-| Name | Contribution |
+| Name | Role |
 |---|---|
-| _Add team member_ | _e.g. recommendation engine, backend API_ |
-| _Add team member_ | _e.g. landing page UI, wizard design_ |
-| _Add team member_ | _e.g. restaurant integration, data curation_ |
+| CHOONG JIA XIN | Team Leader |
+| LEE YET YON    | Team Member |
 
 ---
 
