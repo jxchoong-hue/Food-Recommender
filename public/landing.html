@@ -261,21 +261,37 @@
       background: var(--white); border-radius: 18px; padding: 24px 14px 20px; text-align: center;
       box-shadow: var(--shadow-sm); cursor: pointer; border: 2px solid transparent;
       transition: transform .22s, box-shadow .22s, border-color .22s;
+      /* equal-height alignment: cards stretch to the row's tallest, content
+         stacks from the top and the count/hint pin to the bottom */
+      display: flex; flex-direction: column; align-items: center;
     }
     .cat-card:hover { transform: translateY(-7px) rotate(-1.2deg); box-shadow: var(--shadow-md); border-color: var(--gold-soft); }
     .cat-card.expanded { transform: none; border-color: var(--orange); box-shadow: var(--shadow-md); }
-    .cat-emoji { font-size: 2.2rem; display: block; margin-bottom: 10px; transition: transform .25s; }
+    /* both icon types share one fixed-height line box so every card starts
+       its text at the same vertical position */
+    .cat-icon {
+      height: 46px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px; flex: none;
+    }
+    .cat-emoji { font-size: 2.2rem; display: block; line-height: 1; transition: transform .25s; }
     .cat-card:hover .cat-emoji { transform: scale(1.28) rotate(6deg); }
-    .cat-emoji-img { width: 46px; height: 35px; display: block; margin: 0 auto 10px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .25s; }
+    .cat-emoji-img { width: 46px; height: 35px; display: block; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .25s; }
     .cat-card:hover .cat-emoji-img { transform: scale(1.18) rotate(6deg); }
     .cat-dishes-head .cat-emoji-img { display: inline-block; width: 28px; height: 19px; vertical-align: -3px; margin: 0 4px 0 0; }
-    .cat-card b { font-size: .95rem; font-weight: 700; }
-    .cat-card .cat-tag { display: block; font-size: .76rem; color: var(--brown-soft); margin-top: 4px; }
+    .cat-card b { font-size: .95rem; font-weight: 700; display: block; min-height: 1.4em; line-height: 1.3; }
+    .cat-card .cat-tag {
+      display: block; font-size: .76rem; color: var(--brown-soft); margin-top: 4px;
+      min-height: 1.1em; line-height: 1.3;
+    }
     .cat-count {
       display: inline-block; margin-top: 10px; font-size: .74rem; font-weight: 700;
       color: var(--orange-deep); background: var(--cream-2); border-radius: 999px; padding: 4px 11px;
+      margin-bottom: 8px;
     }
-    .cat-hint { display: block; margin-top: 8px; font-size: .7rem; color: var(--gold); font-weight: 700; letter-spacing: .5px; }
+    .cat-hint {
+      display: block; margin-top: auto; font-size: .7rem; color: var(--gold); font-weight: 700;
+      letter-spacing: .5px; padding-top: 8px;
+    }
 
     /* expandable dish list — one full-width grid row per open category */
     .cat-dishes {
@@ -317,10 +333,15 @@
     }
     .resto-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
     .resto-media { height: 210px; background: var(--cream-2); overflow: hidden; position: relative; }
-    .resto-media .resto-emoji {
-      width: 100%; height: 100%; display: grid; place-items: center; font-size: 3rem;
+    .resto-photo-holder { width: 100%; height: 100%; display: block; }
+    .resto-photo-holder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .resto-photo-ph {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
       background: linear-gradient(135deg, var(--cream-2), var(--gold-soft));
+      color: var(--brown-soft);
     }
+    .resto-photo-ph span { font-size: .78rem; font-weight: 600; letter-spacing: .4px; }
     .glass {
       background: rgba(255, 253, 249, .72); backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -723,9 +744,11 @@
     // Windows doesn't render flag emoji (🇲🇾 shows as "MY"), so the Malaysian
     // card uses a real flag image; other categories keep their emoji.
     const CAT_FLAG = { Malaysian: 'https://flagcdn.com/w160/my.png' };
+    // both icon types render inside a shared .cat-icon line box so every
+    // card's text starts at the same height (flag img is shorter than emoji)
     const catIcon = (name, emoji) => CAT_FLAG[name]
-      ? `<img class="cat-emoji-img" src="${CAT_FLAG[name]}" alt="Malaysian flag">`
-      : `<span class="cat-emoji">${emoji}</span>`;
+      ? `<span class="cat-icon"><img class="cat-emoji-img" src="${CAT_FLAG[name]}" alt="Malaysian flag"></span>`
+      : `<span class="cat-icon"><span class="cat-emoji">${emoji}</span></span>`;
     const CATEGORIES = [
       ['Malaysian', '🇲🇾', 'nasi lemak & more', 'Nasi lemak'],
       ['Chinese', '🥡', 'wok favourites', 'Char siu'],
@@ -1039,6 +1062,10 @@
               website: t.website || t['contact:website'] || '',
               lat: vlat, lon: vlon,
               distance: distanceKm(lat, lon, vlat, vlon),
+              // photo lookup keys (Wikimedia): prefer the venue's own wikidata
+              // item, fall back to the brand's, then a wikipedia article title
+              wikidata: t.wikidata || t['brand:wikidata'] || '',
+              wikipedia: t.wikipedia || t['brand:wikipedia'] || '',
               // OSM has no ratings; rank by data completeness as a popularity
               // proxy — well-documented venues tend to be the notable ones.
               detail: (t.cuisine ? 2 : 0) + (t.opening_hours ? 2 : 0) + (street ? 1 : 0) + (t.phone ? 1 : 0) + (t.website ? 1 : 0),
@@ -1064,6 +1091,129 @@
       }
     }
 
+    // Restaurant photos from Wikimedia — real photographs of the venues.
+    // Lookup order, all free/CORS-friendly browser fetches (no API keys):
+    //   1. The venue's own OSM wikidata Q-id or wikipedia tag -> Commons photo
+    //   2. P154 logo claim (chains: their genuine logo, not a stock photo)
+    //   3. Name search on Wikidata for untagged independents: the entity's
+    //      label must clearly match the venue name, otherwise no photo — a
+    //      "Victoria Station" that finds no entity keeps the placeholder.
+    // Results are cached per lookup key so repeat cards never re-fetch.
+    const venuePhotoCache = new Map();
+
+    // similarity 0..1 between a venue name and a wikidata label: enough shared
+    // significant words means the entity is plausibly THIS restaurant
+    function nameSimilarity(a, b) {
+      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+        .filter((w) => w.length > 2 && !['restaurant', 'restoran', 'kedai', 'warung', 'the', 'and'].includes(w));
+      const A = new Set(norm(a)), B = new Set(norm(b));
+      if (!A.size || !B.size) return 0;
+      let shared = 0;
+      A.forEach((w) => { if (B.has(w)) shared++; });
+      return shared / Math.min(A.size, B.size);
+    }
+
+    async function wikidataImage(qid) {
+      // P18 (photo) first, then P154 (logo) — each claim gives a Commons file
+      for (const prop of ['P18', 'P154']) {
+        try {
+          const r = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${qid}&property=${prop}&format=json&origin=*`);
+          if (!r.ok) continue;
+          const j = await r.json();
+          const file = j.claims?.[prop]?.[0]?.mainsnak?.datavalue?.value;
+          if (file) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=500`;
+        } catch { /* try next */ }
+      }
+      return null;
+    }
+
+    async function wikipediaThumb(title) {
+      try {
+        const clean = String(title).replace(/^\w+:/, ''); // drop lang prefix
+        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(clean)}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.type !== 'disambiguation' && j.thumbnail?.source) return j.thumbnail.source;
+        }
+      } catch { /* fall through */ }
+      return null;
+    }
+
+    // Only accept a searched entity if its description says it is a food
+    // business — pure name matching would wrongly accept same-named railway
+    // stations ("Victoria Station") or plays (Pinter's "Victoria Station").
+    const FOOD_DESC = /restaurant|cafe|coffee|food|bakery|dining|eatery|fast food|nasi|kandar|kopitiam|steakhouse|pizza|burger|chain/i;
+
+    // search Wikidata by restaurant name; accept a hit only when the name
+    // matches AND the entity is a restaurant/food business. Calls are
+    // throttled (~1/s) and failures resolve to null — the Wikimedia API
+    // rate-limits bursts, and a missing photo must never break the cards.
+    let entitySearchQueue = Promise.resolve();
+    async function searchEntityPhoto(name) {
+      const run = async () => {
+        try {
+          const r = await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='
+            + encodeURIComponent(name) + '&language=en&format=json&origin=*&limit=5');
+          if (!r.ok) return null;
+          const j = await r.json();
+          const hits = (j.search || []).filter((s) =>
+            nameSimilarity(name, s.label) >= 0.6 && FOOD_DESC.test(s.description || ''));
+          for (const hit of hits) {
+            const url = (await wikidataImage(hit.id)) || (await wikipediaThumb(hit.label));
+            if (url) return url;
+          }
+          // second chance: search the English Wikipedia for an article about
+          // this restaurant and use its thumbnail (catches e.g. "Pelita Nasi
+          // Kandar" which has an article but no matching wikidata description)
+          const w = await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='
+            + encodeURIComponent(name) + '&format=json&origin=*&srlimit=2');
+          if (w.ok) {
+            const wj = await w.json();
+            for (const article of (wj.query?.search || [])) {
+              if (nameSimilarity(name, article.title) >= 0.6) {
+                const url = await wikipediaThumb(article.title);
+                if (url) return url;
+              }
+            }
+          }
+        } catch { /* fall through */ }
+        return null;
+      };
+      // serialise searches with a gap so bursts of cards don't get throttled
+      entitySearchQueue = entitySearchQueue.then(() => new Promise((r) => setTimeout(r, 1100)));
+      await entitySearchQueue;
+      return run();
+    }
+
+    async function venuePhoto(v) {
+      const key = v.wikidata || v.wikipedia || v.name;
+      if (venuePhotoCache.has(key)) return venuePhotoCache.get(key);
+      let url = null;
+      try {
+        if (v.wikidata) url = await wikidataImage(v.wikidata);
+        if (!url && v.wikipedia) url = await wikipediaThumb(v.wikipedia);
+        if (!url && !v.wikidata && !v.wikipedia) url = await searchEntityPhoto(v.name);
+      } catch { /* fall through to placeholder */ }
+      venuePhotoCache.set(key, url);
+      return url;
+    }
+
+    // attach the photo (or clean placeholder) to a card's media box
+    async function attachVenuePhoto(media, v) {
+      const url = await venuePhoto(v);
+      const holder = media.querySelector('.resto-photo-holder');
+      if (!holder) return;
+      if (url) {
+        const img = new Image();
+        img.onload = () => { holder.innerHTML = ''; holder.appendChild(img); };
+        img.onerror = () => { /* load failed: keep placeholder */ };
+        img.alt = v.name;
+        img.loading = 'lazy';
+        img.src = url;
+      }
+      // no url: placeholder markup is already in the holder
+    }
+
     function renderVenues(gridId, venues, badge) {
       const grid = document.getElementById(gridId);
       venues.forEach((v, i) => {
@@ -1076,7 +1226,16 @@
           ${v.detail >= 5 ? `<span class="badge-tag ${badge === 'Popular Nearby' ? 'gold' : ''}">${badge}</span>` : ''}
           <div class="resto-media">
             <span class="resto-cuisine-tag">${v.cuisine}</span>
-            <span class="resto-emoji">🍽️</span>
+            <div class="resto-photo-holder">
+              <div class="resto-photo-ph">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+                  <circle cx="9" cy="10" r="1.7" fill="currentColor"/>
+                  <path d="M4 17.5l4.8-4.5 3.2 3 2.8-2.6L20 17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>No photo available</span>
+              </div>
+            </div>
           </div>
           <div class="resto-body">
             <h3>${v.name}</h3>
@@ -1088,6 +1247,7 @@
             <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">View Restaurant 📍</a>
           </div>`;
         grid.appendChild(card);
+        attachVenuePhoto(card.querySelector('.resto-media'), v);
       });
     }
 
