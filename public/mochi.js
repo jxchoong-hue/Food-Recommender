@@ -1,0 +1,605 @@
+/* ====================================================================
+   Mochi the Food Buddy — kawaii rice-bowl mascot companion.
+   Self-contained component: injects its own DOM + styles, so pages
+   only need to load this one script. The mascot is rendered from the
+   ORIGINAL reference artwork (transparent PNGs cropped from the user's
+   design sheet); expressions swap the image, never redraw the art.
+
+   Moods: happy / surprised / love / sad / sleepy / angry / dizzy
+   Interactions: click (jump), rapid clicks (playful angry),
+   drag & drop (surprised while moving, gravity fall + dizzy on drop),
+   inactivity (sleepy Zzz), and site-event reactions.
+
+   Public API (for future cart/checkout hooks):
+     Mochi.react('love', 'Great choice!')   // mood + speech bubble
+   ==================================================================== */
+(function () {
+  'use strict';
+  if (window.__mochiLoaded) return; // never spawn two Mochis
+  window.__mochiLoaded = true;
+
+  var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IDLE_MS = 40000;              // inactivity before Mochi falls asleep
+  var DEFAULT_MS = 3200;            // speech bubble duration
+
+  // ---------------- trilingual speech (via i18n.js if loaded) ----------------
+  // [Bahasa Melayu, English, 简体中文] — Mochi speaks the selected language.
+  var SPEECH = {
+    welcome: ['Hai! Selamat datang! 🍚', 'Hello! Welcome! 🍚', '你好！欢迎光临！🍚'],
+    welcomeToast: ['Hai! Selamat datang! 🍚', 'Hello! Welcome! 🍚', '你好！欢迎光临！🍚'],
+    pats1: ['Hehe, tu geli! 🍚', 'Hehe, that tickles! 🍚', '呵呵，好痒呀！🍚'],
+    pats2: ['Hai hai! Rasa mahu makan sedap?', 'Hi hi! Craving something tasty?', '嗨嗨！想吃点什么好吃的？'],
+    pats3: ['*boing* Saya Mochi, kawan makanan anda!', "*boing* I'm Mochi, your food buddy!", '*boing* 我是 Mochi，你的美食伙伴！'],
+    angry: ['Eh! Tepuk lembut sahaja! 😤', 'Hey! Gentle pats only! 😤', '喂！轻轻拍就好！😤'],
+    dizzy: ['Wah! Peningnya!', "Whoa! I'm dizzy!", '哇！我头晕了！'],
+    wheee: ['Wiii! Seronoknya! 🌀', 'Wheee! What a ride! 🌀', '哇！真好玩！🌀'],
+    sleepy: ['Zzz… bangunkan saya bila anda lapar… 💤', "Zzz… wake me when you're hungry… 💤", 'Zzz…饿了再叫醒我…💤'],
+    wake: ['Auaaam… saya dah bangun! Nak makan apa? 😋', "Yawwwn… I'm up! What shall we eat? 😋", '哈欠…我醒啦！想吃什么？😋'],
+    excuse: ['Ops, maafkan saya! 🙇', 'Oops, excuse me! 🙇', '哎呀，不好意思！🙇'],
+    love: ['Pilihan yang bagus! 💖', 'Great choice! 💖', '选得真好！💖'],
+    browse: ['Banyaknya makanan sedap! 🤤', 'So many delicious choices! 🤤', '好多美味的食物！🤤'],
+    tasty: ['Tu kelihatan sedap! 😍', 'That looks tasty! 😍', '看起来好好吃！😍'],
+    spin: ['Ooh, rasa bertuah? Jom pusing! 🎡', "Ooh, feeling lucky? Let's spin! 🎡", '哦？手气如何？转一下吧！🎡'],
+    findFood: ['Wiii! Jom cari makanan! 🍜', "Wheee! Let's find food! 🍜", '哇！一起找美食！🍜'],
+    finding: ['Mencari padanan sempurna anda… 🔎', 'Finding your perfect match… 🔎', '正在寻找您的完美匹配…🔎'],
+    almost: ['Hampir siap! 🚀', 'Almost there! 🚀', '快完成了！🚀'],
+    again: ['Aduh… jom ubah resipi ini! 🥺', "Aww… let's tweak the recipe then! 🥺", '哎呀…我们调整一下选择吧！🥺'],
+    thanks: ['Terima kasih atas pesanan anda! 🎉', 'Thank you for your order! 🎉', '感谢您的订单！🎉'],
+    error: ['Aduh, ada masalah — jom cuba lagi! 🛠️', "Oh no, something hiccuped — let's try again! 🛠️", '哎呀出了点问题 — 再试一次吧！🛠️'],
+    mapBusy: ['Perkhidmatan peta juga mengantuk… cuba lagi nanti! 😔', 'The map service is sleepy too… try again soon! 😔', '地图服务也困了…稍后再试吧！😔'],
+    mapFail: ['Peta sibuk sekarang — muat semula sebentar lagi! 😔', 'The map is busy right now — refresh in a moment! 😔', '地图正忙 — 稍后刷新一下！😔'],
+  };
+  function msg(key) {
+    var row = SPEECH[key];
+    if (!row) return '';
+    var lang = window.I18N ? window.I18N.lang : 'en';
+    var i = lang === 'ms' ? 0 : lang === 'zh' ? 2 : 1;
+    return row[i] !== undefined ? row[i] : row[1];
+  }
+
+  // ---------------- artwork: crops of the original reference sheet ----------------
+  // One transparent PNG per expression, cropped from the user's reference
+  // illustration (scripts/make-mochi-assets.js). Expressions swap by
+  // exchanging the <img> src — the artwork itself is never redrawn.
+  var ASSETS = '/mochi-assets/';
+  var MOOD_IMG = {
+    happy: 'happy.png',
+    surprised: 'surprised.png',
+    love: 'love.png',
+    sad: 'sad.png',
+    sleepy: 'sleepy.png',
+    angry: 'angry.png',
+    dizzy: 'dizzy.png',
+  };
+
+  var STYLE = `
+  #mochi { position: fixed; z-index: 950; width: 104px; cursor: grab;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+    filter: drop-shadow(0 8px 16px rgba(59,36,23,.22)); }
+  @media (max-width: 560px) { #mochi { width: 80px; } }
+  /* original artwork image: natural aspect ratio, never stretched */
+  #mochi .mochi-img { display: block; width: 100%; height: auto;
+    object-fit: contain; -webkit-user-drag: none; pointer-events: none; }
+  #mochi.dragging { cursor: grabbing; }
+
+  /* idle float + click jump + drop spin (on the figure wrapper) */
+  #mochi .mochi-fig { will-change: transform; }
+  #mochi:not(.dragging) .mochi-fig { animation: mochiBob 3.4s ease-in-out infinite; }
+  #mochi.jumping .mochi-fig { animation: mochiJump .55s ease; }
+  #mochi.waving .mochi-fig { animation: mochiWaveTilt .45s ease-in-out 4; }
+  #mochi.landing .mochi-fig { animation: mochiSquash .42s cubic-bezier(.3,1.4,.5,1); }
+  #mochi.dizzy-wobble .mochi-fig { animation: mochiWobble 1.6s ease-in-out; }
+  @keyframes mochiWaveTilt { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+  @keyframes mochiBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes mochiJump { 0%,100% { transform: translateY(0) scaleY(1); }
+    25% { transform: translateY(-30px) scaleY(1.04); } 60% { transform: translateY(-4px) scaleY(.94); } }
+  /* landing squash: flatten on impact, rebound with a little overshoot */
+  @keyframes mochiSquash {
+    0% { transform: scaleY(1) scaleX(1); }
+    35% { transform: scaleY(.78) scaleX(1.16); }
+    60% { transform: scaleY(1.08) scaleX(.95); }
+    80% { transform: scaleY(.95) scaleX(1.03); }
+    100% { transform: scaleY(1) scaleX(1); }
+  }
+  /* dizzy wobble: tipsy left-right lean around the base */
+  @keyframes mochiWobble {
+    0%,100% { transform: rotate(0deg); }
+    15% { transform: rotate(-7deg); } 30% { transform: rotate(6deg); }
+    45% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); }
+    75% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mochi:not(.dragging) .mochi-fig,
+    #mochi.landing .mochi-fig, #mochi.dizzy-wobble .mochi-fig { animation: none; }
+  }
+
+  /* dizzy stars orbiting above the head */
+  #mochi .mochi-stars { position: absolute; top: -26px; left: 50%; width: 86px; height: 30px;
+    transform: translateX(-50%); pointer-events: none; z-index: 2; }
+  #mochi .mochi-stars .star { position: absolute; top: 8px; left: 50%;
+    font-size: .8rem; line-height: 1;
+    animation: mochiStarOrbit 1.5s linear infinite; animation-delay: var(--sd, 0s); }
+  @keyframes mochiStarOrbit {
+    0%   { transform: translateX(-50%) translate(0, 0) scale(.7); opacity: 0; }
+    15%  { opacity: 1; }
+    50%  { transform: translateX(-50%) translate(32px, -6px) scale(1); }
+    85%  { opacity: 1; }
+    100% { transform: translateX(-50%) translate(-32px, 0) scale(.7); opacity: 0; }
+  }
+
+  /* speech bubble */
+  #mochi .mochi-bubble { position: absolute; bottom: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%); width: max-content; max-width: 170px;
+    background: var(--mochi-paper, #fffdf9); color: var(--mochi-ink, #3b2417);
+    border: 2px solid #3b2417; border-radius: 12px; padding: 6px 10px;
+    font: 700 .72rem/1.3 'Segoe UI', system-ui, sans-serif; text-align: center;
+    box-shadow: 0 6px 18px rgba(59,36,23,.18); opacity: 0; visibility: hidden;
+    transform-origin: bottom center; pointer-events: none; z-index: 2; }
+  #mochi .mochi-bubble.show { opacity: 1; visibility: visible;
+    animation: bubblePop .28s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes bubblePop { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+  #mochi .mochi-bubble::after { content: ""; position: absolute; top: 100%; left: 50%;
+    width: 12px; height: 12px; background: inherit; border-right: 2.5px solid #3b2417;
+    border-bottom: 2.5px solid #3b2417; transform: translate(-6px,-6px) rotate(45deg); }
+  @media (max-width: 560px) { #mochi .mochi-bubble { max-width: 135px; font-size: .66rem; } }
+
+  /* floating fx (hearts / zzz / steam / sparkles) around the mascot */
+  .mochi-fx { position: absolute; left: 50%; bottom: 60%; pointer-events: none;
+    font-size: 1rem; line-height: 1; }
+  .mochi-fx.fly { animation: mochiFly var(--fd, 1.4s) ease-out forwards; }
+  @keyframes mochiFly { 0% { transform: translate(-50%, 0) scale(.7); opacity: 0; }
+    15% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--fx, 0px)), var(--fy, -70px)) scale(1.15); opacity: 0; } }
+  #mochi .mochi-zzz { position: absolute; right: -4px; top: -4px; font: 800 .78rem 'Segoe UI', sans-serif;
+    color: var(--brown-soft, #5d3d29); pointer-events: none; }
+  #mochi .mochi-zzz span { position: absolute; right: 0; bottom: 0; opacity: 0;
+    animation: mochiZ var(--zd, 2.6s) ease-in-out infinite; animation-delay: var(--zdel, 0s); }
+  @keyframes mochiZ { 0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+    30% { opacity: .95; } 100% { transform: translate(16px, -34px) scale(1.2); opacity: 0; } }
+  #mochi .mochi-steam { position: absolute; top: -14px; left: 50%; pointer-events: none; }
+  #mochi .mochi-steam span { position: absolute; bottom: 0; font-size: .8rem; opacity: 0;
+    animation: mochiSteam 1.1s ease-out infinite; }
+  #mochi .mochi-steam span:nth-child(2) { left: -18px; animation-delay: .45s; }
+  @keyframes mochiSteam { 0% { transform: translateY(0) scale(.7); opacity: 0; }
+    30% { opacity: .9; } 100% { transform: translateY(-26px) scale(1.25); opacity: 0; } }`;
+
+  // ---------------- DOM setup ----------------
+  var styleEl = document.createElement('style');
+  styleEl.textContent = STYLE;
+  document.head.appendChild(styleEl);
+
+  var root = document.createElement('div');
+  root.id = 'mochi';
+  root.setAttribute('data-mood', 'happy');
+  root.setAttribute('role', 'img');
+  root.setAttribute('aria-label', 'Mochi the Food Buddy mascot');
+  root.innerHTML = '<div class="mochi-bubble"></div>' +
+    '<div class="mochi-fig"><img class="mochi-img" src="' + ASSETS + 'happy.png" alt="Mochi the Food Buddy"></div>' +
+    '<div class="mochi-zzz"><span style="--zd:2.6s;--zdel:0s">z</span>' +
+    '<span style="--zd:2.6s;--zdel:.9s;right:-14px">Z</span></div>' +
+    '<div class="mochi-steam"><span>💨</span><span>💨</span></div>';
+  document.body.appendChild(root);
+
+  var bubble = root.querySelector('.mochi-bubble');
+  var zzz = root.querySelector('.mochi-zzz');
+  var steam = root.querySelector('.mochi-steam');
+
+  // ---------------- mood engine ----------------
+  var revertTimer = null;
+  var mochiImg = root.querySelector('.mochi-img');
+  // preload every expression so mood swaps are instant
+  Object.keys(MOOD_IMG).forEach(function (m) {
+    var im = new Image();
+    im.src = ASSETS + MOOD_IMG[m];
+  });
+
+  function setMood(mood) {
+    root.setAttribute('data-mood', mood);
+    var file = MOOD_IMG[mood] || MOOD_IMG.happy;
+    if (!mochiImg.src.endsWith(file)) mochiImg.src = ASSETS + file;
+    zzz.style.display = mood === 'sleepy' ? 'block' : 'none';
+    steam.style.display = mood === 'angry' ? 'block' : 'none';
+  }
+
+  function react(mood, text, ms) {
+    clearTimeout(revertTimer);
+    setMood(mood);
+    if (text) say(text, ms || DEFAULT_MS);
+    if (mood === 'happy' || mood === 'love') jump();
+    revertTimer = setTimeout(function () { setMood('happy'); }, (ms || DEFAULT_MS) + 900);
+  }
+
+  function jump() {
+    if (REDUCED) return;
+    root.classList.remove('jumping');
+    void root.offsetWidth; // restart the animation
+    root.classList.add('jumping');
+    setTimeout(function () { root.classList.remove('jumping'); }, 600);
+  }
+
+  var bubbleTimer = null;
+  function say(text, ms) {
+    bubble.textContent = text;
+    bubble.classList.remove('show');
+    void bubble.offsetWidth;
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || DEFAULT_MS);
+  }
+
+  // one-off flying fx elements around the mascot (hearts, sparkles)
+  function flyFx(chars, count) {
+    if (REDUCED) return;
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement('span');
+      el.className = 'mochi-fx fly';
+      el.textContent = chars[i % chars.length];
+      el.style.setProperty('--fx', (Math.random() * 90 - 45).toFixed(0) + 'px');
+      el.style.setProperty('--fy', (-50 - Math.random() * 60).toFixed(0) + 'px');
+      el.style.setProperty('--fd', (1.1 + Math.random() * .8).toFixed(2) + 's');
+      el.style.left = (30 + Math.random() * 40) + '%';
+      root.appendChild(el);
+      setTimeout(function (n) { return function () { n.remove(); }; }(el), 2100);
+    }
+  }
+
+  // ---------------- placement + drag & drop ----------------
+  var W = function () { return root.offsetWidth; };
+  var H = function () { return root.offsetHeight; };
+  var clampX = function (x) { return Math.min(Math.max(x, 6), Math.max(6, innerWidth - W() - 6)); };
+  var clampY = function (y) { return Math.min(Math.max(y, 60), Math.max(60, innerHeight - H() - 6)); };
+  var pos = { x: null, y: null };
+
+  function place(x, y) {
+    pos.x = clampX(x); pos.y = clampY(y);
+    root.style.left = pos.x + 'px';
+    root.style.top = pos.y + 'px';
+    root.style.right = 'auto'; root.style.bottom = 'auto';
+  }
+
+  // Overlap guard: if Mochi covers an interactive element (button, link,
+  // input, chip, card), it hops aside so it never blocks the site. Runs
+  // after placement and on new content appearing (wizard -> results).
+  var INTERACTIVE = 'button, a, input, select, .chip, .cat-card, .mini-dish, .dish, .modal-close';
+  function mochiRect() {
+    return { l: pos.x + 8, t: pos.y + 8, r: pos.x + W() - 8, b: pos.y + H() - 8 };
+  }
+  function overlapsInteractive() {
+    var r = mochiRect();
+    var els = document.querySelectorAll(INTERACTIVE);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el === root || root.contains(el) || el.contains(root)) continue;
+      var b = el.getBoundingClientRect();
+      if (b.width === 0 || b.height === 0) continue;
+      if (r.l < b.right && r.r > b.left && r.t < b.bottom && r.b > b.top) return true;
+    }
+    return false;
+  }
+  function hopAside() {
+    // try a few candidate spots: mirrored corner + corners; pick first free
+    var spots = [
+      { x: innerWidth - W() - 18, y: 60 },                    // top-right
+      { x: 18, y: 60 },                                       // top-left
+      { x: 18, y: innerHeight - H() - 18 },                   // bottom-left
+      { x: innerWidth - W() - 18, y: innerHeight - H() - 18 },// bottom-right
+      { x: pos.x, y: pos.y - H() - 40 },                      // above current
+      { x: pos.x, y: pos.y + H() + 40 },                      // below current
+    ];
+    var old = { x: pos.x, y: pos.y };
+    for (var i = 0; i < spots.length; i++) {
+      place(spots[i].x, spots[i].y);
+      if (!overlapsInteractive()) break;
+    }
+    if (old.x !== pos.x || old.y !== pos.y) {
+      say(msg('excuse'), 2000);
+      jump();
+    }
+    try { sessionStorage.setItem('mochiPos', JSON.stringify({ x: pos.x, y: pos.y })); } catch (err) {}
+  }
+
+  // default: bottom-right corner, clear of content
+  place(innerWidth - W() - 18, innerHeight - H() - 18);
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('mochiPos') || 'null');
+    if (saved) place(saved.x, saved.y);
+  } catch (e) { /* fresh placement */ }
+  // Never start on top of interactive UI — and re-check when the page
+  // swaps sections (wizard results, roulette, modals appear/hide).
+  if (overlapsInteractive()) hopAside();
+  setTimeout(function () { if (overlapsInteractive()) hopAside(); }, 900);
+  var overlapGuard = new MutationObserver(function () {
+    if (!drag.on && overlapsInteractive()) hopAside();
+  });
+  overlapGuard.observe(document.body, { childList: true, subtree: true });
+
+  addEventListener('resize', function () { place(pos.x, pos.y); }, { passive: true });
+
+  var drag = { on: false, moved: 0, offX: 0, offY: 0, startX: 0, startY: 0 };
+
+  root.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    clearDropTimers();             // re-grabbing cancels any fall/dizzy in progress
+    hideDizzyStars();
+    drag.on = true; drag.moved = 0;
+    drag.startX = e.clientX; drag.startY = e.clientY;
+    drag.lastY = e.clientY;
+    drag.offX = e.clientX - pos.x; drag.offY = e.clientY - pos.y;
+    root.setPointerCapture(e.pointerId);
+    root.classList.add('dragging');
+    clearTimeout(revertTimer);
+    setMood('surprised');
+    bubble.classList.remove('show');
+    e.preventDefault();
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (!drag.on) return;
+    // follow the pointer smoothly (a touch of easing via clamp only —
+    // transform updates happen on the pointer event for zero-lag feel)
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY));
+    drag.lastY = e.clientY;
+    place(e.clientX - drag.offX, e.clientY - drag.offY);
+    e.preventDefault();
+  });
+
+  // ---------------- drop physics ----------------
+  // Released after dragging UP: Mochi has a little weight — it drops a short
+  // distance (a playful ~90px, never past the screen edge) with gravity
+  // easing, lands with a squash-bounce, then sits dizzy (swirl eyes,
+  // orbiting stars, tipsy wobble) before recovering to happy.
+  var anim = { fall: null, recover: null };
+  function clearDropTimers() {
+    cancelAnimationFrame(anim.fall);
+    clearTimeout(anim.recover);
+    root.classList.remove('landing', 'dizzy-wobble', 'dizzy');
+  }
+
+  function dropWithGravity() {
+    clearDropTimers();
+    // fall a short, fixed-feel distance — clamped so Mochi never leaves the screen
+    var floor = clampY(pos.y + 92);             // bottom limit for this fall
+    var target = Math.min(pos.y + 92, floor);
+    var fallDist = target - pos.y;
+    if (fallDist <= 4) { landed(false); return; }
+    var v = 0;                                   // start from rest
+    var g = 0.55;                                // gravity, px/frame²
+    var last = performance.now();
+    function step(now) {
+      var dt = Math.min(32, now - last); last = now;
+      var f = dt / 16.7;                         // frame-rate independent
+      v += g * f * f;
+      var y = pos.y + v * f;
+      if (y >= target) { pos.y = target; applyPos(); landed(true); return; }
+      pos.y = y;
+      applyPos();
+      anim.fall = requestAnimationFrame(step);
+    }
+    anim.fall = requestAnimationFrame(step);
+  }
+
+  function landed(hit) {
+    if (!hit) { recover(true); return; }
+    // landing squash + bounce
+    setMood('dizzy');                            // swirl eyes + open mouth + halo
+    root.classList.remove('landing');
+    void root.offsetWidth;
+    if (!REDUCED) root.classList.add('landing');
+    showDizzyStars(!REDUCED);
+    say(msg('dizzy'), 2200);
+    // wobble starts right after the squash lands
+    setTimeout(function () {
+      root.classList.remove('landing');
+      root.classList.remove('dizzy-wobble');
+      void root.offsetWidth;
+      if (!REDUCED) root.classList.add('dizzy-wobble');
+    }, 200);
+    // recover to happy after the wobble (~1.5s of dizziness)
+    anim.recover = setTimeout(function () { recover(false); }, 1700);
+  }
+
+  function recover(fromNoFall) {
+    clearDropTimers();
+    hideDizzyStars();
+    setMood('happy');
+    if (fromNoFall) jump();                      // small natural bounce
+  }
+
+  function showDizzyStars(enabled) {
+    hideDizzyStars();
+    if (!enabled) return;
+    var box = document.createElement('div');
+    box.className = 'mochi-stars';
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement('span');
+      s.className = 'star';
+      s.textContent = '💫';
+      s.style.setProperty('--sd', (i * .5) + 's');
+      box.appendChild(s);
+    }
+    root.appendChild(box);
+  }
+  function hideDizzyStars() {
+    var box = root.querySelector('.mochi-stars');
+    if (box) box.remove();
+  }
+
+  function applyPos() {
+    root.style.left = pos.x + 'px';
+    root.style.top = pos.y + 'px';
+  }
+
+  function endDrag(e) {
+    if (!drag.on) return;
+    drag.on = false;
+    root.classList.remove('dragging');
+    if (drag.moved < 6) { clickReaction(); return; }
+    try { sessionStorage.setItem('mochiPos', JSON.stringify({ x: pos.x, y: pos.y })); } catch (err) {}
+    // dragged upwards? (pointer ended higher than it started) -> fall & dizzy
+    var wentUp = (typeof drag.lastY === 'number') && drag.lastY < drag.startY - 10;
+    if (wentUp) {
+      dropWithGravity();
+    } else {
+      // released flat/down: small bounce, back to happy
+      setMood('happy');
+      jump();
+      if (drag.moved > 160) say(msg('wheee'), 2400);
+    }
+  }
+  root.addEventListener('pointerup', endDrag);
+  root.addEventListener('pointercancel', endDrag);
+
+  // ---------------- click reactions (jump, wave, playful anger) ----------------
+  var clicks = [];
+  var PATS = ['pats1', 'pats2', 'pats3']; // i18n keys picked at random
+
+  function clickReaction() {
+    var now = Date.now();
+    clicks = clicks.filter(function (t) { return now - t < 1600; });
+    clicks.push(now);
+    if (clicks.length >= 4) {
+      clicks = [];
+      clearTimeout(revertTimer);
+      setMood('angry');
+      say(msg('angry'), 2600);
+      setTimeout(function () { setMood('happy'); }, 3400);
+      return;
+    }
+    clearTimeout(revertTimer);
+    setMood('happy');
+    say(msg(PATS[Math.floor(Math.random() * PATS.length)]), 2400);
+    jump();
+    wave();
+    flyFx(['✨', '🌟'], 3);
+  }
+
+  function wave() {
+    // the happy artwork already shows the raised waving arm (from the
+    // reference sheet's Click Reaction pose); the "wave" is a quick tilt
+    root.classList.remove('waving');
+    void root.offsetWidth;
+    root.classList.add('waving');
+    setTimeout(function () { root.classList.remove('waving'); }, 2400);
+  }
+
+  // ---------------- sleepy on inactivity ----------------
+  var idleTimer = null, sleeping = false;
+  function resetIdle() {
+    if (sleeping) {
+      sleeping = false;
+      setMood('happy');
+      say(msg('wake'), 2800);
+    }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      sleeping = true;
+      clearTimeout(revertTimer);
+      setMood('sleepy');
+      say(msg('sleepy'), 3500);
+    }, IDLE_MS);
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel'].forEach(function (ev) {
+    addEventListener(ev, resetIdle, { passive: true });
+  });
+  resetIdle();
+
+  // ---------------- site-event reactions ----------------
+  // Throttle per reaction kind so chatty sections don't spam the bubble.
+  var lastSaid = {};
+  function throttled(kind, gap, fn) {
+    var now = Date.now();
+    if (lastSaid[kind] && now - lastSaid[kind] < gap) return;
+    lastSaid[kind] = now;
+    fn();
+  }
+
+  // Capture phase: several buttons navigate away immediately, so the
+  // reaction must fire before the page unloads.
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var hit = function (sel) { return t.closest && t.closest(sel); };
+    if (hit('#surpriseBtn')) { react('happy', msg('spin'), 3000); return; }
+    if (hit('#srDetailsBtn, .detail-link')) { react('love', msg('love'), 2800); flyFx(['❤️', '💖', '💕'], 5); return; }
+    if (hit('.cat-card')) { throttled('browse', 9000, function () {
+      react('happy', msg('browse'), 3000); }); return; }
+    if (hit('.mini-dish')) { throttled('minidish', 6000, function () {
+      react('love', 'That looks tasty! 😍', 2400); }); return; }
+    if (hit('[data-tc]')) { react('happy', msg('almost'), 2600); jump(); return; }
+    if (hit('.nav-cta')) { react('happy', msg('findFood'), 2600); return; }
+    if (hit('#findBtn')) { react('happy', msg('finding'), 2600); return; }
+    if (hit('#againBtn')) { throttled('again', 8000, function () {
+      react('sad', msg('again'), 2600); }); return; }
+    if (hit('#locAllowBtn')) { throttled('geo', 15000, function () {
+      react('surprised', 'Ooh, finding tasty spots near you! 📍', 2800); }); return; }
+    if (hit('#restoGrid .btn-primary, #nearbyGrid .btn-primary')) { throttled('resto', 12000, function () {
+      react('happy', msg('thanks'), 3000); flyFx(['🎉', '🌟'], 4); }); return; }
+  }, true);
+
+  // /find: recommendations appear -> browse line; error box -> concern
+  var result = document.getElementById('result');
+  if (result) {
+    new MutationObserver(function () {
+      if (result.style.display !== 'none') {
+        throttled('results', 25000, function () {
+          react('happy', msg('browse'), 3000);
+        });
+      }
+    }).observe(result, { attributes: true, attributeFilter: ['style'] });
+    var errBox = document.getElementById('error');
+    if (errBox) {
+      new MutationObserver(function () {
+        if (errBox.style.display === 'block') {
+          throttled('error', 20000, function () {
+            react('sad', msg('error'), 3200);
+          });
+        }
+      }).observe(errBox, { attributes: true, attributeFilter: ['style'] });
+    }
+    var dishes = document.getElementById('dishes');
+    if (dishes) {
+      new MutationObserver(function () {
+        if (dishes.textContent.indexOf('timed out') !== -1) {
+          throttled('timeout', 60000, function () {
+            react('sad', msg('mapBusy'), 3400);
+          });
+        }
+      }).observe(dishes, { childList: true, subtree: true, characterData: true });
+    }
+  }
+
+  // landing: restaurant sections failing to load -> concern
+  ['nearbyState', 'trendingState'].forEach(function (id) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    new MutationObserver(function () {
+      if (box.textContent.indexOf('Unable to load') !== -1) {
+        throttled('state-' + id, 30000, function () {
+          react('sad', msg('mapFail'), 3400);
+        });
+      }
+    }).observe(box, { childList: true, subtree: true });
+  });
+
+  // uncaught page errors -> concerned Mochi
+  addEventListener('error', function () {
+    throttled('jserror', 30000, function () {
+      react('sad', 'Hm, that didn\'t work — let\'s try once more! 🥺', 3200);
+    });
+  });
+
+  // ---------------- welcome ----------------
+  setMood('happy');
+  setTimeout(function () {
+    wave();
+    say(msg('welcome'), 3200);
+    flyFx(['✨', '💖'], 3);
+  }, 700);
+
+  // ---------------- public API (future cart / checkout hooks) ----------------
+  window.Mochi = {
+    react: react,
+    say: say,
+    setMood: setMood,
+    hearts: function () { flyFx(['❤️', '💖', '💕'], 6); },
+    hide: function () { root.style.display = 'none'; },
+    show: function () { root.style.display = ''; },
+  };
+})();

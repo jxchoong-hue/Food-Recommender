@@ -377,6 +377,17 @@
     .empty-state h3 { font-size: 1.3rem; font-weight: 800; }
     .empty-state p { color: var(--brown-soft); margin: 10px 0 22px; }
 
+    /* ---------- halal status badges (component: halal-filter.js) ---------- */
+    .halal-badge {
+      display: inline-block; font-size: .74rem; font-weight: 800; border-radius: 999px;
+      padding: 2px 10px; margin-right: 4px; letter-spacing: .3px;
+      border: 1px solid rgba(59,36,23,.12); background: rgba(255,253,249,.9);
+      color: var(--brown-soft); vertical-align: 1px;
+    }
+    .halal-badge.halal { background: #e2f4e7; color: #1c7c36; border-color: #b5e8c2; }
+    .halal-badge.non-halal { background: #fbe4e2; color: #b03a2e; border-color: #f2c4c0; }
+    .halal-badge.unverified { background: #f5efe3; color: #8a7a5f; border-color: #e5dcc8; }
+
     /* ---------- footer (shared with landing) ---------- */
     footer {
       background: var(--brown); color: #e9dcc8; padding: 54px 24px 26px; position: relative; z-index: 2;
@@ -412,22 +423,23 @@
       <span class="badge">🍽️</span> Food<span style="color:var(--orange)">Finder</span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="/">Home</a></li>
-      <li><a href="/#discover" id="navDiscover">Discover Food</a></li>
-      <li><a href="/#restaurants">Restaurants</a></li>
-      <li><a href="/#promos">Promotions</a></li>
-      <li><a href="/#about">About Us</a></li>
-      <li><a href="/find" class="nav-cta" id="navFindBtn">Find My Food</a></li>
+      <li><a href="/" data-i18n="nav.home">Home</a></li>
+      <li><a href="/#discover" id="navDiscover" data-i18n="nav.discover">Discover Food</a></li>
+      <li><a href="/#restaurants" data-i18n="nav.restaurants">Restaurants</a></li>
+      <li><a href="/#promos" data-i18n="nav.promos">Promotions</a></li>
+      <li><a href="/#about" data-i18n="nav.about">About Us</a></li>
+      <li><a href="/find" class="nav-cta" id="navFindBtn" data-i18n="nav.find">Find My Food</a></li>
+      <li data-lang-selector></li>
     </ul>
     <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
   </nav>
 
   <!-- ---------- page header ---------- -->
   <div class="page-head">
-    <span class="eyebrow">Food Discovery Wizard</span>
-    <h1>Let's Find Something <em>Delicious!</em></h1>
+    <span class="eyebrow" data-i18n="find.eyebrow">Food Discovery Wizard</span>
+    <h1><span data-i18n="find.h1a">Let's Find Something</span> <em data-i18n="find.h1b">Delicious!</em></h1>
     <div><span class="page-emoji">🍜</span><span class="page-emoji">🌶️</span><span class="page-emoji">🍛</span></div>
-    <p>Tell us what you're craving, and we'll find the perfect food for you.</p>
+    <p data-i18n="find.sub">Tell us what you're craving, and we'll find the perfect food for you.</p>
     <p id="geoStatus" style="font-size:.9rem; margin-top:10px; color:var(--brown-soft)">📍 Locating you…</p>
   </div>
 
@@ -438,41 +450,45 @@
 
       <!-- Step 1: cuisine & food type -->
       <div class="step-panel active" data-step="0">
-        <div class="section-title">🍴 Cuisine Selection</div>
+        <div class="section-title" data-i18n="find.halalPref">🕌 Halal Preference</div>
+        <div data-halal-filter data-halal-note="off"></div>
+        <div class="hint" style="margin-top:8px" data-i18n-html="find.halalHint">Applies to your matches <em>and</em> the Surprise Me roulette. Based on ingredients, not certification.</div>
+
+        <div class="section-title" data-i18n="find.cuisineSel">🍴 Cuisine Selection</div>
         <div id="cuisineGroups"></div>
 
-        <div class="section-title">🥡 Food Type</div>
+        <div class="section-title" data-i18n="find.foodType">🥡 Food Type</div>
         <div class="chips" id="categoryChips"></div>
-        <div class="hint">Not tied to any country — think Fast Food, Seafood, BBQ and more.</div>
+        <div class="hint" data-i18n="find.foodTypeHint">Not tied to any country — think Fast Food, Seafood, BBQ and more.</div>
       </div>
 
       <!-- Step 2: taste & diet -->
       <div class="step-panel" data-step="1">
-        <div class="section-title">👅 Taste Profile</div>
+        <div class="section-title" data-i18n="find.taste">👅 Taste Profile</div>
         <div class="chips" id="tasteChips"></div>
 
-        <div class="section-title">🥦 Dietary Preferences (things to avoid)</div>
+        <div class="section-title" data-i18n="find.diet">🥦 Dietary Preferences (things to avoid)</div>
         <div class="chips" id="dietChips"></div>
       </div>
 
       <!-- Step 3: budget, spice, meal & location -->
       <div class="step-panel" data-step="2">
-        <div class="section-title">💰 Budget per person</div>
+        <div class="section-title" data-i18n="find.budget">💰 Budget per person</div>
         <div class="budget-row">
           <div class="budget-slider">
             <input type="range" id="budgetSlider" min="5" max="200" step="5" value="30" />
-            <div class="hint">Slide to set how much you'd like to spend — RM5 to RM200.</div>
+            <div class="hint" data-i18n="find.budgetHint">Slide to set how much you'd like to spend — RM5 to RM200.</div>
           </div>
           <div class="budget-display" id="budgetDisplay">RM 30</div>
         </div>
 
-        <div class="section-title">🌶️ Preferred spice level</div>
+        <div class="section-title" data-i18n="find.spiceFull">🌶️ Preferred spice level</div>
         <div class="chips" id="spiceChips"></div>
 
-        <div class="section-title">🕐 Meal type</div>
+        <div class="section-title" data-i18n="find.meal">🕐 Meal type</div>
         <div class="chips" id="mealChips"></div>
 
-        <div class="section-title">📍 Location</div>
+        <div class="section-title" data-i18n="find.location">📍 Location</div>
         <div class="geo-banner" id="geoBanner">
           <span id="geoText">Checking your location — we asked when you opened the site, so suggestions are ready when your dishes are.</span>
           <button id="geoBtn">Share location</button>
@@ -480,14 +496,14 @@
       </div>
 
       <div class="nav-row">
-        <button class="btn btn-secondary" id="backBtn" style="visibility:hidden">← Back</button>
-        <button class="btn btn-secondary" id="nextBtn">Next →</button>
+        <button class="btn btn-secondary" id="backBtn" style="visibility:hidden" data-i18n="find.back">← Back</button>
+        <button class="btn btn-secondary" id="nextBtn" data-i18n="find.next">Next →</button>
       </div>
 
       <div class="actions">
-        <button class="btn btn-secondary" id="resetBtn">↺ Reset Filters</button>
-        <button class="btn btn-primary" id="findBtn" style="display:none">✨ Find My Food</button>
-        <div class="cheer">Your next <em>favourite meal</em> is just one click away! 🍀</div>
+        <button class="btn btn-secondary" id="resetBtn" data-i18n="find.reset">↺ Reset Filters</button>
+        <button class="btn btn-primary" id="findBtn" style="display:none" data-i18n="find.find">✨ Find My Food</button>
+        <div class="cheer" data-i18n-html="find.cheer">Your next <em>favourite meal</em> is just one click away! 🍀</div>
       </div>
       <div class="error" id="error"></div>
     </div>
@@ -495,7 +511,7 @@
     <!-- ---------- results ---------- -->
     <div class="glass card result" id="result" style="display:none">
       <div class="result-head">
-        <h2>Your Food <em>Matches!</em> 🎉</h2>
+        <h2><span data-i18n="res.h2a">Your Food</span> <em data-i18n="res.h2b">Matches!</em> 🎉</h2>
         <p class="result-desc" id="resultDesc"></p>
       </div>
       <div class="geo-banner" id="resGeoBanner">
@@ -505,11 +521,11 @@
       <div id="dishes"></div>
       <div class="empty-state" id="emptyState" style="display:none">
         <span class="empty-emoji">🔍🍽️</span>
-        <h3>No matching dishes found</h3>
-        <p>Your filters are a little too specific — try removing a cuisine or two, or loosen your dietary needs.</p>
-        <button class="btn btn-primary" id="emptyAdjustBtn">↺ Adjust My Filters</button>
+        <h3 data-i18n="res.noMatch.title">No matching dishes found</h3>
+        <p data-i18n="res.noMatch.text">Your filters are a little too specific — try removing a cuisine or two, or loosen your dietary needs.</p>
+        <button class="btn btn-primary" id="emptyAdjustBtn" data-i18n="res.noMatch.btn">↺ Adjust My Filters</button>
       </div>
-      <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:10px">← Change my preferences</button>
+      <button class="btn btn-secondary" id="againBtn" style="width:100%;margin-top:10px" data-i18n="find.changePrefs">← Change my preferences</button>
     </div>
   </div>
 
@@ -525,17 +541,17 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="/" data-i18n="nav.home">Home</a></li>
           <li><a href="/find">Discover Food</a></li>
-          <li><a href="/#restaurants">Restaurants</a></li>
-          <li><a href="/#promos">Promotions</a></li>
+          <li><a href="/#restaurants" data-i18n="nav.restaurants">Restaurants</a></li>
+          <li><a href="/#promos" data-i18n="nav.promos">Promotions</a></li>
         </ul>
       </div>
       <div>
         <h4>Support</h4>
         <ul>
           <li><a href="/#terms">Terms &amp; Conditions</a></li>
-          <li><a href="/#about">About Us</a></li>
+          <li><a href="/#about" data-i18n="nav.about">About Us</a></li>
         </ul>
       </div>
       <div>
@@ -599,6 +615,11 @@
     };
 
     const prefs = { cuisines: [], categories: [], tastes: [], diets: [], spice: null, mealType: null, budget: 30 };
+    // halal preference is shared site-wide (halal-filter.js); keep the
+    // wizard's request body in sync with the toggle at request time
+    function currentHalalPref() {
+      return window.HalalFilter ? window.HalalFilter.value : 'all';
+    }
 
     function buildChips(el, values, key, isSpice = false, isMeal = false) {
       values.forEach((v) => {
@@ -631,7 +652,7 @@
       wrap.className = 'cuisine-group';
       const label = document.createElement('div');
       label.className = 'cuisine-group-label';
-      label.textContent = `${group.emoji} ${group.label}`;
+      label.textContent = `${group.emoji} ${group.label === 'Asian' ? (window.I18N ? I18N.t('find.grpAsian') : 'Asian') : group.label === 'Western' ? (window.I18N ? I18N.t('find.grpWestern') : 'Western') : group.label === 'Indian & Middle Eastern' ? (window.I18N ? I18N.t('find.grpIndian') : 'Indian & Middle Eastern') : (window.I18N ? I18N.t('find.grpOthers') : 'Others')}`;
       const chips = document.createElement('div');
       chips.className = 'chips';
       wrap.appendChild(label);
@@ -654,14 +675,20 @@
     });
 
     // ---- Step wizard ----
-    const STEP_NAMES = ['🍴 Cuisine', '👅 Taste & Diet', '✨ Final Touches'];
+    // t-safe: i18n.js loads after this inline script; STEP_NAMES resolves
+    // labels lazily so each render uses whatever language is current
+    const tSafe = (key, fallback) => {
+      try { const v = window.I18N ? window.I18N.t(key) : ''; return (v && v !== key) ? v : fallback; }
+      catch (e) { return fallback; }
+    };
+    const STEP_NAMES = () => [tSafe('find.step1', '🍴 Cuisine'), tSafe('find.step2', '👅 Taste & Diet'), tSafe('find.step3', '✨ Final Touches')];
     let currentStep = 0;
     const panels = [...document.querySelectorAll('.step-panel')];
     const dotsEl = document.getElementById('stepDots');
 
     function renderSteps() {
       dotsEl.innerHTML = '';
-      STEP_NAMES.forEach((name, i) => {
+      STEP_NAMES().forEach((name, i) => {
         const dot = document.createElement('div');
         dot.className = 'step-dot' + (i === currentStep ? ' current' : i < currentStep ? ' done' : '');
         dot.textContent = (i < currentStep ? '✓ ' : '') + name;
@@ -779,12 +806,12 @@
       const errBox = document.getElementById('error');
       errBox.style.display = 'none';
       btn.disabled = true;
-      btn.textContent = 'Finding...';
+      btn.textContent = (window.I18N ? I18N.t('find.finding') : 'Finding...');
       try {
         const res = await fetch('/api/recommend', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(prefs)
+          body: JSON.stringify({ ...prefs, halal: currentHalalPref() })
         });
         if (!res.ok) throw new Error('Server returned ' + res.status);
         const data = await res.json();
@@ -800,7 +827,7 @@
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = '✨ Find My Food';
+        btn.textContent = (window.I18N ? I18N.t('find.find') : '✨ Find My Food');
       }
     };
 
@@ -828,15 +855,32 @@
 
     // Results intro line, built from what the user actually selected
     function describePrefs() {
+      const i18 = window.I18N;
+      const t = i18 ? i18.t.bind(i18) : (k) => '';
       const bits = [];
-      if (prefs.cuisines.length) bits.push(prefs.cuisines.slice(0, 3).join(', ') + (prefs.cuisines.length > 3 ? ' and more' : '') + ' food');
-      if (prefs.tastes.length) bits.push(prefs.tastes.join(' & ') + ' flavours');
-      if (prefs.spice !== null) bits.push(SPICE_LABEL[prefs.spice].replace(/[^A-Za-z ]/g, '').trim().toLowerCase() + ' spice');
-      if (prefs.mealType) bits.push('for ' + prefs.mealType);
-      if (prefs.diets.length) bits.push(prefs.diets.join(', '));
+      if (prefs.cuisines.length) bits.push(prefs.cuisines.slice(0, 3).join(', ') + (prefs.cuisines.length > 3 ? ' ' + (i18 ? t('res.andMore') : 'and more') : '') + ' ' + (i18 ? t('res.food') : 'food'));
+      if (prefs.tastes.length) bits.push(prefs.tastes.map((x) => i18 ? t('taste.' + x) : x).join(' & ') + ' ' + (i18 ? t('res.flavours') : 'flavours'));
+      if (prefs.spice !== null) bits.push((i18 ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][prefs.spice]) : SPICE_LABEL[prefs.spice].replace(/[^A-Za-z ]/g, '').trim().toLowerCase()) + ' ' + (i18 ? t('res.spice') : 'spice'));
+      if (prefs.mealType) bits.push((i18 ? t('for') : 'for') + ' ' + (i18 ? t('meal.' + prefs.mealType) : prefs.mealType));
+      if (prefs.diets.length) bits.push(prefs.diets.map((x) => i18 ? t('diet.' + x.replace(/[-]/g, '')) : x).join(', '));
       return bits.length
-        ? 'Based on your preferences — ' + bits.join(' · ') + ' — here are the dishes we think you\'ll love:'
-        : 'Here are the dishes we think you\'ll love:';
+        ? t('res.basedOn') + bits.join(' · ') + t('res.hereAre')
+        : t('res.hereAre');
+    }
+
+    // localized spice label for dish meta lines
+    function spiceText(spice) {
+      const i18 = window.I18N;
+      if (!i18) return SPICE_LABEL[spice] || 'None';
+      const map = ['none', 'mild', 'medium', 'hot', 'hot', 'fire'];
+      return i18.t('spice.' + (map[spice] || 'none'));
+    }
+
+    // ---- Halal status badge (halal-filter.js provides the meta) ----
+    function halalBadge(dish) {
+      var s = window.HalalFilter ? window.HalalFilter.status(dish) : null;
+      if (!s) return '';
+      return `<span class="halal-badge ${s.cls}" title="Halal status: ${s.label} (ingredient-based, not certification)">${s.icon} ${s.label}</span>`;
     }
 
     function render(recs) {
@@ -865,13 +909,13 @@
           <div class="thumb">${catEmoji}</div>
           <div class="dish-body">
             <h3>${d.name}</h3>
-            <div class="meta">${d.cuisine} · spice: ${SPICE_LABEL[d.spice] || 'None'}</div>
-            <div class="desc">${d.description}</div>
-            <div>${d.diet.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-            <button class="detail-link" data-dish-index="${i}">View Details →</button>
+            <div class="meta">${halalBadge(d)} ${d.cuisine} · ${spiceText(d.spice)}</div>
+            <div class="desc">${window.I18N ? I18N.tDishDesc(d) : d.description}</div>
+            <div>${d.diet.map(t => `<span class="tag">${window.I18N ? I18N.t('diet.' + t.replace(/[-]/g, '')) : t}</span>`).join('')}</div>
+            <button class="detail-link" data-dish-index="${i}">${window.I18N ? I18N.t('res.viewDetails') : 'View Details →'}</button>
             ${userLocation ? '<div class="resto"><span class="loading">🔎 Finding restaurants within 10 km of you…</span></div>' : ''}
           </div>
-          <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% match</div>`;
+          <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% ${window.I18N && document.documentElement.lang === 'zh' ? '匹配' : window.I18N && document.documentElement.lang === 'ms' ? 'padanan' : 'match'}</div>`;
         div.querySelector('.detail-link').onclick = () => openDishModal(d, div.querySelector('.thumb'));
         box.appendChild(div);
         attachPhoto(div.querySelector('.thumb'), d);
@@ -885,28 +929,34 @@
     // from dishes.json; there is no ingredients field, so none are listed —
     // allergens are shown as the closest verified "contains" info.
     let modalOpen = false;
+    // hold the modal's dish so it can re-render when the language changes
+    let modalDish = null, modalThumb = null;
     function openDishModal(d, thumbEl) {
       closeModal();
       modalOpen = true;
+      modalDish = d; modalThumb = thumbEl;
+      const i18 = window.I18N;
+      const t = i18 ? i18.t.bind(i18) : (k) => '';
+      const tasteLine = (d.taste || []).map((x) => i18 ? t('taste.' + x) : x).join(', ') || (i18 ? t('modal.balanced') : 'balanced');
       const overlay = document.createElement('div');
       overlay.className = 'modal-overlay';
       overlay.id = 'dishModal';
       const img = thumbEl?.querySelector('img');
       const photo = img ? img.outerHTML : `<span class="modal-emoji">${(d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️'}</span>`;
-      const tasteLine = (d.taste || []).join(', ') || 'balanced';
       overlay.innerHTML = `
         <div class="modal glass" role="dialog" aria-modal="true" aria-label="${d.name} details">
           <button class="modal-close" aria-label="Close">✕</button>
           <div class="modal-media">${photo}</div>
           <div class="modal-body">
-            <span class="modal-eyebrow">${d.cuisine} · ${SPICE_LABEL[d.spice] || 'No spice'}</span>
+            <div style="margin-bottom:10px">${halalBadge(d)}</div>
+            <span class="modal-eyebrow">${d.cuisine} · ${d.spice ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][d.spice]) : t('modal.noSpice')}</span>
             <h3>${d.name}</h3>
-            <p>${d.description}</p>
-            <div class="modal-section"><b>Taste Profile:</b> ${tasteLine}.</div>
-            <div class="modal-section"><b>Good for:</b> ${(d.mealTypes || []).join(', ') || 'any time'}.</div>
-            ${(d.allergens || []).length ? `<div class="modal-section"><b>Contains:</b> ${d.allergens.join(', ')}.</div>` : ''}
-            ${d.vegetarian ? '<div class="modal-section">🌱 Vegetarian</div>' : ''}
-            ${(d.categories || []).length ? `<div class="modal-tags">${d.categories.map((c) => `<span class="tag">${c}</span>`).join('')}</div>` : ''}
+            <p>${i18 ? i18.tDishDesc(d) : d.description}</p>
+            <div class="modal-section"><b>${t('modal.taste')}</b> ${tasteLine}.</div>
+            <div class="modal-section"><b>${t('modal.goodFor')}</b> ${(d.mealTypes || []).map((x) => i18 ? t('meal.' + x) : x).join(', ') || t('modal.anytime')}.</div>
+            ${(d.allergens || []).length ? `<div class="modal-section"><b>${t('modal.contains')}</b> ${d.allergens.join(', ')}.</div>` : ''}
+            ${d.vegetarian ? `<div class="modal-section">${t('modal.vegetarian')}</div>` : ''}
+            ${(d.categories || []).length ? `<div class="modal-tags">${d.categories.map((c) => `<span class="tag">${i18 ? catText(c) : c}</span>`).join('')}</div>` : ''}
           </div>
         </div>`;
       document.body.appendChild(overlay);
@@ -915,12 +965,22 @@
       overlay.querySelector('.modal-close').onclick = closeModal;
       requestAnimationFrame(() => overlay.classList.add('open'));
     }
+    // localized category label
+    function catText(c) {
+      var map = {
+        'Fast Food': 'cat.fastfood', 'Seafood': 'cat.seafood', 'Vegetarian': 'cat.vegetarian',
+        'Vegan': 'cat.vegan', 'BBQ / Grill': 'cat.bbq', 'Steakhouse': 'cat.steakhouse',
+        'Buffet': 'cat.buffet', 'Fusion': 'cat.fusion', 'Desserts': 'cat.desserts', 'Beverages': 'cat.beverages',
+      };
+      return map[c] ? I18N.t(map[c]) : c;
+    }
     function closeModal() {
       const m = document.getElementById('dishModal');
       if (!m) return;
       m.classList.remove('open');
       setTimeout(() => { m.remove(); }, 200);
-      document.body.style.overflow = '';
+      // keep the page locked if the roulette overlay (surprise.js) is still open underneath
+      if (!document.getElementById('rouletteOverlay')) document.body.style.overflow = '';
       modalOpen = false;
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalOpen) closeModal(); });
@@ -1241,7 +1301,6 @@
       });
     }
 
-    // ====================================================================
     // Shared landing-page ambience: nav, spotlight, cursor glow, particles
     // ====================================================================
     const nav = document.getElementById('nav');
@@ -1260,7 +1319,108 @@
     }
 
     // interactive cursor + emoji physics: shared effects.js (loaded last)
+
+    // ====================================================================
+    // i18n: re-render dynamic /find content on language change.
+    // The inline script runs before /i18n.js loads (bottom-of-body), so the
+    // first render uses English; this hook re-renders everything once I18N
+    // is available and again on every language switch.
+    // ====================================================================
+    function rerenderFindI18n() {
+      // each block guarded: a failure in one must never wipe the others
+      try { renderSteps(); } catch (e) { console.error('i18n renderSteps', e); }
+      try {
+        // cuisine group labels (labels depend on language)
+        document.querySelectorAll('.cuisine-group-label').forEach((el, i) => {
+          const group = OPTIONS.cuisineGroups[i];
+          if (!group) return;
+          const map = {
+            'Asian': 'find.grpAsian', 'Western': 'find.grpWestern',
+            'Indian & Middle Eastern': 'find.grpIndian', 'Others': 'find.grpOthers',
+          };
+          el.textContent = `${group.emoji} ${I18N.t(map[group.label] || 'find.grpOthers')}`;
+        });
+      } catch (e) { console.error('i18n groups', e); }
+      try {
+        // taste/diet/category/spice/meal chips carry display labels
+        rebuildLabelChips();
+      } catch (e) { console.error('i18n chips', e); }
+      // results view: rebuild cards + modal + banners in the new language
+      if (document.getElementById('result').style.display !== 'none' && currentRecs.length) {
+        render(currentRecs);
+      }
+      if (modalOpen && modalDish) openDishModal(modalDish, modalThumb);
+      if (document.getElementById('result').style.display !== 'none') paintGeoBanner();
+    }
+    function buildCuisineGroups() {
+      OPTIONS.cuisineGroups.forEach((group) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'cuisine-group';
+        const label = document.createElement('div');
+        label.className = 'cuisine-group-label';
+        const map = {
+          'Asian': 'find.grpAsian', 'Western': 'find.grpWestern',
+          'Indian & Middle Eastern': 'find.grpIndian', 'Others': 'find.grpOthers',
+        };
+        label.textContent = `${group.emoji} ${window.I18N ? I18N.t(map[group.label] || 'find.grpOthers') : group.label}`;
+        const chips = document.createElement('div');
+        chips.className = 'chips';
+        wrap.appendChild(label);
+        wrap.appendChild(chips);
+        document.getElementById('cuisineGroups').appendChild(wrap);
+        buildChips(chips, group.cuisines, 'cuisines');
+      });
+    }
+    function rebuildLabelChips() {
+      // chips whose display text is localized: categories, tastes, diets, spice, meals
+      const rebuild = (elId, values, key, isSpice, isMeal) => {
+        document.getElementById(elId).innerHTML = '';
+        buildChips(document.getElementById(elId), values, key, isSpice, isMeal);
+      };
+      rebuild('categoryChips', OPTIONS.foodCategories.map(([label, value]) => [localizedCategory(label), value]), 'categories');
+      rebuild('tasteChips', OPTIONS.tastes.map(([label, value]) => [localizedTaste(value), value]), 'tastes');
+      rebuild('dietChips', OPTIONS.diets.map(([label, value]) => [localizedDiet(value), value]), 'diets');
+      rebuild('spiceChips', OPTIONS.spice.map(([label, value]) => [localizedSpice(label, value), value]), 'spice', true);
+      rebuild('mealChips', OPTIONS.meals.map(([label, value]) => [localizedMeal(label, value), value]), 'mealType', false, true);
+    }
+    function localizedCategory(label) { return label; } // categories already localized via catText at render
+    function localizedTaste(value) {
+      const key = 'taste.' + value;
+      const v = window.I18N ? I18N.t(key) : value;
+      const emoji = { sweet: '🍬', savory: '🍖', sour: '🍋', spicy: '🌶️', umami: '🍄', fresh: '🥬', creamy: '🥛', smoky: '🔥' }[value] || '';
+      return (v === key ? value : emoji + ' ' + v.charAt(0).toUpperCase() + v.slice(1));
+    }
+    function localizedDiet(value) {
+      const key = 'diet.' + value.replace(/-/g, '');
+      const v = window.I18N ? I18N.t(key) : value;
+      const emoji = { vegetarian: '🥦', vegan: '🌱', 'gluten-free': '🌾', 'dairy-free': '🥛', 'peanut-free': '🥜', 'fish-free': '🐟', 'shellfish-free': '🦐' }[value] || '';
+      return (v === key ? value : emoji + ' ' + v.charAt(0).toUpperCase() + v.slice(1));
+    }
+    function localizedSpice(label, value) {
+      const map = { 0: 'spice.none', 1: 'spice.mild', 2: 'spice.medium', 3: 'spice.hot', 5: 'spice.fire' };
+      const v = window.I18N ? I18N.t(map[value] || 'spice.none') : label;
+      return v === (map[value] || '') ? label : v;
+    }
+    function localizedMeal(label, value) {
+      const map = { breakfast: 'meal.breakfast', lunch: 'meal.lunch', dinner: 'meal.dinner', dessert: 'meal.dessert' };
+      const v = window.I18N ? I18N.t(map[value] || value) : value;
+      const emoji = { breakfast: '🌅', lunch: '☀️', dinner: '🌙', dessert: '🍰' }[value] || '';
+      return (v === (map[value] || value) ? label : emoji + ' ' + v.charAt(0).toUpperCase() + v.slice(1));
+    }
+    // i18n.js loads after this inline script and boots on DOMContentLoaded;
+    // poll briefly until it's up, then hook change events
+    (function hookI18n(attempt) {
+      if (window.I18N && I18N.booted) {
+        rerenderFindI18n();
+        I18N.onChange(function () { rerenderFindI18n(); });
+      } else if (attempt < 50) {
+        setTimeout(function () { hookI18n(attempt + 1); }, 100);
+      }
+    })(0);
   </script>
+  <script src="/i18n.js"></script>
   <script src="/effects.js"></script>
+  <script src="/mochi.js"></script>
+  <script src="/halal-filter.js"></script>
 </body>
 </html>

@@ -232,12 +232,23 @@ app.get('/api/geocode/reverse', (req, res) => {
 });
 
 app.get('/api/dishes', (req, res) => {
-  res.json(dishes);
+  let list = dishes;
+  const halal = req.query.halal;
+  if (halal === 'halal') list = list.filter((d) => d.halal === 'halal');
+  else if (halal === 'non-halal') list = list.filter((d) => d.halal === 'non-halal');
+  res.json(list);
 });
 
 app.post('/api/recommend', (req, res) => {
   const prefs = req.body || {};
   let results = dishes;
+
+  // Halal preference is a hard filter, like selected cuisines.
+  if (prefs.halal === 'halal') {
+    results = results.filter((d) => d.halal === 'halal');
+  } else if (prefs.halal === 'non-halal') {
+    results = results.filter((d) => d.halal === 'non-halal');
+  }
 
   // Selected cuisines are a hard filter, not a bonus: if the user picked
   // Malaysian, non-Malaysian dishes (Tacos, Banh Mi, ...) must not appear.

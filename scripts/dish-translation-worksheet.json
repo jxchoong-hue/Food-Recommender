@@ -1,0 +1,1087 @@
+[
+ {
+  "id": 1,
+  "name": "Pad Thai",
+  "desc": "Stir-fried rice noodles with tamarind sauce, egg, and peanuts."
+ },
+ {
+  "id": 2,
+  "name": "Margherita Pizza",
+  "desc": "Classic pizza with tomato, mozzarella, and fresh basil."
+ },
+ {
+  "id": 3,
+  "name": "Sushi Platter",
+  "desc": "Assorted nigiri and rolls with fresh fish and vinegared rice."
+ },
+ {
+  "id": 4,
+  "name": "Chicken Tikka Masala",
+  "desc": "Grilled chicken in a creamy spiced tomato sauce."
+ },
+ {
+  "id": 5,
+  "name": "Vegetable Stir Fry",
+  "desc": "Crisp seasonal vegetables tossed in a garlic-ginger soy glaze."
+ },
+ {
+  "id": 6,
+  "name": "Beef Tacos",
+  "desc": "Seasoned ground beef in corn tortillas with salsa and lime."
+ },
+ {
+  "id": 7,
+  "name": "Greek Salad",
+  "desc": "Cucumber, tomato, olives, and feta in olive oil and lemon."
+ },
+ {
+  "id": 8,
+  "name": "French Toast",
+  "desc": "Brioche soaked in cinnamon custard, griddled golden, with syrup."
+ },
+ {
+  "id": 9,
+  "name": "Ramen Bowl",
+  "desc": "Rich tonkotsu broth with noodles, chashu pork, and soft egg."
+ },
+ {
+  "id": 10,
+  "name": "Mango Sticky Rice",
+  "desc": "Coconut sticky rice with ripe mango and toasted sesame."
+ },
+ {
+  "id": 11,
+  "name": "Hummus & Pita Plate",
+  "desc": "Creamy chickpea hummus with warm pita, olive oil, and paprika."
+ },
+ {
+  "id": 12,
+  "name": "Spaghetti Carbonara",
+  "desc": "Pasta tossed with pancetta, egg, pecorino, and black pepper."
+ },
+ {
+  "id": 13,
+  "name": "Vegetarian Sushi Rolls",
+  "desc": "Cucumber, avocado, and pickled radish rolls with sesame."
+ },
+ {
+  "id": 14,
+  "name": "Butter Chicken",
+  "desc": "Tandoori chicken simmered in a silky tomato-butter gravy."
+ },
+ {
+  "id": 15,
+  "name": "Caprese Sandwich",
+  "desc": "Mozzarella, tomato, and basil pesto on toasted ciabatta."
+ },
+ {
+  "id": 16,
+  "name": "Tom Yum Soup",
+  "desc": "Hot-and-sour lemongrass soup with shrimp and mushrooms."
+ },
+ {
+  "id": 17,
+  "name": "Veggie Breakfast Burrito",
+  "desc": "Scrambled eggs, beans, cheese, and peppers in a flour tortilla."
+ },
+ {
+  "id": 18,
+  "name": "Tofu Buddha Bowl",
+  "desc": "Crispy tofu over quinoa with roasted veggies and tahini drizzle."
+ },
+ {
+  "id": 19,
+  "name": "Bibimbap",
+  "desc": "Mixed rice bowl with seasoned vegetables, egg, and gochujang sauce."
+ },
+ {
+  "id": 20,
+  "name": "Kimchi Jjigae",
+  "desc": "Pungent kimchi stew with tofu and pork, bubbling hot."
+ },
+ {
+  "id": 21,
+  "name": "Pho Bo",
+  "desc": "Fragrant beef noodle soup with star anise broth and fresh herbs."
+ },
+ {
+  "id": 22,
+  "name": "Banh Mi",
+  "desc": "Crispy baguette with pickled vegetables, cilantro, and grilled pork."
+ },
+ {
+  "id": 23,
+  "name": "Nasi Lemak",
+  "desc": "Coconut rice with sambal, fried anchovies, peanuts, and egg."
+ },
+ {
+  "id": 24,
+  "name": "Laksa",
+  "desc": "Creamy curry noodle soup with prawns and fresh herbs."
+ },
+ {
+  "id": 25,
+  "name": "Nasi Goreng",
+  "desc": "Sweet-spicy fried rice with kecap manis, egg, and krupuk."
+ },
+ {
+  "id": 26,
+  "name": "Gado Gado",
+  "desc": "Blanched vegetables and egg in a rich peanut sauce."
+ },
+ {
+  "id": 27,
+  "name": "Hainanese Chicken Rice",
+  "desc": "Poached chicken with silky rice, ginger-scallion sauce, and broth."
+ },
+ {
+  "id": 28,
+  "name": "Char Kway Teow",
+  "desc": "Wok-charred flat noodles with prawns, egg, and sweet soy."
+ },
+ {
+  "id": 29,
+  "name": "Chicken Adobo",
+  "desc": "Chicken braised in vinegar, soy, and garlic until tender."
+ },
+ {
+  "id": 30,
+  "name": "Pancit Bihon",
+  "desc": "Stir-fried rice noodles with vegetables and calamansi."
+ },
+ {
+  "id": 31,
+  "name": "Beef Noodle Soup",
+  "desc": "Slow-braised beef in five-spice broth over chewy noodles."
+ },
+ {
+  "id": 32,
+  "name": "Bubble Tea & Popcorn Chicken",
+  "desc": "Classic milk tea with tapioca pearls alongside crispy snack chicken."
+ },
+ {
+  "id": 33,
+  "name": "Char Siu Rice",
+  "desc": "Barbecue-glazed pork over rice with chili-oil greens."
+ },
+ {
+  "id": 34,
+  "name": "Dim Sum Selection",
+  "desc": "Har gow, siu mai, and dumplings in bamboo steamers."
+ },
+ {
+  "id": 35,
+  "name": "Chicken Doner Kebab",
+  "desc": "Marinated rotisserie chicken in flatbread with garlic yogurt."
+ },
+ {
+  "id": 36,
+  "name": "Baklava",
+  "desc": "Layers of filo, pistachio, and honey syrup."
+ },
+ {
+  "id": 37,
+  "name": "Beef Burger",
+  "desc": "Juicy flame-grilled patty with cheese, lettuce, and fries."
+ },
+ {
+  "id": 38,
+  "name": "Creamy Mushroom Pasta",
+  "desc": "Fettuccine in garlic cream sauce with sautéed mushrooms."
+ },
+ {
+  "id": 39,
+  "name": "Coq au Vin",
+  "desc": "Chicken braised in red wine with mushrooms and pearl onions."
+ },
+ {
+  "id": 40,
+  "name": "Creme Brulee",
+  "desc": "Silky vanilla custard under a torched caramel crust."
+ },
+ {
+  "id": 41,
+  "name": "Fish and Chips",
+  "desc": "Beer-battered cod with thick chips and mushy peas."
+ },
+ {
+  "id": 42,
+  "name": "Shepherd's Pie",
+  "desc": "Minced lamb in rich gravy under golden mashed potato."
+ },
+ {
+  "id": 43,
+  "name": "Paella Valenciana",
+  "desc": "Saffron rice with chicken, rabbit, and shellfish socarrat."
+ },
+ {
+  "id": 44,
+  "name": "Tortilla Espanola",
+  "desc": "Thick omelette of potatoes and onions, served in wedges."
+ },
+ {
+  "id": 45,
+  "name": "Pork Schnitzel",
+  "desc": "Pounded pork cutlet in crispy breadcrumbs with lemon."
+ },
+ {
+  "id": 46,
+  "name": "Pretzel & Obatzde",
+  "desc": "Soft Bavarian pretzel with spiced cheese spread."
+ },
+ {
+  "id": 47,
+  "name": "Grilled Halloumi Bowl",
+  "desc": "Seared halloumi with olives, tomato, and lemon oil."
+ },
+ {
+  "id": 48,
+  "name": "Ratatouille",
+  "desc": "Layered summer vegetables braised in tomato and olive oil."
+ },
+ {
+  "id": 49,
+  "name": "Bacalhau a Bras",
+  "desc": "Shredded salt cod with crispy potato matchsticks and egg."
+ },
+ {
+  "id": 50,
+  "name": "Pastel de Nata",
+  "desc": "Custard tarts with blistered caramel tops and cinnamon."
+ },
+ {
+  "id": 51,
+  "name": "Tabbouleh & Falafel",
+  "desc": "Parsley-bulgur salad with crisp herb falafel."
+ },
+ {
+  "id": 52,
+  "name": "Shish Tawook",
+  "desc": "Yogurt-marinated chicken skewers with garlic sauce."
+ },
+ {
+  "id": 53,
+  "name": "Ghormeh Sabzi",
+  "desc": "Herb stew with lamb, kidney beans, and dried lime."
+ },
+ {
+  "id": 54,
+  "name": "Jeweled Rice",
+  "desc": "Saffron rice topped with barberries, pistachio, and orange zest."
+ },
+ {
+  "id": 55,
+  "name": "Chicken Tagine",
+  "desc": "Slow-cooked chicken with preserved lemon, olives, and spices."
+ },
+ {
+  "id": 56,
+  "name": "Couscous Royale",
+  "desc": "Steamed couscous with vegetables and braised meat."
+ },
+ {
+  "id": 57,
+  "name": "Doro Wat",
+  "desc": "Berbere-spiced chicken stew with egg, served on injera."
+ },
+ {
+  "id": 58,
+  "name": "Misir Wat",
+  "desc": "Red lentils simmered in berbere and garlic on injera."
+ },
+ {
+  "id": 59,
+  "name": "Feijoada",
+  "desc": "Black bean stew with pork, rice, and orange slices."
+ },
+ {
+  "id": 60,
+  "name": "Pao de Queijo",
+  "desc": "Chewy cassava cheese bread, best warm from the oven."
+ },
+ {
+  "id": 61,
+  "name": "Jerk Chicken",
+  "desc": "Allspice-and-scotch-bonnet grilled chicken with rice and peas."
+ },
+ {
+  "id": 62,
+  "name": "Rice and Peas",
+  "desc": "Coconut rice with kidney beans, thyme, and scallion."
+ },
+ {
+  "id": 63,
+  "name": "Avocado Smash Toast",
+  "desc": "Sourdough with smashed avo, feta, lemon, and chili flakes."
+ },
+ {
+  "id": 64,
+  "name": "Lamingtons",
+  "desc": "Sponge cubes coated in chocolate and desiccated coconut."
+ },
+ {
+  "id": 65,
+  "name": "Jollof Rice",
+  "desc": "One-pot tomato rice, smoky and rich, West African style."
+ },
+ {
+  "id": 66,
+  "name": "Bobotie",
+  "desc": "Cape Malay spiced minced meat bake with custard topping."
+ },
+ {
+  "id": 67,
+  "name": "Ribeye Steak",
+  "desc": "Flame-grilled ribeye with charred crust and garlic butter."
+ },
+ {
+  "id": 68,
+  "name": "Chicken Chop",
+  "desc": "Pan-seared chicken chop with mushroom sauce and fries."
+ },
+ {
+  "id": 69,
+  "name": "Grilled Salmon Steak",
+  "desc": "Char-grilled salmon with lemon herb drizzle and greens."
+ },
+ {
+  "id": 70,
+  "name": "BBQ Mixed Grill Platter",
+  "desc": "Smoky platter of grilled meats and vegetables over charcoal."
+ },
+ {
+  "id": 71,
+  "name": "Shabu-Shabu Buffet",
+  "desc": "Hotpot buffet with paper-thin beef, vegetables, and dipping sauces."
+ },
+ {
+  "id": 72,
+  "name": "International Buffet Dinner",
+  "desc": "All-you-can-eat spread of live stations, seafood, and desserts."
+ },
+ {
+  "id": 73,
+  "name": "Crispy Fried Chicken",
+  "desc": "Golden buttermilk-brined fried chicken with crunchy crust."
+ },
+ {
+  "id": 74,
+  "name": "Lobster Roll",
+  "desc": "Buttered brioche piled with chilled lobster salad."
+ },
+ {
+  "id": 75,
+  "name": "Roti Canai",
+  "desc": "Flaky hand-stretched flatbread with dhal curry for dipping."
+ },
+ {
+  "id": 76,
+  "name": "Satay Skewers",
+  "desc": "Charcoal-grilled meat skewers with sweet peanut sauce."
+ },
+ {
+  "id": 77,
+  "name": "Char Kway Teow",
+  "desc": "Wok-charred flat rice noodles with prawns, cockles, and lap cheong."
+ },
+ {
+  "id": 78,
+  "name": "Hokkien Mee",
+  "desc": "Thick yellow noodles in rich prawn-pork broth, wok-fried with crispy pork lard."
+ },
+ {
+  "id": 79,
+  "name": "Chicken Rendang",
+  "desc": "Slow-braised chicken in toasted coconut and spice paste until dry and caramelized."
+ },
+ {
+  "id": 80,
+  "name": "Mee Goreng Mamak",
+  "desc": "Indian-Muslim style fried noodles with potato, tofu, and a sweet-spicy sauce."
+ },
+ {
+  "id": 81,
+  "name": "Cendol",
+  "desc": "Iced coconut milk dessert with pandan jelly noodles and gula melaka syrup."
+ },
+ {
+  "id": 82,
+  "name": "Asam Laksa",
+  "desc": "Penang tamarind-fish noodle soup with mint, pineapple, and prawn paste."
+ },
+ {
+  "id": 83,
+  "name": "Kuih Platter",
+  "desc": "Colorful bite-sized nyonya kuih: onde-onde, kuih lapis, and pulut tart."
+ },
+ {
+  "id": 84,
+  "name": "Sweet and Sour Pork",
+  "desc": "Crispy battered pork tossed in glossy pineapple sweet-sour sauce."
+ },
+ {
+  "id": 85,
+  "name": "Kung Pao Chicken",
+  "desc": "Diced chicken flash-fried with dried chilies, peanuts, and scallions."
+ },
+ {
+  "id": 86,
+  "name": "Peking Duck",
+  "desc": "Lacquered roast duck carved tableside with pancakes, scallion, and hoisin."
+ },
+ {
+  "id": 87,
+  "name": "Mapo Tofu",
+  "desc": "Silken tofu in fiery Sichuan bean sauce with numbing peppercorns."
+ },
+ {
+  "id": 88,
+  "name": "Char Siu Bao",
+  "desc": "Fluffy steamed buns filled with sticky barbecue-glazed pork."
+ },
+ {
+  "id": 89,
+  "name": "Wonton Noodle Soup",
+  "desc": "Springy egg noodles with plump shrimp-pork wontons in clear broth."
+ },
+ {
+  "id": 90,
+  "name": "Egg Fried Rice",
+  "desc": "Wok-tossed rice with fluffy scrambled egg, scallions, and sesame."
+ },
+ {
+  "id": 91,
+  "name": "Salt and Pepper Squid",
+  "desc": "Crisp-fried squid dusted in wok-toasted salt, pepper, and garlic."
+ },
+ {
+  "id": 92,
+  "name": "Steamboat Hotpot",
+  "desc": "Bubbling communal hotpot with thin-sliced meats, seafood, and greens."
+ },
+ {
+  "id": 93,
+  "name": "Crispy Roast Pork (Siu Yuk)",
+  "desc": "Crackling-skinned roast pork belly with juicy layers of meat and fat."
+ },
+ {
+  "id": 94,
+  "name": "Tonkatsu",
+  "desc": "Panko-crusted pork cutlet shredded cabbage and tangy tonkatsu sauce."
+ },
+ {
+  "id": 95,
+  "name": "Okonomiyaki",
+  "desc": "Sizzling Osaka pancake layered with cabbage, pork, and dancing bonito flakes."
+ },
+ {
+  "id": 96,
+  "name": "Gyoza",
+  "desc": "Pan-fried dumplings with crispy lattice skirts and juicy pork filling."
+ },
+ {
+  "id": 97,
+  "name": "Yakiniku Set",
+  "desc": "Grill-your-own beef bites with tare dipping sauce, rice, and kimchi."
+ },
+ {
+  "id": 98,
+  "name": "Tempura Moriwake",
+  "desc": "Feather-light battered shrimp and vegetables piled high with tentsuyu."
+ },
+ {
+  "id": 99,
+  "name": "Oyakodon",
+  "desc": "Chicken and egg simmered in dashi-soy broth over steamed rice."
+ },
+ {
+  "id": 100,
+  "name": "Matcha Parfait",
+  "desc": "Layered matcha soft serve, red bean, mochi, and crunch pearls."
+ },
+ {
+  "id": 101,
+  "name": "Korean Fried Chicken",
+  "desc": "Double-fried crackly chicken glazed in gochujang or soy garlic."
+ },
+ {
+  "id": 102,
+  "name": "Bulgogi",
+  "desc": "Caramelized soy-marinated beef grilled with onions and sesame."
+ },
+ {
+  "id": 103,
+  "name": "Tteokbokki",
+  "desc": "Chewy rice cylinders simmered in fiery-sweet gochujang sauce."
+ },
+ {
+  "id": 104,
+  "name": "Kimchi Pancake",
+  "desc": "Crisp-edged scallion pancake studded with sour kimchi."
+ },
+ {
+  "id": 105,
+  "name": "Japchae",
+  "desc": "Glass noodles tossed with sesame oil, spinach, and vegetables."
+ },
+ {
+  "id": 106,
+  "name": "Samgyeopsal",
+  "desc": "Thick pork belly grilled tableside with ssamjang and lettuce wraps."
+ },
+ {
+  "id": 107,
+  "name": "Haemul Pajeon",
+  "desc": "Savory scallion pancake packed with squid and shrimp."
+ },
+ {
+  "id": 108,
+  "name": "Doenjang Jjigae",
+  "desc": "Hearty soybean paste stew with tofu, zucchini, and mushrooms."
+ },
+ {
+  "id": 109,
+  "name": "Hotteok",
+  "desc": "Cinnamon-sugar filled griddled pancakes, crispy outside and molten inside."
+ },
+ {
+  "id": 110,
+  "name": "Green Curry",
+  "desc": "Coconut green curry with Thai eggplant, bamboo, and sweet basil."
+ },
+ {
+  "id": 111,
+  "name": "Som Tum",
+  "desc": "Pounded green papaya salad with lime, chili, and peanut."
+ },
+ {
+  "id": 112,
+  "name": "Massaman Curry",
+  "desc": "Mild rich curry with braised beef, potato, and roasted peanuts."
+ },
+ {
+  "id": 113,
+  "name": "Pad See Ew",
+  "desc": "Wide rice noodles dark-fried with Chinese broccoli and egg."
+ },
+ {
+  "id": 114,
+  "name": "Khao Soi",
+  "desc": "Northern Thai curry noodle soup topped with crispy noodles."
+ },
+ {
+  "id": 115,
+  "name": "Mango Sticky Rice",
+  "desc": "Warm coconut sticky rice with ripe mango slices and crispy mung beans."
+ },
+ {
+  "id": 116,
+  "name": "Thai Basil Chicken (Pad Kra Prow)",
+  "desc": "Wok-fried minced chicken with chilies, garlic, and holy basil over rice."
+ },
+ {
+  "id": 117,
+  "name": "Crispy Pork with Chili Jam",
+  "desc": "Crispy pork belly tossed in caramelized nam prik pao chili jam."
+ },
+ {
+  "id": 118,
+  "name": "Satay (Sate Ayam)",
+  "desc": "Sweet-soy marinated chicken skewers with peanut sauce and lontong."
+ },
+ {
+  "id": 119,
+  "name": "Ayam Penyet",
+  "desc": "Smashed fried chicken with fiery sambal, tofu, and tempeh."
+ },
+ {
+  "id": 120,
+  "name": "Rendang",
+  "desc": "Slow-cooked beef in coconut and spice paste, dry and deeply caramelized."
+ },
+ {
+  "id": 121,
+  "name": "Sate Padang",
+  "desc": "Beef skewers drenched in thick yellow turmeric-peanut gravy."
+ },
+ {
+  "id": 122,
+  "name": "Bakso",
+  "desc": "Street-cart meatball noodle soup with sambal and fried shallots."
+ },
+ {
+  "id": 123,
+  "name": "Martabak Manis",
+  "desc": "Thick fluffy stuffed sweet pancake with chocolate, cheese, and peanut."
+ },
+ {
+  "id": 124,
+  "name": "Sayur Lodeh",
+  "desc": "Vegetables simmered in fragrant coconut turmeric broth."
+ },
+ {
+  "id": 125,
+  "name": "Sop Buntut",
+  "desc": "Clear oxtail soup with nutmeg broth, fried shallots, and sambal."
+ },
+ {
+  "id": 126,
+  "name": "Pecel Lele",
+  "desc": "Crispy fried catfish with peanut sambal and fresh cucumber."
+ },
+ {
+  "id": 127,
+  "name": "Chilli Crab",
+  "desc": "Iconic mud crab in glossy tomato-chili gravy with fried mantou."
+ },
+ {
+  "id": 128,
+  "name": "Laksa (Katong style)",
+  "desc": "Short-cut noodle laksa chopped fine, drowned in coconut prawn gravy."
+ },
+ {
+  "id": 129,
+  "name": "Bak Kut Teh",
+  "desc": "Peppery pork rib tea soup simmered for hours with garlic."
+ },
+ {
+  "id": 130,
+  "name": "Roti Prata",
+  "desc": "Fluffy flipped flatbread with curry gravy or sugar for dessert."
+ },
+ {
+  "id": 131,
+  "name": "Hokkien Prawn Mee (Singapore)",
+  "desc": "Hawker classic of yellow and rice noodles in intense prawn broth."
+ },
+ {
+  "id": 132,
+  "name": "Chicken Curry Puff",
+  "desc": "Flaky spiral pastry pocket of curried potato and chicken."
+ },
+ {
+  "id": 133,
+  "name": "Kaya Toast set",
+  "desc": "Charcoal-grilled toast with coconut-egg kaya jam and soft-boiled eggs."
+ },
+ {
+  "id": 134,
+  "name": "Char Siew Wonton Noodles",
+  "desc": "Springy noodles with honeyed char siew and dumplings in dark sauce."
+ },
+ {
+  "id": 135,
+  "name": "Ice Kacang",
+  "desc": "Rainbow mountain of shaved ice with syrups, corn, and attap chee."
+ },
+ {
+  "id": 136,
+  "name": "Sambal Stingray",
+  "desc": "Grilled stingray slathered in sambal with calamansi kick."
+ },
+ {
+  "id": 137,
+  "name": "Nasi Goreng Kampung",
+  "desc": "Village-style fried rice with kangkung, anchovies, and chili sambal."
+ },
+ {
+  "id": 138,
+  "name": "Mee Rebus",
+  "desc": "Yellow noodles in thick sweet-potato gravy with egg and fried shallots."
+ },
+ {
+  "id": 139,
+  "name": "Nasi Kerabu",
+  "desc": "Kelantanese blue-glutinous rice with herbal salad, budu, and fried chicken."
+ },
+ {
+  "id": 140,
+  "name": "Ayam Percik",
+  "desc": "Grilled chicken basted in coconut-chili percik sauce."
+ },
+ {
+  "id": 141,
+  "name": "Murtabak",
+  "desc": "Stuffed pan-fried pancake with minced meat, onion, and egg."
+ },
+ {
+  "id": 142,
+  "name": "Rojak",
+  "desc": "Fruits and vegetables tossed in sticky prawn-paste dressing with peanuts."
+ },
+ {
+  "id": 143,
+  "name": "Nasi Kandar",
+  "desc": "Rice piled with curries and side dishes, flooded in mixed kuah banjir."
+ },
+ {
+  "id": 144,
+  "name": "Kuih Lapis",
+  "desc": "Steamed rainbow layer cake, soft and coconutty."
+ },
+ {
+  "id": 145,
+  "name": "Teh Tarik",
+  "desc": "\"Pulled\" frothy milk tea, the national drink of Malaysia."
+ },
+ {
+  "id": 146,
+  "name": "Ais Kacang",
+  "desc": "Shaved-ice mountain with syrup, sweet corn, red beans, and ice cream."
+ },
+ {
+  "id": 147,
+  "name": "Hainanese Chicken Chop",
+  "desc": "Colonial-era classic: breaded chicken chop with gravy and peas."
+ },
+ {
+  "id": 148,
+  "name": "Yee Mee Soup",
+  "desc": "Crispy egg noodles softened in rich pork-prawn broth."
+ },
+ {
+  "id": 149,
+  "name": "Lou Shu Fan",
+  "desc": "\"Rat tail\" short rice noodles, silky in dark soy and minced pork."
+ },
+ {
+  "id": 150,
+  "name": "Claypot Chicken Rice",
+  "desc": "Rice slow-cooked in claypot with chicken, mushroom, and salted fish."
+ },
+ {
+  "id": 151,
+  "name": "Chee Cheong Fun",
+  "desc": "Silky rice noodle rolls drizzled with sweet sauce and sesame."
+ },
+ {
+  "id": 152,
+  "name": "Yong Tau Foo",
+  "desc": "Stuffed tofu, chilies, and vegetables in clear broth with choice noodles."
+ },
+ {
+  "id": 153,
+  "name": "Kai Fan",
+  "desc": "Poached chicken over rice with ginger-scallion oil, the simple classic."
+ },
+ {
+  "id": 154,
+  "name": "Char Hor Fun",
+  "desc": "Flat noodles topped with silky egg-prawn gravy, wok-smoked underneath."
+ },
+ {
+  "id": 155,
+  "name": "Hakka Mee",
+  "desc": "Springy noodles tossed in minced-pork soy dressing with spring onion."
+ },
+ {
+  "id": 156,
+  "name": "Tau Fu Fa",
+  "desc": "Warm silken tofu pudding in palm-sugar ginger syrup."
+ },
+ {
+  "id": 157,
+  "name": "Chicken Teriyaki Don",
+  "desc": "Glazed teriyaki chicken over steamed rice with sesame."
+ },
+ {
+  "id": 158,
+  "name": "Unagi Don",
+  "desc": "Grilled eel lacquered in sweet kabayaki sauce over rice."
+ },
+ {
+  "id": 159,
+  "name": "Chicken Katsu Curry",
+  "desc": "Crispy cutlet over rice drowned in mild Japanese curry roux."
+ },
+ {
+  "id": 160,
+  "name": "Chawanmushi",
+  "desc": "Silky steamed egg custard with chicken, shrimp, and shiitake."
+ },
+ {
+  "id": 161,
+  "name": "Chicken Yakitori",
+  "desc": "Charcoal-skewered chicken glazed in tare, crisp skin juicy meat."
+ },
+ {
+  "id": 162,
+  "name": "Sukiyaki",
+  "desc": "Simmered hotpot of beef slices, tofu, and greens in sweet soy broth."
+ },
+ {
+  "id": 163,
+  "name": "Onigiri",
+  "desc": "Triangle rice ball wrapped in nori with a savoury filling."
+ },
+ {
+  "id": 164,
+  "name": "Matcha Soft Serve",
+  "desc": "Creamy green-tea ice cream with a gentle bitter finish."
+ },
+ {
+  "id": 165,
+  "name": "Kimchi Jjigae (Kimchi Stew)",
+  "desc": "Aged-kimchi stew with tofu, pork, and gochugaru broth."
+ },
+ {
+  "id": 166,
+  "name": "Sundubu Jjigae",
+  "desc": "Soft tofu stew, still bubbling, with seafood and cracked egg."
+ },
+ {
+  "id": 167,
+  "name": "Kimbap",
+  "desc": "Korean rice rolls with spinach, egg, pickled radish, and crab stick."
+ },
+ {
+  "id": 168,
+  "name": "Dakgangjeong",
+  "desc": "Double-fried chicken bites glazed in sweet-spicy soy garlic sauce."
+ },
+ {
+  "id": 169,
+  "name": "Jajangmyeon",
+  "desc": "Korean-Chinese noodles in glossy black bean paste with pork."
+ },
+ {
+  "id": 170,
+  "name": "Galbi",
+  "desc": "Marinated short ribs grilled tableside, caramelised and smoky."
+ },
+ {
+  "id": 171,
+  "name": "Bingsu",
+  "desc": "Milk-flake shaved ice mountain topped with fruit and condensed milk."
+ },
+ {
+  "id": 172,
+  "name": "Yuja Tea",
+  "desc": "Hot citron honey tea, soothing and fragrant."
+ },
+ {
+  "id": 173,
+  "name": "Aglio e Olio",
+  "desc": "Spaghetti in garlic, chili flakes, and good olive oil — five ingredients."
+ },
+ {
+  "id": 174,
+  "name": "Margherita Flatbread",
+  "desc": "Thin-crust flatbread with tomato, mozzarella, and basil."
+ },
+ {
+  "id": 175,
+  "name": "Carbonara Spaghetti",
+  "desc": "Roman classic: egg-yolk cream, pecorino, guanciale, cracked pepper."
+ },
+ {
+  "id": 176,
+  "name": "Chicken Schnitzel",
+  "desc": "Flattened chicken breast in golden breadcrumbs with lemon wedge."
+ },
+ {
+  "id": 177,
+  "name": "Fish Burger",
+  "desc": "Crispy battered fish fillet with tartar sauce in a soft potato bun."
+ },
+ {
+  "id": 178,
+  "name": "Grilled Cheese Sandwich",
+  "desc": "Golden butter-fried sandwich oozing with melted cheese."
+ },
+ {
+  "id": 179,
+  "name": "Bangers and Mash",
+  "desc": "Pork sausages over creamy mash with onion gravy."
+ },
+ {
+  "id": 180,
+  "name": "French Onion Soup",
+  "desc": "Caramelised-onion broth under a gratinéed cheese crouton lid."
+ },
+ {
+  "id": 181,
+  "name": "Apple Pie Slice",
+  "desc": "Flaky double-crust pie with spiced cinnamon apple filling."
+ },
+ {
+  "id": 182,
+  "name": "Iced Lemon Tea",
+  "desc": "Freshly brewed tea over ice with lemon and a touch of syrup."
+ },
+ {
+  "id": 183,
+  "name": "Tom Kha Gai",
+  "desc": "Creamy coconut-galangal soup with chicken and kaffir lime."
+ },
+ {
+  "id": 184,
+  "name": "Khao Pad",
+  "desc": "Thai fried rice with basil, cucumber, and lime wedge."
+ },
+ {
+  "id": 185,
+  "name": "Laab",
+  "desc": "Isan minced-meat salad with toasted rice, lime, chili, and mint."
+ },
+ {
+  "id": 186,
+  "name": "Khao Man Gai",
+  "desc": "Poached chicken with rice cooked in chicken broth and ginger sauce."
+ },
+ {
+  "id": 187,
+  "name": "Moo Ping",
+  "desc": "Grilled coconut-milk pork skewers with sticky rice and jaew dip."
+ },
+ {
+  "id": 188,
+  "name": "Pineapple Fried Rice",
+  "desc": "Curry-scented fried rice served in a pineapple shell with cashews."
+ },
+ {
+  "id": 189,
+  "name": "Khao Niao Mamuang",
+  "desc": "Sweet coconut sticky rice with ripe mango and roasted sesame (mango sticky rice)."
+ },
+ {
+  "id": 190,
+  "name": "Cha Yen",
+  "desc": "Bold orange Thai iced tea with condensed milk over crushed ice."
+ },
+ {
+  "id": 191,
+  "name": "Tandoori Chicken",
+  "desc": "Yogurt-marinated chicken roasted red in the tandoor."
+ },
+ {
+  "id": 192,
+  "name": "Palak Paneer",
+  "desc": "Creamed spinach curry with soft paneer cubes."
+ },
+ {
+  "id": 193,
+  "name": "Nasi Briyani",
+  "desc": "Fragrant basmati layered with spiced chicken, cashews, and raisins."
+ },
+ {
+  "id": 194,
+  "name": "Thosai",
+  "desc": "Crisp fermented rice-lentil crepe with coconut chutney and sambar."
+ },
+ {
+  "id": 195,
+  "name": "Chapati with Dhal",
+  "desc": "Whole-wheat flatbread with a bowl of comforting yellow dhal."
+ },
+ {
+  "id": 196,
+  "name": "Murtabak (Indian-Muslim)",
+  "desc": "Mamak murtabak stuffed with minced lamb, onion, and egg."
+ },
+ {
+  "id": 197,
+  "name": "Samosa",
+  "desc": "Crispy triangles of spiced potato and pea, deep-fried golden."
+ },
+ {
+  "id": 198,
+  "name": "Masala Chai",
+  "desc": "Black tea simmered with cardamom, ginger, and milk."
+ },
+ {
+  "id": 199,
+  "name": "Loaded Cheese Fries",
+  "desc": "Crispy fries buried under molten cheese sauce and bacon bits."
+ },
+ {
+  "id": 200,
+  "name": "Hot Dog",
+  "desc": "Grilled sausage in a soft bun with mustard, relish, and onion."
+ },
+ {
+  "id": 201,
+  "name": "Popcorn Chicken",
+  "desc": "Bite-size crispy fried chicken pieces with dip of choice."
+ },
+ {
+  "id": 202,
+  "name": "Beef Shawarma Wrap",
+  "desc": "Shaved spiced beef in flatbread with garlic sauce and pickles."
+ },
+ {
+  "id": 203,
+  "name": "Egg Sandwich",
+  "desc": "Fluffy tamago egg salad in soft milk bread."
+ },
+ {
+  "id": 204,
+  "name": "Chocolate Lava Cake",
+  "desc": "Warm molten-centred chocolate cake, best with ice cream."
+ },
+ {
+  "id": 205,
+  "name": "Onde-onde",
+  "desc": "Glutinous rice balls filled with gula melaka, rolled in coconut."
+ },
+ {
+  "id": 206,
+  "name": "Pulut Hitam",
+  "desc": "Black glutinous rice pudding with coconut milk and palm sugar."
+ },
+ {
+  "id": 207,
+  "name": "Banana Split",
+  "desc": "Split banana with three ice-cream scoops, sauce, and nuts."
+ },
+ {
+  "id": 208,
+  "name": "Egg Tart",
+  "desc": "Flaky pastry shell with wobbly smooth egg custard."
+ },
+ {
+  "id": 209,
+  "name": "Kuih Dadar",
+  "desc": "Green pandan crepe rolled around sweet grated coconut."
+ },
+ {
+  "id": 210,
+  "name": "Kopi Ice",
+  "desc": "Traditional kopitiam iced coffee with condensed milk."
+ },
+ {
+  "id": 211,
+  "name": "Milo Dinosaur",
+  "desc": "Iced Milo crowned with a heap of undissolved Milo powder."
+ },
+ {
+  "id": 212,
+  "name": "Barley Ice",
+  "desc": "Chilled pearl-barley drink with winter melon and a lemon slice."
+ },
+ {
+  "id": 213,
+  "name": "Soya Cincau",
+  "desc": "Soy milk with grass-jelly cubes, the classic mamak mix."
+ },
+ {
+  "id": 214,
+  "name": "Air Bandung",
+  "desc": "Rose syrup with evaporated milk over ice — pink and cooling."
+ },
+ {
+  "id": 215,
+  "name": "Fresh Watermelon Juice",
+  "desc": "Freshly blended watermelon, no added sugar needed."
+ },
+ {
+  "id": 216,
+  "name": "Cendol Durian",
+  "desc": "Classic cendol crowned with a scoop of pungent durian pulp."
+ },
+ {
+  "id": 217,
+  "name": "Teh O Ais Limau",
+  "desc": "Iced plain tea with fresh lime — the mamak cooler."
+ }
+]
