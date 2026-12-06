@@ -8,7 +8,7 @@
    Moods: happy / surprised / love / sad / sleepy / angry / dizzy / thinking
    Interactions: click (jump), rapid clicks (playful angry),
    drag & drop (surprised while moving, gravity fall + dizzy on drop),
-   inactivity (thinking at 30s of no Mochi pats, sleepy Zzz at 40s),
+   inactivity (thinking at 10s of no Mochi pats, sleepy Zzz at 40s),
    and site-event reactions.
 
    Public API (for future cart/checkout hooks):
@@ -20,7 +20,7 @@
   window.__mochiLoaded = true;
 
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var THINK_MS = 30000;             // no Mochi pats before it starts wondering
+  var THINK_MS = 10000;             // no Mochi pats before it starts wondering
   var THINK_HOLD_MS = 6500;         // how long the wondering lasts (5–8s)
   var IDLE_MS = 40000;              // inactivity before Mochi falls asleep
   var DEFAULT_MS = 3200;            // speech bubble duration
@@ -568,12 +568,14 @@
   }
 
   // ---------------- wondering on inactivity, sleepy later ----------------
-  // 30s without pats ON MOCHI -> curious thinking episode (5–8s), then back
-  // to happy. Full-page inactivity (40s) still puts Mochi to sleep after.
-  // Direct interactions (click / drag / drop) outrank the episode; dragging,
-  // falling, bouncing and dizzy suppress it (retry once physics settle).
-  // The countdown pauses while the tab is hidden and resumes on return;
-  // timers are always cleared before re-arming so none double-fire.
+  // 10s without pats ON MOCHI -> curious thinking episode (5–8s), then back
+  // to happy and the countdown restarts, so it recurs the whole visit.
+  // Normal page browsing (scrolling, clicking links, browsing categories)
+  // never blocks an episode — only touching Mochi does. Full-page
+  // inactivity (40s) still puts Mochi to sleep after. Physics (dragging,
+  // falling, bouncing, dizzy) outranks the episode; the countdown pauses
+  // while the tab is hidden, restarts on return, and timers are always
+  // cleared before re-arming so none double-fire.
   var idleTimer = null, sleeping = false;
   var tabHidden = false;
 
@@ -597,7 +599,7 @@
     thinkEndTimer = setTimeout(function () {
       thinkEndTimer = null;
       if (thinking) setMood('happy'); // gently back to the normal face
-      scheduleThink();                 // ...and wonder again in another 30s
+      scheduleThink();                 // ...and wonder again in another 10s
     }, THINK_HOLD_MS);
   }
 
