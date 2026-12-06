@@ -10,6 +10,10 @@ services:
     branch: main
     buildCommand: npm install
     startCommand: npm start
-    healthCheckPath: /api/dishes
-    # No environment variables needed: all external data sources (Overpass,
-    # Nominatim, Wikimedia) are public and key-free. Render injects PORT.
+  healthCheckPath: /api/dishes
+  # GOOGLE_MAPS_API_KEY (optional secret): enables Google Places
+  # discovery. Set it in the Render dashboard, not here. Without it the
+  # site automatically falls back to OpenStreetMap. Render injects PORT.
+  envVars:
+    - key: GOOGLE_MAPS_API_KEY
+      sync: false

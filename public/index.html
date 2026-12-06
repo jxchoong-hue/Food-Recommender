@@ -1145,8 +1145,39 @@
     }
 
     async function fetchNearbyRestaurants(cuisines, categories, lat, lon, dishNames) {
-      const deadline = Date.now() + RESTAURANT_SEARCH_BUDGET;
       const MAX_DISTANCE = 10000; // 10 km cap per user requirement
+
+      // ---- Google Places first: every food-business size, no popularity
+      // filter. The server dedupes by Place ID and caches per area; when
+      // no key is configured it answers 503 and we fall back to OSM.
+      try {
+        const res = await fetch('/api/places/search?lat=' + lat + '&lon=' + lon + '&radius=10000',
+          { signal: AbortSignal.timeout(15000) });
+        if (res.ok) {
+          const data = await res.json();
+          const normType = (t) => String(t || '').toLowerCase().replace(/_/g, ' ').replace(/\brestaurant\b|\bshop\b|\bstore\b/g, '').trim().replace(/\s+/g, '_');
+          const venues = (data.places || [])
+            .filter((p) => p.name && p.lat != null)
+            .map((p) => ({
+              name: p.name,
+              address: p.address || `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`,
+              lat: p.lat, lon: p.lon,
+              cuisine: normType(p.primaryType),
+              primaryTypes: (p.types || []).map(normType),
+              kind: p.primaryType || 'Food place',
+              rating: p.rating,
+              google: true,
+              placeId: p.id,
+              distance: p.distance != null ? p.distance : distanceMeters(lat, lon, p.lat, p.lon),
+            }))
+            .filter((r) => r.distance <= MAX_DISTANCE);
+          return { out: false, venues, dishNames };
+        }
+        if (res.status !== 503) console.warn('Places search failed:', res.status);
+      } catch { /* network/timeout: fall through to OSM */ }
+
+      // ---- OpenStreetMap fallback (original path) ----
+      const deadline = Date.now() + RESTAURANT_SEARCH_BUDGET;
       // collect OSM cuisine tags from both the dishes' countries and their
       // food categories (Fast Food, Seafood, BBQ / Grill, ...) so a venue
       // matches by either dimension
@@ -1254,9 +1285,13 @@
         // tagged "chinese" shouldn't be suggested for Pad Thai just because
         // it's near.
         const score = (r) => {
+          // Google venues carry primaryType like "thai_restaurant" — map to
+          // the OSM cuisine tag space so the same scoring applies.
           const parts = r.cuisine.split(';').map((s) => s.trim().toLowerCase()).filter(Boolean);
-          if (tag && parts.includes(tag)) return 5;
-          if (catTags.length && parts.some((t) => catTags.includes(t))) return 4;
+          const gTypes = r.google && r.primaryTypes ? r.primaryTypes.map((t) => String(t).toLowerCase()) : [];
+          const typeHit = (t) => parts.includes(t) || gTypes.includes(t);
+          if (tag && typeHit(tag)) return 5;
+          if (catTags.length && catTags.some((t) => typeHit(t))) return 4;
           if (parts.length && parts.every((t) => !KNOWN_TAGS.has(t))) {
             // untagged-by-known-list (e.g. "chicken", "regional") — name matching still applies
           } else if (parts.length && tag && !parts.includes(tag)) {
@@ -1284,11 +1319,15 @@
         if (matches.length) {
           const items = matches.map((m) => {
             const km = (m.distance / 1000).toFixed(1);
-            // Pin the map to the venue's own coordinates so name searches don't
-            // resolve to a far-away branch with the same name.
-            const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.name + ' ' + m.address)}&center=${m.lat},${m.lon}`;
+            // Google places: link by Place ID; OSM: pin the search to the
+            // venue's own coordinates so name matches don't drift to a
+            // far-away branch with the same name.
+            const mapUrl = m.google
+              ? `https://www.google.com/maps/place/?q=place_id:${encodeURIComponent(m.placeId)}`
+              : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.name + ' ' + m.address)}&center=${m.lat},${m.lon}`;
+            const ratingBit = m.rating != null ? ` · ⭐ ${m.rating}` : '';
             return `<li><strong>${m.name}</strong>
-              <div class="addr">${km} km away · ${m.address} · ${m.kind}</div>
+              <div class="addr">${km} km away · ${m.address} · ${m.kind}${ratingBit}</div>
               <a href="${mapUrl}" target="_blank" rel="noopener">Open in Maps →</a></li>`;
           }).join('');
           restoBox.innerHTML = `<strong>📍 Places that serve this (nearest first):</strong>

@@ -1,7 +1,21 @@
 const express = require('express');
 const path = require('path');
 const https = require('https');
+const fs = require('fs');
+const places = require('./server-places');
 const dishes = require('./data/dishes');
+
+// .env support without a dependency: KEY=VALUE lines, comments with #
+(function loadEnv() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, '.env'), 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (!m || line.trim().startsWith('#')) continue;
+      if (!(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    }
+  } catch { /* no .env file: fine */ }
+})();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -229,6 +243,42 @@ app.get('/api/geocode/reverse', (req, res) => {
   nominatim(`/reverse?format=json&zoom=14&lat=${lat}&lon=${lon}`)
     .then((body) => res.type('json').send(body))
     .catch((e) => res.status(502).json({ error: e.message }));
+});
+
+// ---------- Google Maps Platform Places API (New) ----------
+// The API key stays server-side (env var / .env) and is never sent to the
+// browser; the frontend only talks to these routes. When no key is
+// configured the frontend automatically falls back to OpenStreetMap.
+app.get('/api/places/config', (req, res) => {
+  res.json({ google: places.hasKey() });
+});
+
+// Food-place discovery: Nearby type groups + local-term Text Searches,
+// deduplicated by Google Place ID, no rating/review filters, cached 10
+// minutes per area. lat/lon/radius(m) required; radius capped at 50 km.
+app.get('/api/places/search', async (req, res) => {
+  if (!places.hasKey()) return res.status(503).json({ error: 'Google Places not configured — using OpenStreetMap' });
+  const lat = Number(req.query.lat), lon = Number(req.query.lon);
+  const radius = Math.min(Math.max(Number(req.query.radius) || 3000, 500), 50000);
+  if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return res.status(400).json({ error: 'bad coordinates' });
+  }
+  try {
+    const json = await places.cachedDiscover(lat, lon, radius, process.env.GOOGLE_MAPS_API_KEY);
+    res.json(json);
+  } catch (e) {
+    res.status(502).json({ error: e.message });
+  }
+});
+
+// Place photo proxy — streams photos without exposing the API key.
+app.get('/api/place-photo', (req, res) => {
+  const name = String(req.query.name || '');
+  if (!places.hasKey() || !/^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(name)) {
+    return res.status(400).json({ error: 'bad photo name' });
+  }
+  const width = Math.min(Number(req.query.w) || 400, 800);
+  places.placePhoto(process.env.GOOGLE_MAPS_API_KEY, name, width, res);
 });
 
 app.get('/api/dishes', (req, res) => {
