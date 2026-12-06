@@ -1,6 +1,10 @@
 # Food Recommender Web Application
 
+**Try it live:** [https://food-recommender-87dz.onrender.com](https://food-recommender-87dz.onrender.com)
+
 A location-aware food discovery platform built for **Jom Bina Hackathon 2026**. FoodFinder matches your tastes, spice level, dietary needs and budget to a curated catalogue of 217 dishes, then points you to real places nearby — from famous restaurants to mamak stalls and roadside warungs — using the **Google Maps Platform Places API** (with an automatic OpenStreetMap fallback when no key is configured).
+
+> **Note:** the live site runs on Render's free tier — after ~15 minutes of inactivity it sleeps, and the first request takes up to ~50 s to wake the server. Everything works identically once awake.
 
 ---
 
@@ -120,6 +124,18 @@ npm start
 ```
 
 The app runs at **http://localhost:3000**. Without a Google key, no other configuration is needed. With a key, the Google Places API is billed per request by Google — the server caches each area for 10 minutes and never exposes the key to the browser.
+
+---
+
+## Live Deployment
+
+The application is deployed on **Render** (Singapore region, free tier) and is publicly available at:
+
+**https://food-recommender-87dz.onrender.com**
+
+- The deployment auto-updates from this repository's `main` branch (`render.yaml` at the project root configures the service: `npm install` build, `npm start` run, `/api/dishes` health check).
+- No environment variables are set on the live instance, so venue discovery runs in OpenStreetMap mode; adding `GOOGLE_MAPS_API_KEY` as a Render secret switches it to Google Places data without any code changes.
+- Free-tier instances sleep after ~15 minutes idle — the first page load after a pause can take up to ~50 s while the server wakes.
 
 ---
 
