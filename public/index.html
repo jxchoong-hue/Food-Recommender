@@ -1302,6 +1302,33 @@
       return { out: false, venues: found, dishNames };
     }
 
+    // The area name for the zero-results message: the landing page stores the
+    // user's location with a reverse-geocoded label in sessionStorage; when
+    // that's absent (user went straight to /find), reverse-geocode once via
+    // the server proxy. Fallback: 'your area' — never a hard-coded country.
+    let areaNameCache = null;
+    async function resolveAreaName(lat, lon) {
+      if (areaNameCache) return areaNameCache;
+      let name = '';
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('ff_loc') || 'null');
+        if (saved && saved.label) name = saved.label;
+      } catch (e) { /* fall through */ }
+      if (!name) {
+        try {
+          const r = await fetch('/api/geocode/reverse?lat=' + lat + '&lon=' + lon);
+          if (r.ok) {
+            const j = await r.json();
+            const a = j.address || {};
+            name = [a.suburb || a.neighbourhood || a.village, a.city || a.town || a.state].filter(Boolean).join(', ');
+          }
+        } catch (e) { /* fall through */ }
+      }
+      // keep it short: first two comma segments max
+      areaNameCache = name ? name.split(',').slice(0, 2).join(',').trim() : '';
+      return areaNameCache;
+    }
+
     async function attachRestaurants(recs) {
       const { lat, lon } = userLocation;
       const boxes = [...document.querySelectorAll('#dishes .dish')];
@@ -1346,6 +1373,10 @@
       }
       // any matches at all after (possible) widening?
       let anyMatched = false;
+      // resolve the user's area name (for the zero-results message) before
+      // rendering — quick: cached label or one reverse-geocode call
+      let areaName = '';
+      try { areaName = await resolveAreaName(lat, lon); } catch (e) { /* fallback text */ }
       const matchResults = boxes.map((div) => {
         const cuisine = div.dataset.cuisine;
         const dishName = div.dataset.dish || '';
@@ -1418,8 +1449,10 @@
           // transport/API failure — explicitly NOT a "no results" claim
           restoBox.innerHTML = '<span class="loading">⏳ Restaurant search failed (the map service is busy right now) — this is not a "no results" case. Try again in a moment.</span>';
         } else {
-          // search SUCCEEDED but nothing matched this dish within 20 km
-          restoBox.innerHTML = '<span class="loading">No place serving this dish found within 20 km in Malaysia. 🏠</span>';
+          // search SUCCEEDED but nothing matched this dish within 20 km —
+          // name the user's actual area, not a hard-coded country
+          const where = areaName || 'your area';
+          restoBox.innerHTML = '<span class="loading">No place serving this dish found within 20 km of ' + where + '. 🏠</span>';
         }
       });
     }
