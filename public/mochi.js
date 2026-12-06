@@ -157,41 +157,39 @@
     border-bottom: 2.5px solid #3b2417; transform: translate(-6px,-6px) rotate(45deg); }
   @media (max-width: 560px) { #mochi .mochi-bubble { max-width: 135px; font-size: .66rem; } }
 
-  /* thinking cloud: fluffy pastel thought bubble above the head */
-  #mochi .mochi-cloud { position: absolute; bottom: calc(100% + 26px); left: 50%;
-    transform: translateX(-50%); width: 150px; padding: 9px 8px 7px;
-    background: #fffaf0; pointer-events: none; z-index: 3;
-    opacity: 0; visibility: hidden; transform-origin: 25% 100%;
+  /* thinking cloud: the ORIGINAL reference artwork bubble (cloud outline,
+     fill, food doodles + stars) with a text overlay that swaps with the
+     site language. Positioned exactly like the reference: cloud sits
+     above-right of Mochi with the 3 connecting circles trailing down. */
+  #mochi .mochi-cloud { position: absolute; bottom: calc(100% + 18px); left: 62%;
+    transform: translateX(-14%); width: 168px; pointer-events: none; z-index: 3;
+    opacity: 0; visibility: hidden; transform-origin: 30% 100%;
     transition: opacity .38s ease, transform .38s cubic-bezier(.34,1.56,.64,1); }
-  /* fluffy scalloped edge = one big cloud (radius trick) + ear bumps */
-  #mochi .mochi-cloud { border-radius: 42px; }
-  #mochi .mochi-cloud::before { content: ""; position: absolute; left: -11px; top: 26px;
-    width: 34px; height: 34px; background: inherit; border-radius: 50%; }
-  #mochi .mochi-cloud::after { content: ""; position: absolute; right: -13px; top: 40px;
-    width: 27px; height: 27px; background: inherit; border-radius: 50%; }
-  /* three small circles trailing from the head to the cloud */
-  #mochi .mochi-cloud-tail { position: absolute; bottom: calc(100% + 5px); left: 62%;
-    pointer-events: none; z-index: 3; }
-  #mochi .mochi-cloud-tail span { position: absolute; left: 0; bottom: 0;
-    background: #fffaf0; border-radius: 50%; }
-  #mochi .mochi-cloud-tail span:nth-child(1) { width: 14px; height: 14px; left: 0; bottom: -2px; }
-  #mochi .mochi-cloud-tail span:nth-child(2) { width: 9px; height: 9px; left: 16px; bottom: 10px; }
-  #mochi .mochi-cloud-tail span:nth-child(3) { width: 6px; height: 6px; left: 27px; bottom: 19px; }
-  #mochi .mochi-cloud, #mochi .mochi-cloud-tail span { box-shadow: 0 4px 14px rgba(59,36,23,.14); }
+  #mochi .mochi-cloud img { display: block; width: 100%; height: auto; }
+  /* text overlay sits in the cloud's cleared text band (top ~42% of art) */
+  #mochi .mochi-cloud .mochi-cloud-text { position: absolute; top: 13%; left: 0;
+    width: 100%; height: 30%; display: flex; align-items: center; justify-content: center;
+    padding: 0 14%; box-sizing: border-box;
+    color: #54331c; font: 700 .68rem/1.25 'Segoe UI', system-ui, sans-serif;
+    text-align: center; }
+  #mochi .mochi-cloud, #mochi .mochi-cloud-tail span { filter: drop-shadow(0 4px 12px rgba(59,36,23,.16)); }
+  /* three connecting circles from the artwork, sized with the cloud */
+  #mochi .mochi-cloud-tail { position: absolute; bottom: calc(100% + 2px); left: 68%;
+    width: 26px; height: 26px; pointer-events: none; z-index: 2;
+    opacity: 0; visibility: hidden;
+    transition: opacity .38s ease .08s, transform .38s cubic-bezier(.34,1.56,.64,1); }
+  #mochi .mochi-cloud-tail img { display: block; width: 100%; height: auto; }
   #mochi.thinking .mochi-cloud, #mochi.thinking .mochi-cloud-tail { opacity: 1; visibility: visible; }
-  #mochi.thinking .mochi-cloud { transform: translateX(-50%) scale(1); }
-  #mochi:not(.thinking) .mochi-cloud { transform: translateX(-50%) scale(.5); }
-  /* cloud contents: the wondering line + tiny food doodles */
-  #mochi .mochi-cloud p { margin: 0 0 5px; color: var(--mochi-ink, #3b2417);
-    font: 700 .72rem/1.3 'Segoe UI', system-ui, sans-serif; text-align: center; }
-  #mochi .mochi-cloud .mochi-cloud-food { display: flex; justify-content: center; gap: 7px;
-    font-size: 1.05rem; line-height: 1; }
+  #mochi.thinking .mochi-cloud { transform: translateX(-14%) scale(1); }
+  #mochi:not(.thinking) .mochi-cloud { transform: translateX(-14%) scale(.55); }
+  #mochi:not(.thinking) .mochi-cloud-tail { transform: translateY(8px); }
   @media (max-width: 560px) {
-    #mochi .mochi-cloud { width: 128px; }
-    #mochi .mochi-cloud p { font-size: .66rem; }
-    #mochi .mochi-cloud .mochi-cloud-food { font-size: .92rem; }
+    #mochi .mochi-cloud { width: 140px; }
+    #mochi .mochi-cloud .mochi-cloud-text { font-size: .6rem; }
+    #mochi .mochi-cloud-tail { width: 22px; height: 22px; }
   }
-  /* floating question marks drifting around the wondering mascot */
+  /* floating question marks drifting around the wondering mascot
+     (artwork mark accents from the reference sheet) */
   #mochi .mochi-qm { position: absolute; pointer-events: none; z-index: 2;
     font: 800 .9rem 'Segoe UI', sans-serif; color: #e8a13c; opacity: 0; }
   #mochi.thinking .mochi-qm { animation: mochiQmFloat 2.8s ease-in-out infinite;
@@ -203,7 +201,7 @@
     75% { transform: translateY(-6px) rotate(6deg); opacity: .4; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #mochi .mochi-cloud { transition: opacity .38s ease; }
+    #mochi .mochi-cloud, #mochi .mochi-cloud-tail { transition: opacity .38s ease; }
     #mochi.thinking .mochi-qm { animation: none; opacity: .8; }
   }
 
@@ -237,8 +235,9 @@
   root.setAttribute('role', 'img');
   root.setAttribute('aria-label', 'Mochi the Food Buddy mascot');
   root.innerHTML = '<div class="mochi-bubble"></div>' +
-    '<div class="mochi-cloud"><p></p><div class="mochi-cloud-food"><span>🍜</span><span>🍗</span><span>🍔</span></div></div>' +
-    '<div class="mochi-cloud-tail"><span></span><span></span><span></span></div>' +
+    '<div class="mochi-cloud"><img src="' + ASSETS + 'thinking-bubble.png" alt="">' +
+    '<div class="mochi-cloud-text"></div></div>' +
+    '<div class="mochi-cloud-tail"><img src="' + ASSETS + 'thinking-tail.png" alt=""></div>' +
     '<span class="mochi-qm" style="left:-16px;top:6px;--qd:.2s">?</span>' +
     '<span class="mochi-qm" style="left:-26px;top:-12px;--qd:1.2s">?</span>' +
     '<span class="mochi-qm" style="right:-14px;top:2px;--qd:2.1s">?</span>' +
@@ -249,8 +248,7 @@
   document.body.appendChild(root);
 
   var bubble = root.querySelector('.mochi-bubble');
-  var cloud = root.querySelector('.mochi-cloud');
-  var cloudText = cloud.querySelector('p');
+  var cloudText = root.querySelector('.mochi-cloud-text');
   var zzz = root.querySelector('.mochi-zzz');
   var steam = root.querySelector('.mochi-steam');
 
@@ -283,6 +281,12 @@
     if (!mochiImg.src.endsWith(file)) mochiImg.src = ASSETS + file;
     zzz.style.display = mood === 'sleepy' ? 'block' : 'none';
     steam.style.display = mood === 'angry' ? 'block' : 'none';
+  }
+
+  // live language switching: the cloud text follows the site language
+  // immediately, including mid-episode, with no page refresh
+  if (window.I18N && window.I18N.onChange) {
+    window.I18N.onChange(function () { cloudText.textContent = msg('thinking'); });
   }
 
   function react(mood, text, ms) {
