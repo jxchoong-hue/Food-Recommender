@@ -346,6 +346,11 @@
       padding: 4px 12px; border-radius: 999px; font-size: .76rem; font-weight: 700;
     }
     .resto-body { padding: 24px 24px 26px; }
+    .cached-notice {
+      display: none; margin: 0 0 16px; padding: 10px 16px; border-radius: 12px;
+      background: rgba(232,197,131,.25); border: 1px solid var(--gold-soft);
+      color: var(--brown-soft); font-size: .84rem; font-weight: 600;
+    }
     .resto-meta { display: flex; align-items: center; gap: 12px; margin: 8px 0 10px; font-size: .9rem; }
     .resto-meta .stars { color: var(--gold); letter-spacing: 1px; }
     .resto-meta .price { color: var(--brown-soft); }
@@ -1094,11 +1099,30 @@
     // With a Google Places key configured, discovery comes from the same
     // /api/places/search pool the Food Map uses (all business sizes, no
     // popularity filter); without one, the OSM Overpass pool is used.
+    // honest "cached data" banner: shown when the live map fetch failed
+    // everywhere and the server served its last-known-good venue copy
+    function showCachedNotice() {
+      let el = document.getElementById('cachedNotice');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'cachedNotice';
+        el.className = 'cached-notice';
+        const grid = document.getElementById('nearbyGrid');
+        grid.parentNode.insertBefore(el, grid);
+      }
+      el.textContent = window.I18N && window.I18N.t('resto.cached')
+        ? window.I18N.t('resto.cached')
+        : '📡 Live map data is unavailable right now — showing recently saved results for this area.';
+      el.style.display = 'block';
+    }
+
     async function loadRestaurants(force) {
       if (!userLoc) return;
       const grids = [document.getElementById('nearbyGrid'), document.getElementById('restoGrid')];
       const states = [document.getElementById('nearbyState'), document.getElementById('trendingState')];
       grids.forEach((g) => (g.innerHTML = ''));
+      const cachedBanner = document.getElementById('cachedNotice');
+      if (cachedBanner) cachedBanner.style.display = 'none'; // reset; re-shown if stale
       states.forEach((s) => {
         s.className = 'state-box show';
         s.innerHTML = '<span class="spinner"></span><h4>' + (window.I18N ? I18N.t('resto.searching') : 'Finding the best food spots near you…') + '</h4><p>' + (window.I18N ? I18N.t('resto.searchingSub') : 'Searching OpenStreetMap for real restaurants around ') + ' ' + (userLoc.label || 'your location') + '.</p>'; 
@@ -1162,22 +1186,25 @@
       const query = `[out:json][timeout:25];(nwr["amenity"~"^(restaurant|cafe|fast_food|food_court)$"](around:${radius},${qlat},${qlon});nwr["shop"~"^(food|bakery|pastry|deli|convenience|coffee|confectionery)$"](around:${radius},${qlat},${qlon}););out center tags 150;`;
       try {
         // Progressive load: the first attempt waits 8s; the server keeps
-        // fetching for ~45s in the background to warm its cache, so a
-        // timed-out first try is retried — by then the result is usually
-        // cached and returns instantly. Each successful attempt renders
-        // immediately (results are never held back for later retries).
+        // fetching for ~45s in the background to warm its cache (or finds
+        // another endpoint), so a timed-out first try is retried — by then
+        // the result is usually cached and returns instantly. The server
+        // itself now rotates across 4 Overpass mirrors with exponential
+        // backoff, so client retries are rare and gentle.
         let data = null;
+        let fromStaleCache = false;
         for (let attempt = 0; attempt < 3 && !data; attempt++) {
           try {
             const res = await fetch('/api/nearby?q=' + encodeURIComponent(query) + '&budget=' + (attempt === 0 ? 8000 : 15000));
             if (!res.ok) throw new Error('HTTP ' + res.status);
             data = await res.json();
+            fromStaleCache = res.headers.get('X-Cached-Data') === 'stale';
           } catch (e) {
-            // 429/502/timeout all land here: show the retrying state once,
+            // 429/502/503/timeout all land here: show the retrying state once,
             // then surface the graceful error card on the final failure
             if (attempt === 2) throw e;
             states.forEach((s) => {
-              s.innerHTML = '<span class="spinner"></span><h4>' + (window.I18N ? I18N.t('resto.searching') : 'Finding the best food spots near you…') + '</h4><p>' + (window.I18N ? I18N.t('resto.searchingSub') : 'The map service is busy — retrying…') + '</p>';
+              s.innerHTML = '<span class="spinner"></span><h4>' + (window.I18N ? I18N.t('resto.searching') : 'Finding the best food spots near you…') + '</h4><p>' + (window.I18N ? I18N.t('resto.retrySub') || 'The map service is busy — trying other servers…' : 'The map service is busy — trying other servers…') + '</p>';
             });
             await new Promise((r) => setTimeout(r, 8000));
           }
@@ -1224,6 +1251,9 @@
           return;
         }
         states.forEach((s) => (s.className = 'state-box'));
+        // when the live Overpass fetch failed everywhere and the server served
+        // its last-known-good copy, say so honestly above the grids
+        if (fromStaleCache) showCachedNotice();
         // persist for this session: the wizard page and repeat loads of this
         // page read the pool instantly instead of hitting Overpass again
         saveVenuePool(lat, lon, radius, venues);

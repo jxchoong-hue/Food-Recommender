@@ -212,6 +212,16 @@
       'The map service is busy — please try again in a moment with the Refresh button.',
       '地图服务繁忙 — 请稍后使用刷新按钮重试。',
     ],
+    'resto.cached': [
+      '📡 Data peta langsung tidak tersedia sekarang — menunjukkan hasil tersimpan baru-baru ini untuk kawasan ini.',
+      '📡 Live map data is unavailable right now — showing recently saved results for this area.',
+      '📡 实时地图数据暂不可用 — 正在显示此区域最近保存的结果。',
+    ],
+    'resto.retrySub': [
+      'Perkhidmatan peta sibuk — mencuba pelayan lain…',
+      'The map service is busy — trying other servers…',
+      '地图服务繁忙 — 正在尝试其他服务器…',
+    ],
 
     // terms & about
     'terms.eyebrow': ['Sila Baca', 'Please Read', '请阅读'],
