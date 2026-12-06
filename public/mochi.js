@@ -138,6 +138,26 @@
   #mochi.landing .mochi-fig { animation: mochiSquash .42s cubic-bezier(.3,1.4,.5,1); }
   #mochi.dizzy-wobble .mochi-fig { animation: mochiWobble 1.6s ease-in-out; }
   #mochi.thinking .mochi-fig { animation: mochiThinkBob 3.4s ease-in-out infinite; }
+  /* welcome waiting (top-left, language popup up): gentle breathing on the
+     figure — layered over the default bob by animating the img, not the fig */
+  #mochi.welcome-wait .mochi-fig > .mochi-img {
+    animation: mochiBreath 3.2s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  /* grabbing Mochi during the welcome wait freezes the breath so the body
+     feels solid under the cursor while dragging */
+  #mochi.welcome-wait.dragging .mochi-fig > .mochi-img { animation: none; }
+  @keyframes mochiBreath { 0%,100% { transform: scale(1, 1); }
+    50% { transform: scale(1.03, .965); } }
+  /* blink eyelid: a thin rounded bar over the eye zone of the artwork */
+  #mochi .mochi-blink {
+    position: absolute; left: 50%; top: 42%; width: 46%; height: 13%;
+    transform: translateX(-50%); border-radius: 999px;
+    background: #fffdf9; opacity: 0; pointer-events: none; z-index: 2;
+    box-shadow: 0 0 0 1px rgba(59,36,23,.08);
+    transition: opacity .09s ease;
+  }
+  #mochi .mochi-blink.shut { opacity: .92; }
   /* thinking: the artwork already carries the pose (hand on chin, eyes up);
      the site adds a gentle head tilt + slower float while wondering */
   #mochi.thinking .mochi-fig > .mochi-img {
@@ -168,6 +188,8 @@
   @media (prefers-reduced-motion: reduce) {
     #mochi:not(.dragging) .mochi-fig, #mochi.thinking .mochi-fig,
     #mochi.landing .mochi-fig, #mochi.dizzy-wobble .mochi-fig { animation: none; }
+    #mochi.welcome-wait .mochi-fig > .mochi-img { animation: none; }
+    #mochi .mochi-blink { display: none; }
   }
 
   /* dizzy stars orbiting above the head */
@@ -586,6 +608,15 @@
   var PATS = ['pats1', 'pats2', 'pats3']; // i18n keys picked at random
 
   function clickReaction() {
+    // during the welcome wait, taps route to the welcome controller so the
+    // friendly pre-language-selection lines play (in EN) with the cute jump
+    var ctl = (typeof WELCOME !== 'undefined' && WELCOME) ? WELCOME : window.__langWelcome;
+    if (ctl && typeof ctl.poke === 'function' && ctl.poke()) {
+      clearTimeout(revertTimer);
+      setMood('happy');
+      jump();
+      return;
+    }
     var now = Date.now();
     clicks = clicks.filter(function (t) { return now - t < 1600; });
     clicks.push(now);
@@ -797,7 +828,7 @@
   var welcomeDropDone = false;
 
   function welcomeJoin() {
-    // guard: skip the normal corner placement + greeting while the popup owns Mochi
+    // guard: skip the normal corner placement + greeting while the welcome owns Mochi
     WELCOME = window.__langWelcome || WELCOME;
     if (!WELCOME) return false;
     clearTimeout(welcomeTimer);
@@ -805,45 +836,86 @@
       width: W, height: H, moveTo: function (x, y) { place(x, y); },
     });
     setMood('happy');
+    // waiting idle: gentle breathing (scale pulse) + periodic blink overlay
+    root.classList.add('welcome-wait');
+    welcomeBlink();
     return true;
+  }
+
+  // cute idle while waiting for the language choice: slow breath + blink.
+  // Breathing is CSS (mochiWelcomeBreath on the figure, additive to the
+  // existing bob); blinking is a brief eyelid overlay element.
+  var blinkTimer = null;
+  var blinkEl = null;
+  function welcomeBlink() {
+    if (blinkEl) return;
+    blinkEl = document.createElement('span');
+    blinkEl.className = 'mochi-blink';
+    root.appendChild(blinkEl);
+    (function schedule() {
+      blinkTimer = setTimeout(function () {
+        blinkEl.classList.add('shut');
+        setTimeout(function () { blinkEl.classList.remove('shut'); }, 140);
+        schedule();
+      }, 1800 + Math.random() * 2600);
+    })();
+  }
+  function welcomeStopIdle() {
+    root.classList.remove('welcome-wait');
+    if (blinkTimer) clearTimeout(blinkTimer);
+    if (blinkEl) { blinkEl.remove(); blinkEl = null; }
   }
 
   function welcomeDrop(afterLanding) {
     if (welcomeDropDone) return;
     welcomeDropDone = true;
     if (dockResize) { removeEventListener('resize', dockResize); dockResize = null; }
+    welcomeStopIdle();
     WELCOME = null;
     window.__langWelcome = null;
-    // hop up off the popup, then let gravity carry Mochi down into the page
-    var startY = pos.y;
-    var hopY = clampY(startY - H() - 26);
+    // playful hop, then gravity carries Mochi from the top-left waiting spot
+    // down to its normal interactive corner (bottom-right default)
+    var targetX = clampX(innerWidth - W() - 18);
+    var targetY = clampY(innerHeight - H() - 18);
+    // honour a saved position from a previous page in this session
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('mochiPos') || 'null');
+      if (saved) { targetX = saved.x; targetY = saved.y; }
+    } catch (e) { /* default corner */ }
     jump();
-    place(pos.x, hopY);
-    setTimeout(function () {
-      // fall toward the page floor with the existing gravity drop; a slightly
-      // taller release point makes the bounce read clearly
-      var floor = clampY(Math.max(innerHeight - H() - 18, startY + H() * 1.6));
-      var v = 0, g = 0.55, last = performance.now();
-      function step(now) {
-        var dt = Math.min(32, now - last); last = now;
-        var f = dt / 16.7;
-        v += g * f * f;
-        var y = pos.y + v * f;
-        if (y >= floor) {
-          pos.y = floor; applyPos();
-          // landing squash + stretch, no dizzy: land happy, then intro lines
-          root.classList.remove('landing'); void root.offsetWidth;
-          if (!REDUCED) root.classList.add('landing');
-          setTimeout(function () { root.classList.remove('landing'); }, 480);
-          setMood('happy');
-          if (afterLanding) setTimeout(afterLanding, 500);
-          return;
-        }
-        pos.y = y; applyPos();
-        requestAnimationFrame(step);
+    // fall with a slight horizontal drift toward the target corner
+    var startX = pos.x, startY = pos.y;
+    var floor = targetY;
+    var v = 0, g = 0.55, last = performance.now();
+    var grabbed = function () { return drag.on; }; // user re-grabbed mid-fall
+    function step(now) {
+      // a grab cancels the fall: pointerdown already called clearDropTimers,
+      // but this loop must also notice and stop overwriting the position —
+      // otherwise it fights the drag and Mochi snaps back every frame.
+      if (grabbed()) return;
+      var dt = Math.min(32, now - last); last = now;
+      var f = dt / 16.7;
+      v += g * f * f;
+      var y = startY + v * f;
+      // ease horizontally as gravity pulls down (same easing as the fall)
+      var t = Math.min(1, (y - startY) / Math.max(1, floor - startY));
+      var x = startX + (targetX - startX) * t * t;
+      if (y >= floor) {
+        pos.x = targetX; pos.y = floor; applyPos();
+        // landing squash + stretch, no dizzy: land happy, then intro lines
+        root.classList.remove('landing'); void root.offsetWidth;
+        if (!REDUCED) root.classList.add('landing');
+        setTimeout(function () { root.classList.remove('landing'); }, 480);
+        setMood('happy');
+        if (afterLanding) setTimeout(afterLanding, 500);
+        return;
       }
-      requestAnimationFrame(step);
-    }, 260);
+      pos.x = clampX(x); pos.y = y; applyPos();
+      anim.fall = requestAnimationFrame(step); // tracked: grab cancels it
+    }
+    // the pending start is tracked too, so a grab before the fall begins
+    // (during the hop) also cancels it — anim.recover doubles as the timer slot
+    anim.recover = setTimeout(function () { anim.fall = requestAnimationFrame(step); }, 220);
   }
 
   // ---------------- welcome ----------------

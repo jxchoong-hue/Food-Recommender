@@ -678,7 +678,13 @@
   function maybeWelcome() {
     var seen;
     try { seen = localStorage.getItem('ff-lang-seen'); } catch (e) { seen = '1'; }
-    if (seen) return;
+    // dev override: sessionStorage flag set by ?welcome=1 forces one run
+    var force = false;
+    try { force = sessionStorage.getItem('ff-force-welcome') === '1'; } catch (e) {}
+    if (force) {
+      try { sessionStorage.removeItem('ff-force-welcome'); } catch (e) {}
+    }
+    if (seen && !force) return;
     var overlay = document.createElement('div');
     overlay.className = 'lang-welcome-overlay';
     overlay.id = 'langWelcome';
@@ -746,22 +752,20 @@
 
     welcomeCtl = {
       overlay: overlay,
-      // position the real Mochi onto the popup's top edge (mochi.js calls this)
+      // Mochi waits at the TOP-LEFT corner below the nav bar — independent of
+      // the popup's position (mochi.js calls this at welcomeJoin)
       dock: function (mochiApi) {
-        var card = overlay.querySelector('.lang-welcome');
-        function placeOnCard() {
+        function placeCorner() {
           if (chosen || !document.body.contains(overlay)) return;
-          var r = card.getBoundingClientRect();
-          var w = mochiApi.width(), h = mochiApi.height();
-          // rest on the top edge: ~45% of the body overlaps the card,
-          // centred horizontally, clamped inside the viewport
-          var x = Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - w - 8);
-          var y = r.top - h * 0.55;
-          mochiApi.moveTo(x, Math.max(y, 8));
+          // below the sticky nav (72px + 16px breathing room), left margin 18px
+          var navH = 72;
+          var nav = document.querySelector('.nav');
+          if (nav) navH = nav.getBoundingClientRect().bottom;
+          mochiApi.moveTo(18, Math.max(navH + 16, 10));
         }
-        placeOnCard();
-        addEventListener('resize', placeOnCard, { passive: true });
-        return placeOnCard;
+        placeCorner();
+        addEventListener('resize', placeCorner, { passive: true });
+        return placeCorner;
       },
       // language selected: Mochi hops off and falls into the page, then
       // introduces itself in the newly chosen language
@@ -818,5 +822,18 @@
     get booted() { return booted; },
     // helpers for dynamic content
     D: D,
+    // DEV HELPERS — test the first-visit welcome without clearing browser
+    // data by hand. In the browser console run:
+    //   I18N.resetWelcome()          then reload the page
+    // A URL shortcut also works: append  ?welcome=1  (or &welcome=1)
+    // to any page URL to force the first-visit experience once.
+    resetWelcome: function () {
+      try { localStorage.removeItem('ff-lang-seen'); } catch (e) {}
+      return 'first-visit state restored — reload the page';
+    },
   };
+  // ?welcome=1 forces the popup for one load (does not touch saved prefs)
+  if (/[?&]welcome=1\b/.test(location.search)) {
+    try { sessionStorage.setItem('ff-force-welcome', '1'); } catch (e) {}
+  }
 })();
