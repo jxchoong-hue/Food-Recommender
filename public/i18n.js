@@ -16,8 +16,8 @@
 
   var LANGS = [
     { key: 'ms', label: 'Bahasa Melayu', icon: '🇲🇾' },
-    { key: 'en', label: 'English', icon: 'ENG' },
-    { key: 'zh', label: '中文', icon: '🇨🇳' },
+    { key: 'en', label: 'English (UK)', icon: 'ᴇɴɢ' },
+    { key: 'zh', label: '中文 (简体)', icon: '🇨🇳' },
   ];
 
   // ---------------- dictionary ----------------
