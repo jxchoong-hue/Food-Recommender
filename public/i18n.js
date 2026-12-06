@@ -213,49 +213,6 @@
       '地图服务繁忙 — 请稍后使用刷新按钮重试。',
     ],
 
-    // food map explorer (Google Places discovery)
-    'map.eyebrow': ['Peneroka Peta Makanan', 'Food Map Explorer', '美食地图探索'],
-    'map.h2a': ['Semua Tempat Makan', 'Every Food Place', '所有美食地点'],
-    'map.h2b': ['Di Peta', 'On The Map', '尽在地图'],
-    'map.sub': [
-      'Semua perniagaan makanan yang Google Maps temui di sekitar anda — restoran, gerai mamak, warung, penjaja jalan dan banyak lagi, tanpa penapis populariti yang menyembunyikan perniagaan kecil.',
-      'All food businesses Google Maps can find around you — restaurants, mamak stalls, warungs, roadside stalls and more, with no rating or popularity filters hiding the small ones.',
-      'Google 地图上能找到的所有餐饮商家 — 餐厅、Mamak 档口、Warung、路边摊等等，绝不用评分或人气过滤掉小店。',
-    ],
-    'map.searchHere': ['Cari kawasan ini', 'Search this area', '搜索此区域'],
-    'map.searching': ['Mencari semua tempat makan…', 'Searching every food place…', '正在搜索所有美食地点…'],
-    'map.searchingSub': [
-      'Kafe, gerai mamak, warung, penjaja — semua saiz, tanpa penapis populariti.',
-      'Cafés, mamak stalls, warungs, roadside stalls — all sizes, no popularity filter.',
-      '咖啡馆、Mamak 档、Warung、路边摊 — 不分大小，不按人气过滤。',
-    ],
-    'map.placesFound': ['tempat ditemui', 'places found', '个地点'],
-    'map.km': ['km', 'km', '公里'],
-    'map.noRating': ['Belum dinilai', 'No rating yet', '暂无评分'],
-    'map.foodPlace': ['Tempat makan', 'Food place', '美食地点'],
-    'map.openNow': ['Buka sekarang', 'Open now', '营业中'],
-    'map.closedNow': ['Tutup sekarang', 'Closed now', '已打烊'],
-    'map.directions': ['Arah', 'Directions', '路线'],
-    'map.none': ['Tiada tempat makan ditemui di kawasan ini.', 'No food places found in this area.', '此区域未找到美食地点。'],
-    'map.noneSub': [
-      'Cuba zum keluar atau alihkan peta ke kawasan lebih sibuk, kemudian "Cari kawasan ini".',
-      'Try zooming out or moving the map to a busier area, then "Search this area".',
-      '尝试缩小地图或移到更热闹的区域，然后点击"搜索此区域"。',
-    ],
-    'map.fail': ['Carian peta makanan gagal.', 'Food map search failed.', '美食地图搜索失败。'],
-    'map.failSub': [
-      'Perkhidmatan peta sibuk — cuba lagi sebentar lagi.',
-      'The map service is busy — try again in a moment.',
-      '地图服务繁忙 — 请稍后重试。',
-    ],
-    'map.fallback': ['Menggunakan data OpenStreetMap', 'Using OpenStreetMap data', '正在使用 OpenStreetMap 数据'],
-    'map.fallbackSub': [
-      'Google Places tidak dikonfigurasi pada pelayan ini, jadi keputusan datang daripada OpenStreetMap — liputan gerai kecil mungkin terhad.',
-      'Google Places is not configured on this server, so results come from OpenStreetMap — coverage of small stalls may be limited.',
-      '此服务器未配置 Google Places，结果来自 OpenStreetMap — 小档口的覆盖可能有限。',
-    ],
-    'map.attribution': ['Data tempat © Google', 'Places data © Google', '地点数据 © Google'],
-
     // terms & about
     'terms.eyebrow': ['Sila Baca', 'Please Read', '请阅读'],
     'terms.h2a': ['Terma &', 'Terms &', '条款与'],
