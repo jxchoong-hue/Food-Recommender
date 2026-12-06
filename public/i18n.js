@@ -604,10 +604,13 @@
     opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
   .lang-welcome-overlay.open { opacity: 1; visibility: visible; }
   .lang-welcome { background: rgba(255,253,249,.97); border-radius: 22px;
-    box-shadow: 0 24px 60px rgba(59,36,23,.25); padding: 30px 28px; text-align: center;
+    box-shadow: 0 24px 60px rgba(59,36,23,.25); padding: 44px 28px 30px; text-align: center;
     width: min(360px, 100%); transform: translateY(20px) scale(.96); transition: transform .25s ease; }
   .lang-welcome-overlay.open .lang-welcome { transform: none; }
-  .lang-welcome .mochi-mini { font-size: 2.6rem; margin-bottom: 8px; }
+  /* Mochi rests on the popup's upper edge: the emoji mini icon is gone and the
+     real mascot (created by mochi.js, #mochi) is positioned by the welcome
+     controller so ~45% of the body overlaps the card top. Extra top padding
+     keeps the title clear of the overlap. */
   .lang-welcome h3 { font-size: 1.35rem; font-weight: 800; color: var(--brown, #3b2417); margin-bottom: 6px; }
   .lang-welcome p { color: var(--brown-soft, #5d3d29); font-size: .92rem; margin-bottom: 20px; }
   .lang-welcome .lang-opt { padding: 12px 16px; margin: 5px 0; font-size: 1rem; border: 2px solid transparent; }
@@ -667,6 +670,11 @@
   }
 
   // ---------------- first-visit welcome popup ----------------
+  // Mochi (the real mascot from mochi.js — it loads AFTER i18n.js) is docked
+  // on the popup's top edge and chats with the user while they choose a
+  // language. mochi.js consumes window.__langWelcome at boot.
+  var welcomeCtl = null; // active while the popup is on screen
+
   function maybeWelcome() {
     var seen;
     try { seen = localStorage.getItem('ff-lang-seen'); } catch (e) { seen = '1'; }
@@ -676,20 +684,23 @@
     overlay.id = 'langWelcome';
     overlay.innerHTML =
       '<div class="lang-welcome">' +
-      '<div class="mochi-mini">🍚</div>' +
       '<h3 data-i18n="lang.title"></h3>' +
       '<p data-i18n="lang.welcome"></p>' +
       '<div class="lang-menu" style="display:flex; position:static; box-shadow:none; padding:0; background:none; border:none;"></div>' +
       '</div>';
     document.body.appendChild(overlay);
     var box = overlay.querySelector('.lang-menu');
+    var chosen = false;
     LANGS.forEach(function (l) {
       var opt = document.createElement('button');
       opt.className = 'lang-opt' + (l.key === lang ? ' active' : '');
       opt.innerHTML = '<span class="ic">' + l.icon + '</span><span>' + l.label + '</span>';
       opt.onclick = function () {
+        if (chosen) return;
+        chosen = true;
         setLang(l.key);
         try { localStorage.setItem('ff-lang-seen', '1'); } catch (e) {}
+        if (welcomeCtl) welcomeCtl.finish(); // Mochi drops off the popup
         overlay.classList.remove('open');
         setTimeout(function () { overlay.remove(); }, 300);
       };
@@ -697,6 +708,90 @@
     });
     requestAnimationFrame(function () { overlay.classList.add('open'); });
     applyAll(overlay);
+
+    // conversation controller: messages from mochi.js's SPEECH dictionary,
+    // English until a language is chosen, then the chosen language.
+    var timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function m(key) { // speech lookup with explicit language (defaults en)
+      return window.Mochi && window.Mochi.SPEECH && window.Mochi.SPEECH[key]
+        ? window.Mochi.SPEECH[key] : null;
+    }
+    function sayKey(key, useLang, dur) {
+      var row = m(key);
+      if (!row) return;
+      var i = useLang === 'ms' ? 0 : useLang === 'zh' ? 2 : 1;
+      window.Mochi.say(row[i], dur);
+    }
+
+    var SEQUENCE = ['welcomeGreet', 'welcomePick'];
+    var WAITING = ['welcomeWait1', 'welcomeWait2', 'welcomeWait3', 'welcomeWait4'];
+    var SLOW = ['welcomeSlow1', 'welcomeSlow2'];
+    var idx = 0, round = 0;
+
+    function playNext() {
+      if (chosen) return;
+      if (idx < SEQUENCE.length) sayKey(SEQUENCE[idx], null, 3200);
+      else {
+        var list = round < 2 ? WAITING : SLOW; // gentle → "still deciding?" hints
+        sayKey(list[(idx - SEQUENCE.length) % list.length], null, 3600);
+        round = Math.floor((idx - SEQUENCE.length) / (WAITING.length + SLOW.length));
+        if (round > 2) round = 2; // stay on the patient/teasing lines
+      }
+      idx++;
+      later(playNext, 4800); // one at a time, natural pacing
+    }
+
+    welcomeCtl = {
+      overlay: overlay,
+      // position the real Mochi onto the popup's top edge (mochi.js calls this)
+      dock: function (mochiApi) {
+        var card = overlay.querySelector('.lang-welcome');
+        function placeOnCard() {
+          if (chosen || !document.body.contains(overlay)) return;
+          var r = card.getBoundingClientRect();
+          var w = mochiApi.width(), h = mochiApi.height();
+          // rest on the top edge: ~45% of the body overlaps the card,
+          // centred horizontally, clamped inside the viewport
+          var x = Math.min(Math.max(r.left + r.width / 2 - w / 2, 8), innerWidth - w - 8);
+          var y = r.top - h * 0.55;
+          mochiApi.moveTo(x, Math.max(y, 8));
+        }
+        placeOnCard();
+        addEventListener('resize', placeOnCard, { passive: true });
+        return placeOnCard;
+      },
+      // language selected: Mochi hops off and falls into the page, then
+      // introduces itself in the newly chosen language
+      finish: function () {
+        clearTimers();
+        var mochi = window.Mochi;
+        if (mochi && mochi.welcomeDrop) {
+          mochi.welcomeDrop(function () { // after landing:
+            mochi.say(mochi.SPEECH.introHi[mochi.langIdx()], 3000);
+            setTimeout(function () {
+              mochi.say(mochi.SPEECH.introBuddy[mochi.langIdx()], 4200);
+            }, 3400);
+          });
+        }
+        welcomeCtl = null;
+      },
+      // clicking Mochi during the welcome: extra friendly line in current lang
+      poke: function () {
+        if (chosen) return false;
+        clearTimers();
+        sayKey(WAITING[Math.floor(Math.random() * WAITING.length)], null, 3000);
+        later(playNext, 4200);
+        return true;
+      },
+      // re-say the current point of the sequence in the new language
+      onLangChange: function () { if (!chosen) { sayKey('welcomePick', null, 3000); } },
+    };
+    window.__langWelcome = welcomeCtl;
+    if (window.Mochi && window.Mochi.welcomeJoin) window.Mochi.welcomeJoin();
+    later(playNext, 900);
   }
 
   // ---------------- boot ----------------

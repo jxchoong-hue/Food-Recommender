@@ -52,6 +52,49 @@
     error: ['Aduh, ada masalah — jom cuba lagi! 🛠️', "Oh no, something hiccuped — let's try again! 🛠️", '哎呀出了点问题 — 再试一次吧！🛠️'],
     mapBusy: ['Perkhidmatan peta juga mengantuk… cuba lagi nanti! 😔', 'The map service is sleepy too… try again soon! 😔', '地图服务也困了…稍后再试吧！😔'],
     mapFail: ['Peta sibuk sekarang — muat semula sebentar lagi! 😔', 'The map is busy right now — refresh in a moment! 😔', '地图正忙 — 稍后刷新一下！😔'],
+    // ---- first-visit welcome (shown on the language-selection popup) ----
+    // used by i18n.js's welcome overlay; English (index 1) before a choice
+    welcomeGreet: [
+      'Psst... Hai! Awak pengguna baharu di sini, kan? 👀',
+      "Psst... Hey! You're new here, aren't you? 👀",
+      '嘘……嗨！你是第一次来这里，对吗？👀'],
+    welcomePick: [
+      'Sebelum kita mula, mari pilih bahasa anda!',
+      'Before we begin, let\'s choose your language!',
+      '开始之前，我们先选择语言吧！'],
+    welcomeWait1: [
+      'Ambil masa anda! Saya tunggu~ 🥰',
+      'Take your time! I\'ll wait for you~ 🥰',
+      '慢慢选哦！我会等你的~ 🥰'],
+    welcomeWait2: [
+      'Bahasa mana yang paling selesa untuk anda?',
+      'Which language would you feel most comfortable with?',
+      '你觉得哪种语言最适合你呢？'],
+    welcomeWait3: [
+      'Saya janji pengembaraan makanan anda akan menyeronokkan! 🍜',
+      'I promise I\'ll make your food adventure yummy! 🍜',
+      '我保证会让你的美食之旅充满乐趣！🍜'],
+    welcomeWait4: [
+      'Hmm... Agaknya apa yang anda teringin nak makan hari ini?',
+      'Hmm... I wonder what you\'ll crave today!',
+      '嗯……不知道你今天想吃什么呢？'],
+    welcomeSlow1: [
+      'Masih memilih? Tak mengapa! Saya sabar~',
+      'Still deciding? No worries! I\'m patient~',
+      '还在犹豫吗？没关系，我很有耐心哦~'],
+    welcomeSlow2: [
+      'Psst... Saya tak sabar nak tunjukkan semuanya kepada anda! 🤭',
+      'Psst... I\'m getting excited to show you around! 🤭',
+      '嘘……我已经迫不及待想带你四处看看啦！🤭'],
+    // ---- introduction right after landing on the page ----
+    introHi: [
+      'Hai! Saya Mochi! Gembira berkenalan dengan anda! 🥰',
+      'Hi! I\'m Mochi! Nice to meet you! 🥰',
+      '嗨！我是 Mochi！很高兴认识你！🥰'],
+    introBuddy: [
+      'Saya akan menjadi teman makanan kecil anda. Jom cari makanan yang sedap bersama-sama! 🍜',
+      'I\'ll be your little food buddy. Let\'s find something delicious together! 🍜',
+      '我会成为你的小小美食伙伴。让我们一起寻找好吃的东西吧！🍜'],
   };
   function msg(key) {
     var row = SPEECH[key];
@@ -743,12 +786,89 @@
   });
 
   // ---------------- welcome ----------------
+  // Two paths:
+  //   first visit  — i18n.js's language popup is up; Mochi docks on its top
+  //                  edge and chats until the user picks a language, then
+  //                  hops off, falls into the page and introduces itself.
+  //   returning    — normal greeting in the saved language.
+  var WELCOME = window.__langWelcome || null; // set by i18n.js before mochi.js loads
+
+  var dockResize = null; // unbinds the popup-dock resize listener after finish
+  var welcomeDropDone = false;
+
+  function welcomeJoin() {
+    // guard: skip the normal corner placement + greeting while the popup owns Mochi
+    WELCOME = window.__langWelcome || WELCOME;
+    if (!WELCOME) return false;
+    clearTimeout(welcomeTimer);
+    dockResize = WELCOME.dock({
+      width: W, height: H, moveTo: function (x, y) { place(x, y); },
+    });
+    setMood('happy');
+    return true;
+  }
+
+  function welcomeDrop(afterLanding) {
+    if (welcomeDropDone) return;
+    welcomeDropDone = true;
+    if (dockResize) { removeEventListener('resize', dockResize); dockResize = null; }
+    WELCOME = null;
+    window.__langWelcome = null;
+    // hop up off the popup, then let gravity carry Mochi down into the page
+    var startY = pos.y;
+    var hopY = clampY(startY - H() - 26);
+    jump();
+    place(pos.x, hopY);
+    setTimeout(function () {
+      // fall toward the page floor with the existing gravity drop; a slightly
+      // taller release point makes the bounce read clearly
+      var floor = clampY(Math.max(innerHeight - H() - 18, startY + H() * 1.6));
+      var v = 0, g = 0.55, last = performance.now();
+      function step(now) {
+        var dt = Math.min(32, now - last); last = now;
+        var f = dt / 16.7;
+        v += g * f * f;
+        var y = pos.y + v * f;
+        if (y >= floor) {
+          pos.y = floor; applyPos();
+          // landing squash + stretch, no dizzy: land happy, then intro lines
+          root.classList.remove('landing'); void root.offsetWidth;
+          if (!REDUCED) root.classList.add('landing');
+          setTimeout(function () { root.classList.remove('landing'); }, 480);
+          setMood('happy');
+          if (afterLanding) setTimeout(afterLanding, 500);
+          return;
+        }
+        pos.y = y; applyPos();
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, 260);
+  }
+
+  // ---------------- welcome ----------------
   setMood('happy');
-  setTimeout(function () {
+  var welcomeTimer = setTimeout(function () {
     wave();
     say(msg('welcome'), 3200);
     flyFx(['✨', '💖'], 3);
   }, 700);
+
+  // first-visit: if the language popup is up, take over the welcome flow.
+  // i18n.js defers its init to DOMContentLoaded, which fires AFTER this
+  // script runs — so __langWelcome may not exist yet here. Retry at
+  // DOMContentLoaded (and later if needed) before the 700ms greeting fires.
+  if (!welcomeJoin()) {
+    var welcomeRetry = function () {
+      if (welcomeJoin()) return; // popup owns Mochi now
+      // genuinely no popup (returning visitor): keep the normal greeting
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', welcomeRetry, { once: true });
+    } else {
+      setTimeout(welcomeRetry, 0);
+    }
+  }
 
   // ---------------- public API (future cart / checkout hooks) ----------------
   window.Mochi = {
@@ -758,5 +878,14 @@
     hearts: function () { flyFx(['❤️', '💖', '💕'], 6); },
     hide: function () { root.style.display = 'none'; },
     show: function () { root.style.display = ''; },
+    // welcome-experience hooks (used by i18n.js's language popup)
+    SPEECH: SPEECH,
+    langIdx: function () { return lang === 'ms' ? 0 : lang === 'zh' ? 2 : 1; },
+    width: W,
+    height: H,
+    moveTo: function (x, y) { place(x, y); },
+    welcomeJoin: welcomeJoin,
+    welcomeDrop: welcomeDrop,
+    welcomeCtl: function () { return WELCOME || window.__langWelcome; },
   };
 })();
