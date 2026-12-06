@@ -5,10 +5,11 @@
    ORIGINAL reference artwork (transparent PNGs cropped from the user's
    design sheet); expressions swap the image, never redraw the art.
 
-   Moods: happy / surprised / love / sad / sleepy / angry / dizzy
+   Moods: happy / surprised / love / sad / sleepy / angry / dizzy / thinking
    Interactions: click (jump), rapid clicks (playful angry),
    drag & drop (surprised while moving, gravity fall + dizzy on drop),
-   inactivity (sleepy Zzz), and site-event reactions.
+   inactivity (thinking at 30s of no Mochi pats, sleepy Zzz at 40s),
+   and site-event reactions.
 
    Public API (for future cart/checkout hooks):
      Mochi.react('love', 'Great choice!')   // mood + speech bubble
@@ -19,6 +20,8 @@
   window.__mochiLoaded = true;
 
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var THINK_MS = 30000;             // no Mochi pats before it starts wondering
+  var THINK_HOLD_MS = 6500;         // how long the wondering lasts (5–8s)
   var IDLE_MS = 40000;              // inactivity before Mochi falls asleep
   var DEFAULT_MS = 3200;            // speech bubble duration
 
@@ -34,6 +37,7 @@
     dizzy: ['Wah! Peningnya!', "Whoa! I'm dizzy!", '哇！我头晕了！'],
     wheee: ['Wiii! Seronoknya! 🌀', 'Wheee! What a ride! 🌀', '哇！真好玩！🌀'],
     sleepy: ['Zzz… bangunkan saya bila anda lapar… 💤', "Zzz… wake me when you're hungry… 💤", 'Zzz…饿了再叫醒我…💤'],
+    thinking: ['Hmm… Nak makan apa hari ini? 🤔', 'Hmm... What should I eat today? 🤔', '嗯……今天要吃什么呢？🤔'],
     wake: ['Auaaam… saya dah bangun! Nak makan apa? 😋', "Yawwwn… I'm up! What shall we eat? 😋", '哈欠…我醒啦！想吃什么？😋'],
     excuse: ['Ops, maafkan saya! 🙇', 'Oops, excuse me! 🙇', '哎呀，不好意思！🙇'],
     love: ['Pilihan yang bagus! 💖', 'Great choice! 💖', '选得真好！💖'],
@@ -70,6 +74,7 @@
     sleepy: 'sleepy.png',
     angry: 'angry.png',
     dizzy: 'dizzy.png',
+    thinking: 'thinking.png',
   };
 
   var STYLE = `
@@ -89,6 +94,15 @@
   #mochi.waving .mochi-fig { animation: mochiWaveTilt .45s ease-in-out 4; }
   #mochi.landing .mochi-fig { animation: mochiSquash .42s cubic-bezier(.3,1.4,.5,1); }
   #mochi.dizzy-wobble .mochi-fig { animation: mochiWobble 1.6s ease-in-out; }
+  #mochi.thinking .mochi-fig { animation: mochiThinkBob 3.4s ease-in-out infinite; }
+  /* thinking: the artwork already carries the pose (hand on chin, eyes up);
+     the site adds a gentle head tilt + slower float while wondering */
+  #mochi.thinking .mochi-fig > .mochi-img {
+    transform: rotate(-6deg) translateY(-3px);
+    transition: transform .5s cubic-bezier(.34,1.4,.5,1);
+  }
+  @keyframes mochiThinkBob { 0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(-3deg); } }
   @keyframes mochiWaveTilt { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
   @keyframes mochiBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   @keyframes mochiJump { 0%,100% { transform: translateY(0) scaleY(1); }
@@ -109,7 +123,7 @@
     75% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); }
   }
   @media (prefers-reduced-motion: reduce) {
-    #mochi:not(.dragging) .mochi-fig,
+    #mochi:not(.dragging) .mochi-fig, #mochi.thinking .mochi-fig,
     #mochi.landing .mochi-fig, #mochi.dizzy-wobble .mochi-fig { animation: none; }
   }
 
@@ -143,6 +157,56 @@
     border-bottom: 2.5px solid #3b2417; transform: translate(-6px,-6px) rotate(45deg); }
   @media (max-width: 560px) { #mochi .mochi-bubble { max-width: 135px; font-size: .66rem; } }
 
+  /* thinking cloud: fluffy pastel thought bubble above the head */
+  #mochi .mochi-cloud { position: absolute; bottom: calc(100% + 26px); left: 50%;
+    transform: translateX(-50%); width: 150px; padding: 9px 8px 7px;
+    background: #fffaf0; pointer-events: none; z-index: 3;
+    opacity: 0; visibility: hidden; transform-origin: 25% 100%;
+    transition: opacity .38s ease, transform .38s cubic-bezier(.34,1.56,.64,1); }
+  /* fluffy scalloped edge = one big cloud (radius trick) + ear bumps */
+  #mochi .mochi-cloud { border-radius: 42px; }
+  #mochi .mochi-cloud::before { content: ""; position: absolute; left: -11px; top: 26px;
+    width: 34px; height: 34px; background: inherit; border-radius: 50%; }
+  #mochi .mochi-cloud::after { content: ""; position: absolute; right: -13px; top: 40px;
+    width: 27px; height: 27px; background: inherit; border-radius: 50%; }
+  /* three small circles trailing from the head to the cloud */
+  #mochi .mochi-cloud-tail { position: absolute; bottom: calc(100% + 5px); left: 62%;
+    pointer-events: none; z-index: 3; }
+  #mochi .mochi-cloud-tail span { position: absolute; left: 0; bottom: 0;
+    background: #fffaf0; border-radius: 50%; }
+  #mochi .mochi-cloud-tail span:nth-child(1) { width: 14px; height: 14px; left: 0; bottom: -2px; }
+  #mochi .mochi-cloud-tail span:nth-child(2) { width: 9px; height: 9px; left: 16px; bottom: 10px; }
+  #mochi .mochi-cloud-tail span:nth-child(3) { width: 6px; height: 6px; left: 27px; bottom: 19px; }
+  #mochi .mochi-cloud, #mochi .mochi-cloud-tail span { box-shadow: 0 4px 14px rgba(59,36,23,.14); }
+  #mochi.thinking .mochi-cloud, #mochi.thinking .mochi-cloud-tail { opacity: 1; visibility: visible; }
+  #mochi.thinking .mochi-cloud { transform: translateX(-50%) scale(1); }
+  #mochi:not(.thinking) .mochi-cloud { transform: translateX(-50%) scale(.5); }
+  /* cloud contents: the wondering line + tiny food doodles */
+  #mochi .mochi-cloud p { margin: 0 0 5px; color: var(--mochi-ink, #3b2417);
+    font: 700 .72rem/1.3 'Segoe UI', system-ui, sans-serif; text-align: center; }
+  #mochi .mochi-cloud .mochi-cloud-food { display: flex; justify-content: center; gap: 7px;
+    font-size: 1.05rem; line-height: 1; }
+  @media (max-width: 560px) {
+    #mochi .mochi-cloud { width: 128px; }
+    #mochi .mochi-cloud p { font-size: .66rem; }
+    #mochi .mochi-cloud .mochi-cloud-food { font-size: .92rem; }
+  }
+  /* floating question marks drifting around the wondering mascot */
+  #mochi .mochi-qm { position: absolute; pointer-events: none; z-index: 2;
+    font: 800 .9rem 'Segoe UI', sans-serif; color: #e8a13c; opacity: 0; }
+  #mochi.thinking .mochi-qm { animation: mochiQmFloat 2.8s ease-in-out infinite;
+    animation-delay: var(--qd, 0s); }
+  @keyframes mochiQmFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    30% { opacity: 1; }
+    50% { transform: translateY(-14px) rotate(-10deg); opacity: .95; }
+    75% { transform: translateY(-6px) rotate(6deg); opacity: .4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mochi .mochi-cloud { transition: opacity .38s ease; }
+    #mochi.thinking .mochi-qm { animation: none; opacity: .8; }
+  }
+
   /* floating fx (hearts / zzz / steam / sparkles) around the mascot */
   .mochi-fx { position: absolute; left: 50%; bottom: 60%; pointer-events: none;
     font-size: 1rem; line-height: 1; }
@@ -173,6 +237,11 @@
   root.setAttribute('role', 'img');
   root.setAttribute('aria-label', 'Mochi the Food Buddy mascot');
   root.innerHTML = '<div class="mochi-bubble"></div>' +
+    '<div class="mochi-cloud"><p></p><div class="mochi-cloud-food"><span>🍜</span><span>🍗</span><span>🍔</span></div></div>' +
+    '<div class="mochi-cloud-tail"><span></span><span></span><span></span></div>' +
+    '<span class="mochi-qm" style="left:-16px;top:6px;--qd:.2s">?</span>' +
+    '<span class="mochi-qm" style="left:-26px;top:-12px;--qd:1.2s">?</span>' +
+    '<span class="mochi-qm" style="right:-14px;top:2px;--qd:2.1s">?</span>' +
     '<div class="mochi-fig"><img class="mochi-img" src="' + ASSETS + 'happy.png" alt="Mochi the Food Buddy"></div>' +
     '<div class="mochi-zzz"><span style="--zd:2.6s;--zdel:0s">z</span>' +
     '<span style="--zd:2.6s;--zdel:.9s;right:-14px">Z</span></div>' +
@@ -180,11 +249,16 @@
   document.body.appendChild(root);
 
   var bubble = root.querySelector('.mochi-bubble');
+  var cloud = root.querySelector('.mochi-cloud');
+  var cloudText = cloud.querySelector('p');
   var zzz = root.querySelector('.mochi-zzz');
   var steam = root.querySelector('.mochi-steam');
 
   // ---------------- mood engine ----------------
   var revertTimer = null;
+  var thinking = false;             // true while the wondering episode plays
+  var thinkTimer = null;            // countdown to the next episode
+  var thinkEndTimer = null;         // auto-return to happy after the episode
   var mochiImg = root.querySelector('.mochi-img');
   // preload every expression so mood swaps are instant
   Object.keys(MOOD_IMG).forEach(function (m) {
@@ -194,6 +268,17 @@
 
   function setMood(mood) {
     root.setAttribute('data-mood', mood);
+    if (mood === 'thinking') {
+      cloudText.textContent = msg('thinking'); // language read at trigger time
+      root.classList.add('thinking');
+      thinking = true;
+    } else {
+      // any other mood outranks wondering: exit the episode cleanly
+      thinking = false;
+      clearTimeout(thinkEndTimer);
+      thinkEndTimer = null;
+      root.classList.remove('thinking');
+    }
     var file = MOOD_IMG[mood] || MOOD_IMG.happy;
     if (!mochiImg.src.endsWith(file)) mochiImg.src = ASSETS + file;
     zzz.style.display = mood === 'sleepy' ? 'block' : 'none';
@@ -318,6 +403,7 @@
 
   root.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
+    poke();                          // grabbing resets the wondering countdown
     clearDropTimers();             // re-grabbing cancels any fall/dizzy in progress
     hideDizzyStars();
     drag.on = true; drag.moved = 0;
@@ -431,6 +517,7 @@
     if (!drag.on) return;
     drag.on = false;
     root.classList.remove('dragging');
+    poke();                          // dragging/dropping resets the countdown
     if (drag.moved < 6) { clickReaction(); return; }
     try { sessionStorage.setItem('mochiPos', JSON.stringify({ x: pos.x, y: pos.y })); } catch (err) {}
     // dragged upwards? (pointer ended higher than it started) -> fall & dizzy
@@ -460,7 +547,7 @@
       clearTimeout(revertTimer);
       setMood('angry');
       say(msg('angry'), 2600);
-      setTimeout(function () { setMood('happy'); }, 3400);
+      setTimeout(function () { setMood('happy'); scheduleThink(); }, 3400);
       return;
     }
     clearTimeout(revertTimer);
@@ -480,8 +567,71 @@
     setTimeout(function () { root.classList.remove('waving'); }, 2400);
   }
 
-  // ---------------- sleepy on inactivity ----------------
+  // ---------------- wondering on inactivity, sleepy later ----------------
+  // 30s without pats ON MOCHI -> curious thinking episode (5–8s), then back
+  // to happy. Full-page inactivity (40s) still puts Mochi to sleep after.
+  // Direct interactions (click / drag / drop) outrank the episode; dragging,
+  // falling, bouncing and dizzy suppress it (retry once physics settle).
+  // The countdown pauses while the tab is hidden and resumes on return;
+  // timers are always cleared before re-arming so none double-fire.
   var idleTimer = null, sleeping = false;
+  var tabHidden = false;
+
+  function physicsBusy() {
+    return !!(anim.fall || root.classList.contains('landing') ||
+      root.classList.contains('dizzy') || root.classList.contains('dizzy-wobble'));
+  }
+
+  function startThink() {
+    if (drag.on || physicsBusy()) {           // physics keeps priority
+      clearTimeout(thinkTimer);
+      thinkTimer = setTimeout(startThink, 2500); // retry once it settles
+      return;
+    }
+    if (root.style.display === 'none') {   // hidden via Mochi.hide(): retry later
+      thinkTimer = setTimeout(startThink, THINK_MS);
+      return;
+    }
+    clearTimeout(thinkEndTimer);
+    setMood('thinking');
+    thinkEndTimer = setTimeout(function () {
+      thinkEndTimer = null;
+      if (thinking) setMood('happy'); // gently back to the normal face
+      scheduleThink();                 // ...and wonder again in another 30s
+    }, THINK_HOLD_MS);
+  }
+
+  function scheduleThink() {
+    clearTimeout(thinkTimer);
+    // never arm a new episode while the current one is still playing
+    if (thinking || tabHidden) return;
+    thinkTimer = setTimeout(startThink, THINK_MS);
+  }
+
+  function poke() {
+    // every direct interaction with Mochi resets the wondering countdown
+    if (thinking) setMood('happy'); // interaction beats wondering instantly
+    scheduleThink();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    tabHidden = document.hidden;
+    if (tabHidden) {
+      // freeze both the countdown and a mid-play episode
+      clearTimeout(thinkTimer);
+      clearTimeout(thinkEndTimer);
+      thinkEndTimer = null;
+    } else if (thinking) {
+      // resume the paused episode where it left off
+      thinkEndTimer = setTimeout(function () {
+        thinkEndTimer = null;
+        if (thinking) setMood('happy');
+      }, THINK_HOLD_MS);
+    } else if (!sleeping) {
+      scheduleThink(); // resume the countdown from the top
+    }
+  });
+
   function resetIdle() {
     if (sleeping) {
       sleeping = false;
@@ -500,6 +650,7 @@
     addEventListener(ev, resetIdle, { passive: true });
   });
   resetIdle();
+  scheduleThink();
 
   // ---------------- site-event reactions ----------------
   // Throttle per reaction kind so chatty sections don't spam the bubble.
