@@ -1,0 +1,15 @@
+# Render deployment configuration — matches the actual project structure:
+# a single Node.js/Express web service with no build step beyond installing
+# dependencies (server.js serves both the API and the public/ static files).
+services:
+  - type: web
+    name: food-recommender
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/dishes
+    # No environment variables needed: all external data sources (Overpass,
+    # Nominatim, Wikimedia) are public and key-free. Render injects PORT.

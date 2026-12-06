@@ -271,5 +271,8 @@ app.post('/api/recommend', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Food recommender running at http://localhost:${PORT}`);
+  // Production hosts (Render etc.) front the app with a proxy; the OS-assigned
+  // port is an internal detail, so log it without a hostname that could be
+  // mistaken for the public URL.
+  console.log(`Food recommender running on port ${PORT} (assigned ${process.env.PORT ? 'by host' : 'locally'})`);
 });
