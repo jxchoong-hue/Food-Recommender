@@ -155,7 +155,9 @@ function overpassGet(query, budgetMs = 50000) {
 // cached here so repeat searches for the same area return instantly; a slow
 // full-budget background fetch keeps the cache warm.
 const venueCache = new Map(); // cacheKey -> Promise<body>
-const VENUE_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const VENUE_CACHE_TTL = 30 * 60 * 1000; // 30 minutes: venue sets barely change,
+// keys are grid-snapped per ~5.5 km cell, and one warm entry now serves BOTH
+// the landing sections and the /find wizard for the same area
 const venueCacheAt = new Map(); // cacheKey -> timestamp
 
 // Cache key: the query's bounding boxes, normalized. Whitespace/indentation

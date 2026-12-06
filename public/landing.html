@@ -332,32 +332,21 @@
       box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
     }
     .resto-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
-    .resto-media { height: 210px; background: var(--cream-2); overflow: hidden; position: relative; }
-    .resto-photo-holder { width: 100%; height: 100%; display: block; }
-    .resto-photo-holder img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .resto-photo-ph {
-      width: 100%; height: 100%; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, var(--cream-2), var(--gold-soft));
-      color: var(--brown-soft);
-    }
-    .resto-photo-ph span { font-size: .78rem; font-weight: 600; letter-spacing: .4px; }
     .glass {
       background: rgba(255, 253, 249, .72); backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(59,36,23,.08);
       border-radius: var(--radius); box-shadow: var(--shadow-md);
     }
-    .resto-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-    .resto-card:hover .resto-media img { transform: scale(1.06); }
-    .resto-cuisine-tag {
-      position: absolute; top: 14px; right: 14px; background: rgba(59,36,23,.78);
-      backdrop-filter: blur(6px); color: #fff; padding: 6px 13px; border-radius: 999px;
-      font-size: .76rem; font-weight: 700;
+    /* photo-free cards: cuisine shown as a chip in the body instead of a
+       floating tag over an image; no photo CSS or requests remain here */
+    .resto-cuisine-row {
+      display: inline-block; margin-top: 2px; background: var(--cream-2);
+      color: var(--orange-deep); border: 1px solid var(--gold-soft);
+      padding: 4px 12px; border-radius: 999px; font-size: .76rem; font-weight: 700;
     }
-    .resto-body { padding: 20px 22px 24px; }
-    .resto-body h3 { font-size: 1.12rem; font-weight: 800; }
-    .resto-meta { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; font-size: .9rem; }
+    .resto-body { padding: 24px 24px 26px; }
+    .resto-meta { display: flex; align-items: center; gap: 12px; margin: 8px 0 10px; font-size: .9rem; }
     .resto-meta .stars { color: var(--gold); letter-spacing: 1px; }
     .resto-meta .price { color: var(--brown-soft); }
     .resto-body p { color: var(--brown-soft); font-size: .92rem; margin-bottom: 18px; }
@@ -417,13 +406,19 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .badge-tag {
-      position: absolute; top: 14px; left: 14px; z-index: 2;
-      padding: 5px 12px; border-radius: 999px; font-size: .7rem; font-weight: 800;
+      /* inline chip above the name (was absolutely positioned over the old
+         photo block — with photos gone it landed on top of the name) */
+      display: inline-block; margin-bottom: 8px;
+      padding: 4px 11px; border-radius: 999px; font-size: .66rem; font-weight: 800;
       letter-spacing: 1px; color: #fff; background: linear-gradient(135deg, var(--orange), var(--orange-deep));
-      box-shadow: 0 4px 12px rgba(217,95,22,.4);
+      box-shadow: 0 3px 10px rgba(217,95,22,.35);
     }
-    .badge-tag.gold { background: linear-gradient(135deg, var(--gold), #b8862e); box-shadow: 0 4px 12px rgba(184,134,46,.4); }
-    .resto-card { position: relative; }
+    .badge-tag.gold { background: linear-gradient(135deg, var(--gold), #b8862e); box-shadow: 0 3px 10px rgba(184,134,46,.35); }
+    /* name row: long names wrap freely, never clipped by anything */
+    .resto-body h3 {
+      font-size: 1.12rem; font-weight: 800; line-height: 1.3;
+      overflow-wrap: break-word; min-height: 0; margin: 0 0 2px;
+    }
     .resto-rating { color: var(--gold); font-weight: 800; }
     .resto-reviews { color: var(--brown-soft); font-size: .85rem; }
     .resto-hours { font-size: .8rem; color: var(--brown-soft); margin-top: 6px; }
@@ -1045,6 +1040,28 @@
     }
 
     // ---- venue fetching (reuses the server's /api/nearby Overpass proxy) ----
+    // Session-shared venue pool: the landing sections and the /find wizard
+    // search the same grid-snapped area, so parsed venues are cached in
+    // sessionStorage keyed by grid cell + radius. Navigating from here to the
+    // wizard then makes its restaurant search INSTANT instead of re-fetching
+    // the identical Overpass query.
+    const VENUE_POOL_TTL = 15 * 60 * 1000; // 15 min, aligned with the server cache
+    function venuePoolKey(lat, lon, radius) {
+      const snap = (v) => (Math.round(v / 0.05) * 0.05);
+      return 'ffVenues:' + snap(lat).toFixed(3) + ',' + snap(lon).toFixed(3) + ',' + radius;
+    }
+    function loadVenuePool(lat, lon, radius) {
+      try {
+        const raw = sessionStorage.getItem(venuePoolKey(lat, lon, radius));
+        if (!raw) return null;
+        const { at, venues } = JSON.parse(raw);
+        if (Date.now() - at > VENUE_POOL_TTL) return null;
+        return venues;
+      } catch { return null; }
+    }
+    function saveVenuePool(lat, lon, radius, venues) {
+      try { sessionStorage.setItem(venuePoolKey(lat, lon, radius), JSON.stringify({ at: Date.now(), venues })); } catch { /* quota: skip */ }
+    }
     const VENUE_KINDS = { restaurant: 'Restaurant', cafe: 'Café', fast_food: 'Fast food / stall', food_court: 'Food court' };
     function distanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371, rad = Math.PI / 180;
@@ -1065,7 +1082,12 @@
       const m = h.match(/^Mo-Su (\d{2}:\d{2})-(\d{2}:\d{2})$/);
       if (m) return `🕐 Open daily ${m[1]}–${m[2]}`;
       if (/24\/7/.test(h)) return '🕐 Open 24 hours';
-      return '🕐 ' + (h.length > 60 ? h.slice(0, 57) + '…' : h);
+      // 2-letter OSM day codes (Mo, Tu, We, Th, Fr, Sa, Su) are cryptic for
+      // regular users — expand them to 3-letter days. Handles ranges
+      // (Mo-Fr), comma lists (Mo,We,Fr) and mixed forms (Sa-Th).
+      const DAY3 = { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun' };
+      let pretty = h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => DAY3[d] || d);
+      return '🕐 ' + (pretty.length > 60 ? pretty.slice(0, 57) + '…' : pretty);
     }
 
     // Load real venues near userLoc and fill both sections.
@@ -1117,18 +1139,33 @@
         renderVenues('restoGrid', trending.length ? trending : venues.slice(0, 8), 'Popular Nearby');
         return;
       }
-      // ---- OpenStreetMap fallback (original path, unchanged) ----
+      // ---- OpenStreetMap fallback ----
       const radius = force ? 8000 : 6000;
-      // Snap coordinates to a coarse grid (~0.05° ≈ 5.5 km): GPS jitter would
-      // otherwise make every reading a different server cache key, so the
-      // 30-40s Overpass wait repeats on every load for the same spot.
+      // 1) INSTANT path: session pool from a previous search of this grid
+      //    cell (set by this page or the wizard) — no network at all.
+      const pooled = loadVenuePool(lat, lon, radius);
+      if (pooled && pooled.length) {
+        states.forEach((s) => (s.className = 'state-box'));
+        renderVenues('nearbyGrid', pooled.slice(0, 6), 'Highly Rated');
+        const trending = pooled.slice(6, 14);
+        renderVenues('restoGrid', trending.length ? trending : pooled.slice(0, 8), 'Popular Nearby');
+        return;
+      }
+      // 2) Snap coordinates to a coarse grid (~0.05° ≈ 5.5 km): GPS jitter would
+      //    otherwise make every reading a different server cache key, so the
+      //    30-40s Overpass wait repeats on every load for the same spot.
       const snap = (v) => (Math.round(v / 0.05) * 0.05);
       const qlat = snap(lat).toFixed(3), qlon = snap(lon).toFixed(3);
-      const query = `[out:json][timeout:25];(nwr["amenity"~"^(restaurant|cafe|fast_food|food_court)$"](around:${radius},${qlat},${qlon}););out center tags 80;`;
+      // ONE combined query: every food amenity kind + food shops in a single
+      // union (no per-category requests), result cap lifted from 80 to a
+      // dedupe-friendly 150, centre tags only.
+      const query = `[out:json][timeout:25];(nwr["amenity"~"^(restaurant|cafe|fast_food|food_court)$"](around:${radius},${qlat},${qlon});nwr["shop"~"^(food|bakery|pastry|deli|convenience|coffee|confectionery)$"](around:${radius},${qlat},${qlon}););out center tags 150;`;
       try {
-        // First attempt waits 8s; the server keeps fetching for ~45s in the
-        // background to warm its cache, so a timed-out first try is retried
-        // twice — by then the result is usually cached and returns instantly.
+        // Progressive load: the first attempt waits 8s; the server keeps
+        // fetching for ~45s in the background to warm its cache, so a
+        // timed-out first try is retried — by then the result is usually
+        // cached and returns instantly. Each successful attempt renders
+        // immediately (results are never held back for later retries).
         let data = null;
         for (let attempt = 0; attempt < 3 && !data; attempt++) {
           try {
@@ -1136,12 +1173,27 @@
             if (!res.ok) throw new Error('HTTP ' + res.status);
             data = await res.json();
           } catch (e) {
+            // 429/502/timeout all land here: show the retrying state once,
+            // then surface the graceful error card on the final failure
             if (attempt === 2) throw e;
+            states.forEach((s) => {
+              s.innerHTML = '<span class="spinner"></span><h4>' + (window.I18N ? I18N.t('resto.searching') : 'Finding the best food spots near you…') + '</h4><p>' + (window.I18N ? I18N.t('resto.searchingSub') : 'The map service is busy — retrying…') + '</p>';
+            });
             await new Promise((r) => setTimeout(r, 8000));
           }
         }
+        // dedupe by name+rounded-position (Overpass unions can double-return
+        // ways and their centre nodes for the same business)
+        const seen = new Set();
         const venues = (data.elements || [])
           .filter((e) => e.tags && e.tags.name && (e.lat || e.center))
+          .filter((e) => {
+            const vlat = e.lat ?? e.center.lat, vlon = e.lon ?? e.center.lon;
+            const k = (e.tags['name:en'] || e.tags.name).toLowerCase() + '@' + vlat.toFixed(3) + ',' + vlon.toFixed(3);
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          })
           .map((e) => {
             const t = e.tags;
             const vlat = e.lat ?? e.center.lat, vlon = e.lon ?? e.center.lon;
@@ -1150,17 +1202,15 @@
             return {
               name: t['name:en'] || t.name,
               cuisine: prettyCuisine(t),
+              cuisineTag: (t.cuisine || '').toLowerCase(), // raw tag: the /find matching needs it
               kind: VENUE_KINDS[t.amenity] || 'Food venue',
+              amenity: t.amenity || (t.shop ? 'shop:' + t.shop : ''),
               hours: prettyHours(t),
               address: [street, city].filter(Boolean).join(', '),
               phone: t.phone || t['contact:phone'] || '',
               website: t.website || t['contact:website'] || '',
               lat: vlat, lon: vlon,
               distance: distanceKm(lat, lon, vlat, vlon),
-              // photo lookup keys (Wikimedia): prefer the venue's own wikidata
-              // item, fall back to the brand's, then a wikipedia article title
-              wikidata: t.wikidata || t['brand:wikidata'] || '',
-              wikipedia: t.wikipedia || t['brand:wikipedia'] || '',
               // OSM has no ratings; rank by data completeness as a popularity
               // proxy — well-documented venues tend to be the notable ones.
               detail: (t.cuisine ? 2 : 0) + (t.opening_hours ? 2 : 0) + (street ? 1 : 0) + (t.phone ? 1 : 0) + (t.website ? 1 : 0),
@@ -1174,6 +1224,9 @@
           return;
         }
         states.forEach((s) => (s.className = 'state-box'));
+        // persist for this session: the wizard page and repeat loads of this
+        // page read the pool instantly instead of hitting Overpass again
+        saveVenuePool(lat, lon, radius, venues);
         // Section A: top 6 by detail score, then distance
         renderVenues('nearbyGrid', venues.slice(0, 6), 'Highly Rated');
         // Section B: next 8, distance-flavoured shuffle for variety
@@ -1186,137 +1239,9 @@
       }
     }
 
-    // Restaurant photos from Wikimedia — real photographs of the venues.
-    // Lookup order, all free/CORS-friendly browser fetches (no API keys):
-    //   1. The venue's own OSM wikidata Q-id or wikipedia tag -> Commons photo
-    //   2. P154 logo claim (chains: their genuine logo, not a stock photo)
-    //   3. Name search on Wikidata for untagged independents: the entity's
-    //      label must clearly match the venue name, otherwise no photo — a
-    //      "Victoria Station" that finds no entity keeps the placeholder.
-    // Results are cached per lookup key so repeat cards never re-fetch.
-    const venuePhotoCache = new Map();
-
-    // similarity 0..1 between a venue name and a wikidata label: enough shared
-    // significant words means the entity is plausibly THIS restaurant
-    function nameSimilarity(a, b) {
-      const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
-        .filter((w) => w.length > 2 && !['restaurant', 'restoran', 'kedai', 'warung', 'the', 'and'].includes(w));
-      const A = new Set(norm(a)), B = new Set(norm(b));
-      if (!A.size || !B.size) return 0;
-      let shared = 0;
-      A.forEach((w) => { if (B.has(w)) shared++; });
-      return shared / Math.min(A.size, B.size);
-    }
-
-    async function wikidataImage(qid) {
-      // P18 (photo) first, then P154 (logo) — each claim gives a Commons file
-      for (const prop of ['P18', 'P154']) {
-        try {
-          const r = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${qid}&property=${prop}&format=json&origin=*`);
-          if (!r.ok) continue;
-          const j = await r.json();
-          const file = j.claims?.[prop]?.[0]?.mainsnak?.datavalue?.value;
-          if (file) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=500`;
-        } catch { /* try next */ }
-      }
-      return null;
-    }
-
-    async function wikipediaThumb(title) {
-      try {
-        const clean = String(title).replace(/^\w+:/, ''); // drop lang prefix
-        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(clean)}`);
-        if (r.ok) {
-          const j = await r.json();
-          if (j.type !== 'disambiguation' && j.thumbnail?.source) return j.thumbnail.source;
-        }
-      } catch { /* fall through */ }
-      return null;
-    }
-
-    // Only accept a searched entity if its description says it is a food
-    // business — pure name matching would wrongly accept same-named railway
-    // stations ("Victoria Station") or plays (Pinter's "Victoria Station").
-    const FOOD_DESC = /restaurant|cafe|coffee|food|bakery|dining|eatery|fast food|nasi|kandar|kopitiam|steakhouse|pizza|burger|chain/i;
-
-    // search Wikidata by restaurant name; accept a hit only when the name
-    // matches AND the entity is a restaurant/food business. Calls are
-    // throttled (~1/s) and failures resolve to null — the Wikimedia API
-    // rate-limits bursts, and a missing photo must never break the cards.
-    let entitySearchQueue = Promise.resolve();
-    async function searchEntityPhoto(name) {
-      const run = async () => {
-        try {
-          const r = await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='
-            + encodeURIComponent(name) + '&language=en&format=json&origin=*&limit=5');
-          if (!r.ok) return null;
-          const j = await r.json();
-          const hits = (j.search || []).filter((s) =>
-            nameSimilarity(name, s.label) >= 0.6 && FOOD_DESC.test(s.description || ''));
-          for (const hit of hits) {
-            const url = (await wikidataImage(hit.id)) || (await wikipediaThumb(hit.label));
-            if (url) return url;
-          }
-          // second chance: search the English Wikipedia for an article about
-          // this restaurant and use its thumbnail (catches e.g. "Pelita Nasi
-          // Kandar" which has an article but no matching wikidata description)
-          const w = await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='
-            + encodeURIComponent(name) + '&format=json&origin=*&srlimit=2');
-          if (w.ok) {
-            const wj = await w.json();
-            for (const article of (wj.query?.search || [])) {
-              if (nameSimilarity(name, article.title) >= 0.6) {
-                const url = await wikipediaThumb(article.title);
-                if (url) return url;
-              }
-            }
-          }
-        } catch { /* fall through */ }
-        return null;
-      };
-      // serialise searches with a gap so bursts of cards don't get throttled
-      entitySearchQueue = entitySearchQueue.then(() => new Promise((r) => setTimeout(r, 1100)));
-      await entitySearchQueue;
-      return run();
-    }
-
-    async function venuePhoto(v) {
-      const key = v.wikidata || v.wikipedia || v.name;
-      if (venuePhotoCache.has(key)) return venuePhotoCache.get(key);
-      let url = null;
-      try {
-        if (v.wikidata) url = await wikidataImage(v.wikidata);
-        if (!url && v.wikipedia) url = await wikipediaThumb(v.wikipedia);
-        if (!url && !v.wikidata && !v.wikipedia) url = await searchEntityPhoto(v.name);
-      } catch { /* fall through to placeholder */ }
-      venuePhotoCache.set(key, url);
-      return url;
-    }
-
-    // attach the photo (or clean placeholder) to a card's media box
-    async function attachVenuePhoto(media, v) {
-      const holder = media.querySelector('.resto-photo-holder');
-      if (!holder) return;
-      // Google Places photos come through our key-free proxy URL
-      if (v.google && v.photoRef) {
-        const img = new Image();
-        img.onload = () => { holder.innerHTML = ''; holder.appendChild(img); };
-        img.alt = v.name;
-        img.loading = 'lazy';
-        img.src = '/api/place-photo?name=' + encodeURIComponent(v.photoRef) + '&w=500';
-        return; // proxy failure keeps the placeholder via onerror
-      }
-      const url = await venuePhoto(v);
-      if (url) {
-        const img = new Image();
-        img.onload = () => { holder.innerHTML = ''; holder.appendChild(img); };
-        img.onerror = () => { /* load failed: keep placeholder */ };
-        img.alt = v.name;
-        img.loading = 'lazy';
-        img.src = url;
-      }
-      // no url: placeholder markup is already in the holder
-    }
+    // (Restaurant photo pipeline removed: the two landing sections now render
+    // photo-free cards, so no Wikimedia/Wikidata/Places photo requests are
+    // made from this page. The Food Match page keeps its own dish photos.)
 
     function renderVenues(gridId, venues, badge) {
       const grid = document.getElementById(gridId);
@@ -1337,32 +1262,22 @@
               ? `⭐ ${v.rating}${v.reviewCount != null ? ` <span style="font-weight:400">(${v.reviewCount})</span>` : ''}`
               : `<span class="no-rating">${tt('resto.noRating')}</span>`)
           : `<span class="no-rating">${tt('resto.noRating')}</span>`;
+        // Photo-free card: the cuisine chip moves into the body as a tag and
+        // no image requests are made in these two sections (the Food Match
+        // page keeps its own photo pipeline untouched).
         card.innerHTML = `
-          ${v.detail >= 5 ? `<span class="badge-tag ${badge === 'Popular Nearby' ? 'gold' : ''}">${badge === 'Popular Nearby' ? tt('resto.badge.popular') : tt('resto.badge.nearby')}</span>` : ''}
-          <div class="resto-media">
-            <span class="resto-cuisine-tag">${v.cuisine}</span>
-            <div class="resto-photo-holder">
-              <div class="resto-photo-ph">
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
-                  <circle cx="9" cy="10" r="1.7" fill="currentColor"/>
-                  <path d="M4 17.5l4.8-4.5 3.2 3 2.8-2.6L20 17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>${tt('resto.noPhoto')}</span>
-              </div>
-            </div>
-          </div>
           <div class="resto-body">
+            ${v.detail >= 5 ? `<span class="badge-tag ${badge === 'Popular Nearby' ? 'gold' : ''}">${badge === 'Popular Nearby' ? tt('resto.badge.popular') : tt('resto.badge.nearby')}</span>` : ''}
             <h3>${v.name}</h3>
             <div class="resto-meta">
               <span>${ratingLine}</span><span class="price">${km} ${tt('resto.kmAway')}</span>
             </div>
+            <div class="resto-cuisine-row">${v.cuisine}</div>
             ${v.hours ? `<div class="resto-hours">${v.hours}</div>` : ''}
-            <p>${v.address ? '📍 ' + v.address : v.kind + ' ' + tt('resto.nearYou')}${v.phone ? ' · ☎ ' + v.phone : ''}</p>
+            <p>${v.address ? '📍 ' + v.address : v.kind + ' ' + tt('resto.nearYou')}${v.phone ? ' · ☆ ' + v.phone : ''}</p>
             <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">${tt('resto.view')}</a>
           </div>`;
         grid.appendChild(card);
-        attachVenuePhoto(card.querySelector('.resto-media'), v);
       });
     }
 
@@ -1503,9 +1418,6 @@
       });
       document.querySelectorAll('.resto-meta .no-rating').forEach(function (el) {
         el.textContent = t('resto.noRating');
-      });
-      document.querySelectorAll('.resto-photo-ph span').forEach(function (el) {
-        if (el.textContent === 'No photo available') el.textContent = t('resto.noPhoto');
       });
       document.querySelectorAll('.resto-badge, .badge-tag').forEach(function (el) {
         var key = el.textContent.indexOf('Highly Rated') !== -1 ? 'resto.badge.nearby' : 'resto.badge.popular';

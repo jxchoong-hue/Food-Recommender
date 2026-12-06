@@ -1210,6 +1210,38 @@
         if (res.status !== 503) console.warn('Places search failed:', res.status);
       } catch { /* network/timeout: fall through to OSM */ }
 
+      // ---- INSTANT path: session venue pool ----
+      // The landing page saves the parsed Overpass venues for the user's grid
+      // cell (grid-snapped, ~5.5 km). If the user set their location there
+      // before running the wizard — the normal flow — the related-restaurant
+      // search skips Overpass entirely and renders immediately. The pool's
+      // tags are re-read here because the wizard's matching needs the raw
+      // cuisine/kind fields, which the landing pool already carries.
+      try {
+        const poolLat = lat, poolLon = lon;
+        for (const r of [6000, 8000]) { // match either radius the landing page used
+          const key = 'ffVenues:' + (Math.round(poolLat / 0.05) * 0.05).toFixed(3) + ',' + (Math.round(poolLon / 0.05) * 0.05).toFixed(3) + ',' + r;
+          const raw = sessionStorage.getItem(key);
+          if (!raw) continue;
+          const { at, venues } = JSON.parse(raw);
+          if (Date.now() - at > 15 * 60 * 1000) continue;
+          if (venues && venues.length) {
+            const remapped = venues
+              .map((v) => ({
+                name: v.name,
+                address: v.address || `${v.lat.toFixed(4)}, ${v.lon.toFixed(4)}`,
+                lat: v.lat, lon: v.lon,
+                cuisine: (v.cuisineTag || v.cuisine || '').toLowerCase(),
+                kind: v.kind || 'Restaurant',
+                distance: distanceMeters(lat, lon, v.lat, v.lon),
+              }))
+              .filter((r2) => r2.distance <= MAX_DISTANCE);
+            if (remapped.length) return { out: false, venues: remapped, dishNames };
+            break; // pool found but empty after radius filter: fall to live search
+          }
+        }
+      } catch { /* pool unreadable: fall through to live search */ }
+
       // ---- OpenStreetMap fallback (original path) ----
       const deadline = Date.now() + RESTAURANT_SEARCH_BUDGET;
       // collect OSM cuisine tags from both the dishes' countries and their
