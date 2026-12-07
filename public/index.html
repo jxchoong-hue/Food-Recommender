@@ -123,6 +123,7 @@
     .nav-links a {
       padding: 9px 15px; border-radius: 12px; font-weight: 600; font-size: .95rem;
       color: var(--brown-soft); transition: background .2s, color .2s, transform .15s;
+      white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { background: var(--cream-2); color: var(--orange-deep); }
     .nav-links a.active { box-shadow: inset 0 0 0 2px var(--gold-soft); }
@@ -133,7 +134,16 @@
     }
     .nav-cta:hover { transform: translateY(-2px); color: #fff !important; background: linear-gradient(135deg, var(--orange-2), var(--orange)) !important; }
     .nav-burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
-    @media (max-width: 840px) {
+    /* squeezed middle zone + earlier burger (same as landing): 841-1000px
+       previously crammed 5 links + CTA + language picker into one messy row */
+    @media (max-width: 1180px) and (min-width: 1001px) {
+      .nav-links { gap: 2px; }
+      .nav-links a { padding: 8px 10px; font-size: .88rem; }
+      .nav-cta { padding: 9px 16px !important; font-size: .88rem; }
+      .nav-logo { font-size: 1.05rem; gap: 8px; }
+      .nav-logo .badge { width: 36px; height: 36px; font-size: 1.1rem; }
+    }
+    @media (max-width: 1180px) {
       .nav-links {
         position: fixed; top: var(--nav-h); right: 0; flex-direction: column; gap: 2px;
         background: rgba(253,246,236,.97); padding: 14px 18px; border-radius: 0 0 0 18px;
@@ -356,8 +366,17 @@
       margin-left: auto; background: var(--cream-2); border-radius: 999px;
       padding: 7px 14px; font-weight: 800; color: var(--brown-soft); white-space: nowrap;
       font-size: .88rem; border: 1px solid rgba(59,36,23,.06);
+      flex-shrink: 0;
     }
     .match.high { background: #d1f5d9; color: #1c7c36; border-color: #b5e8c2; }
+    /* very narrow screens: the fixed-width thumb + nowrap badge no longer fit
+       beside the text — wrap the badge under the content and slim the thumb */
+    @media (max-width: 400px) {
+      .dish { flex-wrap: wrap; }
+      .dish .thumb { width: 64px; height: 64px; }
+      .dish .match { margin-left: 34px; margin-top: 4px; }
+      .dish .rank { min-width: 26px; font-size: 1.05rem; }
+    }
     .tag {
       display: inline-block; background: var(--cream-2); color: var(--orange-deep);
       border: 1px solid var(--gold-soft); border-radius: 999px;

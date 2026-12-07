@@ -140,6 +140,7 @@
     .nav-links a {
       padding: 9px 15px; border-radius: 12px; font-weight: 600; font-size: .95rem;
       color: var(--brown-soft); transition: background .2s, color .2s, transform .15s;
+      white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { background: var(--cream-2); color: var(--orange-deep); }
     .nav-cta {
@@ -148,7 +149,18 @@
     }
     .nav-cta:hover { transform: translateY(-2px); }
     .nav-burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
-    @media (max-width: 840px) {
+    /* squeezed middle zone (small-laptop/half-max windows): tighten the nav
+       so 5 links + CTA + language picker never crowd — logo shrinks, links
+       compact, CTA slims. Below 1000px we drop to the burger menu instead
+       of cramming; the old 840px cutoff let a messy row persist 841-1000px. */
+    @media (max-width: 1180px) and (min-width: 1001px) {
+      .nav-links { gap: 2px; }
+      .nav-links a { padding: 8px 10px; font-size: .88rem; }
+      .nav-cta { padding: 9px 16px !important; font-size: .88rem; }
+      .nav-logo { font-size: 1.05rem; gap: 8px; }
+      .nav-logo .badge { width: 36px; height: 36px; font-size: 1.1rem; }
+    }
+    @media (max-width: 1180px) {
       .nav-links {
         position: fixed; top: var(--nav-h); right: 0; flex-direction: column; gap: 2px;
         background: rgba(253,246,236,.97); padding: 14px 18px; border-radius: 0 0 0 18px;
@@ -222,7 +234,7 @@
     }
 
     /* ---------- promotions ---------- */
-    .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 26px; }
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 26px; }
     .promo-card {
       background: var(--white); border-radius: var(--radius); overflow: hidden;
       box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
@@ -256,7 +268,7 @@
     .demo-note b { color: var(--orange-deep); }
 
     /* ---------- categories ---------- */
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 18px; }
     .cat-card {
       background: var(--white); border-radius: 18px; padding: 24px 14px 20px; text-align: center;
       box-shadow: var(--shadow-sm); cursor: pointer; border: 2px solid transparent;
@@ -309,7 +321,7 @@
       border-radius: 999px; padding: 7px 15px; cursor: pointer; font-size: .82rem; transition: background .2s;
     }
     .cat-close:hover { background: #f3e2c4; color: var(--orange-deep); }
-    .mini-dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .mini-dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; }
     .mini-dish {
       display: flex; gap: 12px; align-items: center; background: var(--cream);
       border-radius: 14px; padding: 10px; transition: transform .18s, box-shadow .18s;
@@ -326,7 +338,7 @@
     .md-spice { color: #c23136; }
 
     /* ---------- restaurants ---------- */
-    .resto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px; }
+    .resto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 26px; }
     .resto-card {
       background: var(--white); border-radius: var(--radius); overflow: hidden;
       box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
