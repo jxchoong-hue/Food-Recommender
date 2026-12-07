@@ -212,10 +212,18 @@
       'Try refreshing to expand the search area, or enter a different location.',
       '尝试刷新以扩大搜索范围，或输入其他位置。',
     ],
-    'resto.loadFail': ['Tidak dapat memuatkan cadangan restoran sekarang.', 'Unable to load restaurant recommendations right now.', '目前无法加载餐厅推荐。'],
+    // genuine zero-results state ("Coming Soon!") — never used for API errors,
+    // which keep resto.loadFail so failures are never shown as "no results"
+    'resto.comingSoon': ['Segera Hadir!', 'Coming Soon!', '即将上线！'],
+    'resto.comingSoonSub': [
+      'Kami sedang berusaha membawa lebih banyak tempat makan lazat kepada anda. Layari lagi nanti!',
+      'We\u2019re working on bringing more delicious places to you. Check back soon!',
+      '我们正在为您带来更多美味的去处，敬请期待！',
+    ],
+    'resto.loadFail': ['Tidak dapat memuatkan restoran sekarang.', 'Having trouble loading restaurants right now.', '目前无法加载餐厅。'],
     'resto.loadFailSub': [
       'Perkhidmatan peta sibuk — sila cuba lagi sebentar dengan butang Muat Semula.',
-      'The map service is busy — please try again in a moment with the Refresh button.',
+      'Please try again in a moment with the Refresh button.',
       '地图服务繁忙 — 请稍后使用刷新按钮重试。',
     ],
     'resto.cached': [
@@ -599,14 +607,20 @@
       '🇲🇾 推荐仅限马来西亚的餐厅 — 您似乎在国外。',
     ],
     'find.restoFail': [
-      '⏳ Carian restoran gagal (perkhidmatan peta sedang sibuk) — ini bukan kes "tiada hasil". Cuba lagi sebentar.',
-      '⏳ Restaurant search failed (the map service is busy right now) — this is not a "no results" case. Try again in a moment.',
-      '⏳ 餐厅搜索失败（地图服务当前繁忙）— 这并非"无结果"情况。请稍后重试。',
+      '⏳ Ada masalah memuatkan restoran sekarang — ini bukan kes "tiada hasil". Sila cuba lagi sebentar.',
+      '⏳ Having trouble loading restaurants right now — this is not a "no results" case. Please try again later.',
+      '⏳ 目前加载餐厅遇到问题 — 这并非"无结果"情况，请稍后重试。',
     ],
     'find.restoNone': [
       'Tiada tempat yang menghidangkan hidangan ini dalam lingkungan 20 km dari {area}. 🏠',
       'No place serving this dish found within 20 km of {area}. 🏠',
       '在 {area} 周边约 20 公里内未找到供应此菜品的地点。🏠',
+    ],
+    'find.restoSoon': ['Segera Hadir!', 'Coming Soon!', '即将上线！'],
+    'find.restoSoonSub': [
+      'Kami sedang berusaha membawa lebih banyak tempat makan lazat kepada anda!',
+      'We\u2019re working on bringing more delicious places to you!',
+      '我们正在为您带来更多美味的去处，敬请期待！',
     ],
     'find.yourArea': ['kawasan anda', 'your area', '您所在区域'],
     'find.restoHeading': ['📍 Tempat yang menghidangkan hidangan ini (paling dekat dahulu):', '📍 Places that serve this (nearest first):', '📍 供应此菜品的地点（按距离排序）：'],

@@ -222,9 +222,15 @@ app.get('/api/nearby', (req, res) => {
   const cachedAt = venueCacheAt.get(key);
   const fresh = cachedAt && Date.now() - cachedAt < VENUE_CACHE_TTL;
   if (cachedAt && fresh) {
-    venueCache.get(key).then((body) => res.type('json').send(body))
-      .catch(() => res.status(502).json({ error: 'cache entry failed' }));
-    return;
+    // only serve from cache when there IS a live entry: a failed fetch drops
+    // the promise but the placeholder timestamp can outlive it — fall through
+    // to a live retry instead of crashing on .then of undefined
+    const entry = venueCache.get(key);
+    if (entry) {
+      entry.then((body) => res.type('json').send(body))
+        .catch(() => res.status(502).json({ error: 'cache entry failed' }));
+      return;
+    }
   }
   // Start (or reuse) a full-budget fetch that outlives this request: even when
   // the caller times out at 3s, the result lands in the cache for next time.
@@ -244,6 +250,10 @@ app.get('/api/nearby', (req, res) => {
       .catch((e) => {
         venueCacheFailed.add(key);
         venueCache.delete(key); // dead promise: next request retries
+        venueCacheAt.delete(key); // drop the placeholder timestamp too — a
+        // "fresh-looking" timestamp with no cache entry is a poisoned state:
+        // the next request would take the serve-from-cache branch and crash
+        // on .then(undefined) before the guard was added
         throw e;
       });
     venueCache.set(key, fetchPromise);
