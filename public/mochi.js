@@ -121,7 +121,9 @@
   };
 
   var STYLE = `
-  #mochi { position: fixed; z-index: 950; width: 104px; cursor: grab;
+  /* z-index 2100: above the language-welcome overlay (2000) and every site
+     layer, so Mochi is never hidden behind the popup, its blur, or the nav */
+  #mochi { position: fixed; z-index: 2100; width: 104px; cursor: grab;
     user-select: none; -webkit-user-select: none; touch-action: none;
     filter: drop-shadow(0 8px 16px rgba(59,36,23,.22)); }
   @media (max-width: 560px) { #mochi { width: 80px; } }
@@ -138,12 +140,28 @@
   #mochi.landing .mochi-fig { animation: mochiSquash .42s cubic-bezier(.3,1.4,.5,1); }
   #mochi.dizzy-wobble .mochi-fig { animation: mochiWobble 1.6s ease-in-out; }
   #mochi.thinking .mochi-fig { animation: mochiThinkBob 3.4s ease-in-out infinite; }
-  /* welcome waiting (top-left, language popup up): gentle breathing on the
-     figure — layered over the default bob by animating the img, not the fig */
+  /* welcome waiting (docked on the language popup's top edge): gentle
+     breathing on the figure — layered over the default bob by animating
+     the img, not the fig; left/top glide so re-docks never jump */
+  #mochi.welcome-wait:not(.dragging) { transition: left .3s ease, top .3s ease; }
   #mochi.welcome-wait .mochi-fig > .mochi-img {
     animation: mochiBreath 3.2s ease-in-out infinite;
     transform-origin: 50% 100%;
   }
+  /* while docked, the speech bubble sits BESIDE Mochi (desktop/tablet: tail
+     pointing back at it) — above-head placement could clip on short screens
+     and this way it can never cover the popup's language buttons. Phones
+     keep the default bubble above the head: the centered dock leaves no
+     room on either side, and the head sits well above the card edge. */
+  @media (min-width: 561px) {
+    #mochi.welcome-wait .mochi-bubble { bottom: auto; left: calc(100% + 12px);
+      top: -4px; transform: none; max-width: 175px; transform-origin: left center; }
+    #mochi.welcome-wait .mochi-bubble.show { animation: bubblePopSide .28s cubic-bezier(.34,1.56,.64,1); }
+    #mochi.welcome-wait .mochi-bubble::after { top: 18px; left: 0;
+      border-right: none; border-left: 2.5px solid #3b2417;
+      transform: translate(-6px, -6px) rotate(45deg); }
+  }
+  @keyframes bubblePopSide { from { transform: scale(.6); opacity: 0; } }
   /* grabbing Mochi during the welcome wait freezes the breath so the body
      feels solid under the cursor while dragging */
   #mochi.welcome-wait.dragging .mochi-fig > .mochi-img { animation: none; }
@@ -355,6 +373,7 @@
   }
 
   function react(mood, text, ms) {
+    if (welcomeDocked()) return; // the language popup owns Mochi right now
     clearTimeout(revertTimer);
     setMood(mood);
     if (text) say(text, ms || DEFAULT_MS);
@@ -399,9 +418,35 @@
   // ---------------- placement + drag & drop ----------------
   var W = function () { return root.offsetWidth; };
   var H = function () { return root.offsetHeight; };
-  var clampX = function (x) { return Math.min(Math.max(x, 6), Math.max(6, innerWidth - W() - 6)); };
-  var clampY = function (y) { return Math.min(Math.max(y, 60), Math.max(60, innerHeight - H() - 6)); };
+  // safe-area aware viewport edges: mobile notches / home bars / browser
+  // chrome never clip the mascot, and it keeps breathing room from the edges
+  var SAT = { b: 0, r: 0 };
+  function readSafeArea() {
+    if (window.CSS && CSS.supports && CSS.supports('top: env(safe-area-inset-bottom)')) {
+      try {
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position: fixed; visibility: hidden; pointer-events: none; bottom: env(safe-area-inset-bottom); right: env(safe-area-inset-right);';
+        document.body.appendChild(probe);
+        var r = probe.getBoundingClientRect();
+        SAT.b = Math.max(0, window.innerHeight - r.bottom);
+        SAT.r = Math.max(0, window.innerWidth - r.right);
+        probe.remove();
+      } catch (e) { /* keep last-known insets */ }
+    }
+  }
+  function edgeL() { return 6; }
+  function edgeR() { return innerWidth - W() - 6 - SAT.r; }
+  // 60px normally keeps Mochi below the fixed nav; while docked on the
+  // language popup the overlay covers the nav, so the full viewport is fair
+  function edgeT() { return welcomeDocked() ? 6 : 60; }
+  function edgeB() { return innerHeight - H() - 6 - SAT.b; }
+  var clampX = function (x) { return Math.min(Math.max(x, edgeL()), Math.max(edgeL(), edgeR())); };
+  var clampY = function (y) { return Math.min(Math.max(y, edgeT()), Math.max(edgeT(), edgeB())); };
   var pos = { x: null, y: null };
+  // state for the ONE automatic-movement controller (defined further down);
+  // declared here so boot-time calls (hopAside -> physicsBusy) read it safely
+  var move = { raf: null, kind: null, t0: 0, dur: 0,
+    fromX: 0, fromY: 0, toX: 0, toY: 0, ease: null, done: null };
 
   function place(x, y) {
     pos.x = clampX(x); pos.y = clampY(y);
@@ -410,10 +455,17 @@
     root.style.right = 'auto'; root.style.bottom = 'auto';
   }
 
-  // Overlap guard: if Mochi covers an interactive element (button, link,
-  // input, chip, card), it hops aside so it never blocks the site. Runs
-  // after placement and on new content appearing (wizard -> results).
+  // Overlap guard: if Mochi covers an interactive element (button, a, input,
+  // chip, card), it hops aside so it never blocks the site. Runs after
+  // placement and when new content appears (wizard -> results).
   var INTERACTIVE = 'button, a, input, select, .chip, .cat-card, .mini-dish, .dish, .modal-close';
+  // elements the language-welcome popup owns — docking ON the card overlaps
+  // these by design, so the guard must ignore them
+  function inWelcomeUI(el) {
+    return !!(window.__langWelcome && el.closest && el.closest('#langWelcome'));
+  }
+  // true while the first-visit language popup owns Mochi (docked on its edge)
+  function welcomeDocked() { return !!(WELCOME || window.__langWelcome); }
   function mochiRect() {
     return { l: pos.x + 8, t: pos.y + 8, r: pos.x + W() - 8, b: pos.y + H() - 8 };
   }
@@ -423,6 +475,8 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el === root || root.contains(el) || el.contains(root)) continue;
+      // docking on the language popup overlaps its own buttons BY DESIGN
+      if (inWelcomeUI(el)) continue;
       var b = el.getBoundingClientRect();
       if (b.width === 0 || b.height === 0) continue;
       if (r.l < b.right && r.r > b.left && r.t < b.bottom && r.b > b.top) return true;
@@ -430,19 +484,29 @@
     return false;
   }
   function hopAside() {
+    // skip while an intentional animation owns the position (fall/drop/
+    // welcome fall): the guard would fight the rAF loop for every frame
+    if (drag.on || physicsBusy()) return;
     // try a few candidate spots: mirrored corner + corners; pick first free
     var spots = [
-      { x: innerWidth - W() - 18, y: 60 },                    // top-right
-      { x: 18, y: 60 },                                       // top-left
-      { x: 18, y: innerHeight - H() - 18 },                   // bottom-left
-      { x: innerWidth - W() - 18, y: innerHeight - H() - 18 },// bottom-right
-      { x: pos.x, y: pos.y - H() - 40 },                      // above current
-      { x: pos.x, y: pos.y + H() + 40 },                      // below current
+      { x: edgeR() + 12, y: 60 },        // top-right
+      { x: 18, y: 60 },                 // top-left
+      { x: 18, y: edgeB() - 12 },       // bottom-left
+      { x: edgeR() + 12, y: edgeB() - 12 }, // bottom-right
+      { x: pos.x, y: pos.y - H() - 40 }, // above current
+      { x: pos.x, y: pos.y + H() + 40 }, // below current
     ];
     var old = { x: pos.x, y: pos.y };
+    var free = null;
     for (var i = 0; i < spots.length; i++) {
       place(spots[i].x, spots[i].y);
-      if (!overlapsInteractive()) break;
+      if (!overlapsInteractive()) { free = spots[i]; break; }
+    }
+    if (!free) {
+      // NO free spot: stay put instead of teleporting back and forth — a
+      // slightly covered button beats a glitchy jumping mascot
+      place(old.x, old.y);
+      return;
     }
     if (old.x !== pos.x || old.y !== pos.y) {
       say(msg('excuse'), 2000);
@@ -451,24 +515,46 @@
     try { sessionStorage.setItem('mochiPos', JSON.stringify({ x: pos.x, y: pos.y })); } catch (err) {}
   }
 
-  // default: bottom-right corner, clear of content
+  // declared here (before first use) so the initial placement calls can read
+  // them safely — hopAside/guard check these to stay out of physics' way
+  var drag = { on: false, moved: 0, offX: 0, offY: 0, startX: 0, startY: 0 };
+  var anim = { fall: null, recover: null, after: null };
+
+  // default: bottom-right corner, clear of content. While the welcome owns
+  // Mochi, never persist this throwaway pre-dock position: the welcome fall
+  // must target the real corner, not a boot-time hop spot.
   place(innerWidth - W() - 18, innerHeight - H() - 18);
   try {
     var saved = JSON.parse(sessionStorage.getItem('mochiPos') || 'null');
-    if (saved) place(saved.x, saved.y);
+    if (saved && !welcomeDocked()) place(saved.x, saved.y);
   } catch (e) { /* fresh placement */ }
   // Never start on top of interactive UI — and re-check when the page
   // swaps sections (wizard results, roulette, modals appear/hide).
-  if (overlapsInteractive()) hopAside();
-  setTimeout(function () { if (overlapsInteractive()) hopAside(); }, 900);
+  if (!welcomeDocked() && overlapsInteractive()) hopAside();
+  setTimeout(function () {
+    if (welcomeDocked()) return; // the popup will place Mochi itself
+    if (overlapsInteractive()) hopAside();
+  }, 900);
+  // MutationObserver guard: react when new content appears, but debounced
+  // and never during an intentional animation or drag — a language change
+  // re-renders dozens of nodes at once and would otherwise storm hopAside()
+  // with repeated micro-moves (the "stuck/shaking" glitch).
+  var guardScheduled = false;
   var overlapGuard = new MutationObserver(function () {
-    if (!drag.on && overlapsInteractive()) hopAside();
+    if (guardScheduled || drag.on || physicsBusy() || welcomeDocked()) return;
+    guardScheduled = true;
+    setTimeout(function () {
+      guardScheduled = false;
+      if (!drag.on && !physicsBusy() && !welcomeDocked() && overlapsInteractive()) hopAside();
+    }, 300);
   });
   overlapGuard.observe(document.body, { childList: true, subtree: true });
 
-  addEventListener('resize', function () { place(pos.x, pos.y); }, { passive: true });
-
-  var drag = { on: false, moved: 0, offX: 0, offY: 0, startX: 0, startY: 0 };
+  readSafeArea();
+  addEventListener('resize', function () { readSafeArea(); place(pos.x, pos.y); }, { passive: true });
+  addEventListener('orientationchange', function () {
+    setTimeout(function () { readSafeArea(); place(pos.x, pos.y); }, 60);
+  }, { passive: true });
 
   root.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
@@ -496,39 +582,76 @@
     e.preventDefault();
   });
 
-  // ---------------- drop physics ----------------
-  // Released after dragging UP: Mochi has a little weight — it drops a short
-  // distance (a playful ~90px, never past the screen edge) with gravity
-  // easing, lands with a squash-bounce, then sits dizzy (swirl eyes,
-  // orbiting stars, tipsy wobble) before recovering to happy.
-  var anim = { fall: null, recover: null };
+  // ---------------- ONE automatic-movement controller ----------------
+  // The single source of truth for every JavaScript-driven move (drop fall,
+  // welcome fall, glide-back). Time-based: position is derived from elapsed
+  // wall-clock time, so a movement always completes in its designed duration
+  // at ANY frame rate — per-frame physics integration crawled when the tab's
+  // rAF throttled (background pane, occluded window), advancing the
+  // simulation only ~32ms per rendered frame, i.e. tiny repeated movements.
+  // Exactly one loop is ever active; starting a new movement cancels the
+  // previous one; a pointer grab cancels it instantly so manual dragging
+  // always wins.
+  function stopMove() {
+    if (move.raf !== null) cancelAnimationFrame(move.raf);
+    move.raf = null;
+    move.kind = null;
+    move.done = null;
+  }
+  function moveBusy() { return move.raf !== null; }
+
+  function startMove(kind, toX, toY, dur, ease, done) {
+    stopMove();
+    move.kind = kind;
+    move.t0 = performance.now();
+    move.dur = Math.max(1, dur);
+    move.fromX = pos.x; move.fromY = pos.y;
+    move.toX = toX; move.toY = toY;
+    move.ease = ease;
+    move.done = done || null;
+    function frame(now) {
+      // manual drag takes over: drop everything, zero interference
+      if (drag.on) { stopMove(); return; }
+      var t = Math.min(1, (now - move.t0) / move.dur);
+      var e = move.ease(t);
+      pos.x = move.fromX + (move.toX - move.fromX) * e;
+      pos.y = move.fromY + (move.toY - move.fromY) * e;
+      applyPos();
+      if (t >= 1) {
+        move.raf = null; move.kind = null;
+        if (move.done) { var d = move.done; move.done = null; d(); }
+        return;                       // loop ends itself: no re-arming
+      }
+      move.raf = requestAnimationFrame(frame);
+    }
+    move.raf = requestAnimationFrame(frame);
+  }
+
+  // easings: gravity = accelerating (ease-in)
+  function easeInQuad(t) { return t * t; }
+
+  var anim = { recover: null, wobble: null, after: null };
   function clearDropTimers() {
-    cancelAnimationFrame(anim.fall);
+    stopMove();                       // cancels the one active frame loop
     clearTimeout(anim.recover);
+    clearTimeout(anim.wobble);
+    clearTimeout(anim.after);
+    // null every slot: a stale id would keep physicsBusy() truthy forever,
+    // which blocks hopAside and spins the thinking-retry loop endlessly
+    anim.recover = null; anim.wobble = null; anim.after = null;
     root.classList.remove('landing', 'dizzy-wobble', 'dizzy');
   }
 
   function dropWithGravity() {
     clearDropTimers();
     // fall a short, fixed-feel distance — clamped so Mochi never leaves the screen
-    var floor = clampY(pos.y + 92);             // bottom limit for this fall
-    var target = Math.min(pos.y + 92, floor);
+    var target = clampY(pos.y + 92);
     var fallDist = target - pos.y;
     if (fallDist <= 4) { landed(false); return; }
-    var v = 0;                                   // start from rest
-    var g = 0.55;                                // gravity, px/frame²
-    var last = performance.now();
-    function step(now) {
-      var dt = Math.min(32, now - last); last = now;
-      var f = dt / 16.7;                         // frame-rate independent
-      v += g * f * f;
-      var y = pos.y + v * f;
-      if (y >= target) { pos.y = target; applyPos(); landed(true); return; }
-      pos.y = y;
-      applyPos();
-      anim.fall = requestAnimationFrame(step);
-    }
-    anim.fall = requestAnimationFrame(step);
+    // duration from distance: same feel as the old 0.55 px/frame² gravity
+    // (~410ms for 92px), scaled so ANY frame rate lands in the same time
+    var dur = Math.min(900, 250 + fallDist * 1.7);
+    startMove('fall', pos.x, target, dur, easeInQuad, function () { landed(true); });
   }
 
   function landed(hit) {
@@ -581,6 +704,15 @@
     root.style.left = pos.x + 'px';
     root.style.top = pos.y + 'px';
   }
+
+  // The artwork <img> has no intrinsic size until it loads, so boot-time
+  // placement clamps against H()≈0 and Mochi can end up half below the
+  // bottom edge. Once the image loads, re-clamp against the REAL height.
+  function reclampAfterLoad() {
+    if (!drag.on && !moveBusy()) place(pos.x, pos.y);
+  }
+  if (mochiImg.complete && mochiImg.naturalWidth > 0) reclampAfterLoad();
+  else mochiImg.addEventListener('load', reclampAfterLoad, { once: true });
 
   function endDrag(e) {
     if (!drag.on) return;
@@ -658,11 +790,18 @@
   var tabHidden = false;
 
   function physicsBusy() {
-    return !!(anim.fall || root.classList.contains('landing') ||
+    // moveBusy(): the one automatic frame loop is running (fall/glide)
+    return !!(moveBusy() || root.classList.contains('landing') ||
       root.classList.contains('dizzy') || root.classList.contains('dizzy-wobble'));
   }
 
   function startThink() {
+    if (welcomeDocked()) {           // popup owns Mochi: hold off, re-arm
+      clearTimeout(thinkTimer);
+      thinkTimer = setTimeout(startThink, 2500);
+      return;
+    }
+    if (sleeping) return;            // asleep stays asleep until woken
     if (drag.on || physicsBusy()) {           // physics keeps priority
       clearTimeout(thinkTimer);
       thinkTimer = setTimeout(startThink, 2500); // retry once it settles
@@ -683,8 +822,11 @@
 
   function scheduleThink() {
     clearTimeout(thinkTimer);
-    // never arm a new episode while the current one is still playing
-    if (thinking || tabHidden) return;
+    // never arm a new episode while the current one is still playing, while
+    // asleep (the sleep state owns the face until woken), or while the
+    // language popup owns Mochi (the wondering artwork has a different
+    // aspect ratio — swapping it mid-dock resizes the box)
+    if (thinking || sleeping || tabHidden || welcomeDocked()) return;
     thinkTimer = setTimeout(startThink, THINK_MS);
   }
 
@@ -713,6 +855,10 @@
   });
 
   function resetIdle() {
+    if (welcomeDocked()) {           // no sleeping while hosting the welcome
+      clearTimeout(idleTimer);
+      return;
+    }
     if (sleeping) {
       sleeping = false;
       setMood('happy');
@@ -720,6 +866,8 @@
     }
     clearTimeout(idleTimer);
     idleTimer = setTimeout(function () {
+      // a slow language decider must never find Mochi asleep on the popup
+      if (welcomeDocked()) { resetIdle(); return; }
       sleeping = true;
       clearTimeout(revertTimer);
       setMood('sleepy');
@@ -745,6 +893,7 @@
   // Capture phase: several buttons navigate away immediately, so the
   // reaction must fire before the page unloads.
   document.addEventListener('click', function (e) {
+    if (welcomeDocked()) return; // language popup owns Mochi: no reactions
     var t = e.target;
     var hit = function (sel) { return t.closest && t.closest(sel); };
     if (hit('#surpriseBtn')) { react('happy', msg('spin'), 3000); return; }
@@ -823,20 +972,26 @@
   //                  hops off, falls into the page and introduces itself.
   //   returning    — normal greeting in the saved language.
   var WELCOME = window.__langWelcome || null; // set by i18n.js before mochi.js loads
-
+  var welcomeJoined = false;      // welcomeJoin ran (guards double docking)
   var dockResize = null; // unbinds the popup-dock resize listener after finish
   var welcomeDropDone = false;
 
   function welcomeJoin() {
-    // guard: skip the normal corner placement + greeting while the welcome owns Mochi
+    if (welcomeJoined) return true; // one dock, one dock listener, ever
     WELCOME = window.__langWelcome || WELCOME;
     if (!WELCOME) return false;
+    // popup already dismissed before this script ran? nothing to dock on
+    if (WELCOME.overlay && !document.body.contains(WELCOME.overlay)) {
+      window.__langWelcome = null;
+      return false;
+    }
+    welcomeJoined = true;
     clearTimeout(welcomeTimer);
+    clearDropTimers();   // cancel any in-flight fall/timers so the dock wins
     dockResize = WELCOME.dock({
       width: W, height: H, moveTo: function (x, y) { place(x, y); },
     });
     setMood('happy');
-    // waiting idle: gentle breathing (scale pulse) + periodic blink overlay
     root.classList.add('welcome-wait');
     welcomeBlink();
     return true;
@@ -873,49 +1028,29 @@
     welcomeStopIdle();
     WELCOME = null;
     window.__langWelcome = null;
-    // playful hop, then gravity carries Mochi from the top-left waiting spot
-    // down to its normal interactive corner (bottom-right default)
+    // gravity carries Mochi from its dock on the popup card's edge down to
+    // its normal interactive corner (bottom-right default). One movement,
+    // through the shared controller: a grab cancels it instantly, and the
+    // duration is fixed regardless of frame rate — no throttled crawling.
     var targetX = clampX(innerWidth - W() - 18);
     var targetY = clampY(innerHeight - H() - 18);
-    // honour a saved position from a previous page in this session
-    try {
-      var saved = JSON.parse(sessionStorage.getItem('mochiPos') || 'null');
-      if (saved) { targetX = saved.x; targetY = saved.y; }
-    } catch (e) { /* default corner */ }
     jump();
-    // fall with a slight horizontal drift toward the target corner
-    var startX = pos.x, startY = pos.y;
-    var floor = targetY;
-    var v = 0, g = 0.55, last = performance.now();
-    var grabbed = function () { return drag.on; }; // user re-grabbed mid-fall
-    function step(now) {
-      // a grab cancels the fall: pointerdown already called clearDropTimers,
-      // but this loop must also notice and stop overwriting the position —
-      // otherwise it fights the drag and Mochi snaps back every frame.
-      if (grabbed()) return;
-      var dt = Math.min(32, now - last); last = now;
-      var f = dt / 16.7;
-      v += g * f * f;
-      var y = startY + v * f;
-      // ease horizontally as gravity pulls down (same easing as the fall)
-      var t = Math.min(1, (y - startY) / Math.max(1, floor - startY));
-      var x = startX + (targetX - startX) * t * t;
-      if (y >= floor) {
-        pos.x = targetX; pos.y = floor; applyPos();
-        // landing squash + stretch, no dizzy: land happy, then intro lines
-        root.classList.remove('landing'); void root.offsetWidth;
-        if (!REDUCED) root.classList.add('landing');
-        setTimeout(function () { root.classList.remove('landing'); }, 480);
-        setMood('happy');
-        if (afterLanding) setTimeout(afterLanding, 500);
-        return;
-      }
-      pos.x = clampX(x); pos.y = y; applyPos();
-      anim.fall = requestAnimationFrame(step); // tracked: grab cancels it
-    }
-    // the pending start is tracked too, so a grab before the fall begins
-    // (during the hop) also cancels it — anim.recover doubles as the timer slot
-    anim.recover = setTimeout(function () { anim.fall = requestAnimationFrame(step); }, 220);
+    // one smooth fall with gentle acceleration, sized by distance
+    var fallDist = targetY - pos.y;
+    var dur = Math.min(1100, 300 + Math.max(0, fallDist) * 1.2);
+    startMove('fall', targetX, targetY, dur, easeInQuad, function () {
+      // landing squash + stretch, no dizzy: land happy, then intro lines
+      root.classList.remove('landing'); void root.offsetWidth;
+      if (!REDUCED) root.classList.add('landing');
+      anim.recover = setTimeout(function () { root.classList.remove('landing'); }, 480);
+      setMood('happy');
+      // the wondering + sleep countdowns were paused while docked — re-arm
+      // both now that normal (post-welcome) life resumes
+      scheduleThink();
+      resetIdle();
+      // tracked so a re-grab before the intro cancels them cleanly
+      if (afterLanding) anim.after = setTimeout(afterLanding, 500);
+    });
   }
 
   // ---------------- welcome ----------------
@@ -952,7 +1087,11 @@
     show: function () { root.style.display = ''; },
     // welcome-experience hooks (used by i18n.js's language popup)
     SPEECH: SPEECH,
-    langIdx: function () { return lang === 'ms' ? 0 : lang === 'zh' ? 2 : 1; },
+    // index into the trilingual SPEECH rows for the CURRENT site language
+    langIdx: function () {
+      var l = window.I18N ? window.I18N.lang : 'en';
+      return l === 'ms' ? 0 : l === 'zh' ? 2 : 1;
+    },
     width: W,
     height: H,
     moveTo: function (x, y) { place(x, y); },

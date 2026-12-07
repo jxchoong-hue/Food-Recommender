@@ -567,7 +567,7 @@
   /* first-visit welcome popup */
   .lang-welcome-overlay { position: fixed; inset: 0; z-index: 2000; display: flex;
     align-items: center; justify-content: center; padding: 20px;
-    background: rgba(59,36,23,.5); backdrop-filter: blur(5px); -webkit-backbackdrop-filter: blur(5px);
+    background: rgba(59,36,23,.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
     opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
   .lang-welcome-overlay.open { opacity: 1; visibility: visible; }
   .lang-welcome { background: rgba(255,253,249,.97); border-radius: 22px;
@@ -719,20 +719,25 @@
 
     welcomeCtl = {
       overlay: overlay,
-      // Mochi waits at the TOP-LEFT corner below the nav bar — independent of
-      // the popup's position (mochi.js calls this at welcomeJoin)
+      // Mochi lies ON the popup card's top edge, centered: head + hat rest
+      // above the edge, arms on the rim, legs dangling over the card front.
+      // mochi.js (z-index above this overlay) calls this at welcomeJoin.
       dock: function (mochiApi) {
-        function placeCorner() {
+        var card = overlay.querySelector('.lang-welcome');
+        function dockEdge() {
           if (chosen || !document.body.contains(overlay)) return;
-          // below the sticky nav (72px + 16px breathing room), left margin 18px
-          var navH = 72;
-          var nav = document.querySelector('.nav');
-          if (nav) navH = nav.getBoundingClientRect().bottom;
-          mochiApi.moveTo(18, Math.max(navH + 16, 10));
+          var r = card.getBoundingClientRect();
+          var w = mochiApi.width(), h = mochiApi.height();
+          // ~42% of the body hangs over the card's front (legs + lower body),
+          // the rest (head, hat, waving arm) stays above the edge
+          mochiApi.moveTo(r.left + (r.width - w) / 2, r.top - h * 0.58);
         }
-        placeCorner();
-        addEventListener('resize', placeCorner, { passive: true });
-        return placeCorner;
+        dockEdge();
+        // the card slides up 20px as the overlay opens (.25s transition) —
+        // re-dock once it settles so Mochi rides the edge, not the old spot
+        setTimeout(dockEdge, 400);
+        addEventListener('resize', dockEdge, { passive: true });
+        return dockEdge;
       },
       // language selected: Mochi hops off and falls into the page, then
       // introduces itself in the newly chosen language
