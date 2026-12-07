@@ -1,8 +1,12 @@
 /* ====================================================================
    FoodFinder background music — shared by landing (/) and wizard (/find).
 
-   An original cozy lo-fi café loop (public/music/cafe-loop.wav), synthesized
-   for this project: royalty-free by construction, no external URLs.
+   "In My Remembrance" by Igor Lisul (guitar soul instrumental), sourced
+   from Jamendo via Openverse (public/music/in-my-remembrance.mp3).
+   Soft instrumental guitar, CC BY-NC-ND 3.0 — NON-COMMERCIAL, no
+   derivatives: fine for this non-commercial prototype, but if the site
+   is ever monetised this track must be swapped for a CC BY one.
+   Attribution + licence link live in the music control panel.
 
    Autoplay behaviour: browsers block sound before the user interacts with
    the page, so the player arms itself on load and starts on the FIRST
@@ -49,13 +53,16 @@
   ui.setAttribute('role', 'group');
   ui.setAttribute('aria-label', 'Background music controls');
   ui.innerHTML =
-    '<button id="ff-music-toggle" aria-label="Pause background music" title="Café music">' +
+    '<button id="ff-music-toggle" aria-label="Pause background music" title="Background music">' +
     '  <span class="ff-music-icon">🎵</span>' +
     '</button>' +
     '<div class="ff-music-panel" id="ff-music-panel">' +
-    '  <span class="ff-music-note">☕ Café Music</span>' +
+    '  <span class="ff-music-note" title="In My Remembrance — Igor Lisul">🎶 In My Remembrance</span>' +
     '  <input type="range" id="ff-music-volume" min="0" max="100" value="' +
     Math.round(state.volume * 100) + '" aria-label="Music volume" />' +
+    '  <a class="ff-music-credit" href="https://openverse.org/audio/866d6df1-df32-4b25-a715-022da4e6aa29" target="_blank" rel="noopener" ' +
+    'title="&quot;In My Remembrance&quot; by Igor Lisul (Jamendo), CC BY-NC-ND 3.0 — source: Openverse">' +
+    'Igor Lisul · <span class="ff-music-lic">CC BY-NC-ND 3.0</span></a>' +
     '</div>';
   document.body.appendChild(ui);
 
@@ -66,7 +73,7 @@
 
   function getAudio() {
     if (audio) return audio;
-    audio = new Audio('/music/cafe-loop.wav');
+    audio = new Audio('/music/in-my-remembrance.mp3');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = state.volume;

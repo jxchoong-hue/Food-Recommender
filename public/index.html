@@ -440,6 +440,13 @@
     .ff-music-panel.open { display: flex; animation: pop .25s; }
     .ff-music-note { font-size: .78rem; font-weight: 700; color: var(--brown-soft); cursor: pointer; }
     #ff-music-volume { width: 90px; accent-color: var(--orange); cursor: pointer; }
+    /* track attribution (CC BY 3.0 requires it) — discreet, sits under the slider */
+    .ff-music-credit {
+      font-size: .68rem; color: var(--brown-soft); text-decoration: none;
+      white-space: nowrap; line-height: 1.2;
+    }
+    .ff-music-credit:hover { color: var(--orange-deep); text-decoration: underline; }
+    .ff-music-lic { color: var(--gold); font-weight: 700; }
     @media (max-width: 640px) {
       #ff-music { right: 14px; top: calc(var(--nav-h) + 10px); }
       .ff-music-panel.open { flex-direction: column; border-radius: 18px; }
