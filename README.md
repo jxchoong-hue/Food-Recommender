@@ -150,20 +150,6 @@ The application is deployed on **Render** (Singapore region, free tier) and is p
 
 ---
 
-## Screenshots
-
-| Landing page | Food discovery wizard |
-|---|---|
-| _placeholder — homepage hero and categories_ | _placeholder — preference steps_ |
-
-| Food matches | Dish details pop-up |
-|---|---|
-| _placeholder — ranked recommendations_ | _placeholder — dish detail modal_ |
-
-_Screenshots to be added._
-
----
-
 ## Team Members
 
 | Name | Role |
