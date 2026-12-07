@@ -590,10 +590,16 @@
     }
     closeModal(); // never leave an orphan details modal behind
     overlay.classList.remove('open');
-    setTimeout(function () { overlay.remove(); }, 250);
-    if (!document.getElementById('rouletteOverlay')) {
-      document.body.style.overflow = '';
-    }
+    // unlock only after the overlay is really gone from the DOM: the
+    // getElementById check must not run while the removal is still pending,
+    // and it still guards a roulette that was re-opened inside the 250ms
+    // window (the fresh overlay keeps the page locked as it should)
+    setTimeout(function () {
+      overlay.remove();
+      if (!document.getElementById('rouletteOverlay')) {
+        document.body.style.overflow = '';
+      }
+    }, 250);
   }
 
   function buildRouletteOverlay(pool) {
