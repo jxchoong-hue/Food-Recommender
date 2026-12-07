@@ -30,6 +30,7 @@
     'nav.promos': ['Promosi', 'Promotions', '优惠'],
     'nav.about': ['Tentang Kami', 'About Us', '关于我们'],
     'nav.find': ['Cari Makanan Saya', 'Find My Food', '寻找我的美食'],
+    'nav.surprise': ['Kejutkan Saya 🎡', 'Surprise Me 🎡', '给我惊喜 🎡'],
     'nav.terms': ['Terma & Syarat', 'Terms & Conditions', '条款与条件'],
 
     // footer

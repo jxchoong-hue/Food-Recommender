@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Food Finder — Discover Your Perfect Meal</title>
+  <link rel="icon" type="image/png" href="/mochi-assets/happy.png" />
   <style>
     :root {
       --cream: #fdf6ec; --cream-2: #f8ead5;
@@ -118,7 +119,11 @@
       width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
       background: linear-gradient(135deg, var(--orange), var(--orange-deep));
       font-size: 1.25rem; box-shadow: 0 4px 12px rgba(217,95,22,.4);
+      overflow: hidden;
     }
+    /* the site logo is Mochi the chef (same PNG as the floating mascot) —
+       natural aspect ratio, slightly inset over the orange badge */
+    .nav-logo .badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .nav-links { display: flex; gap: 6px; list-style: none; }
     .nav-links a {
       padding: 9px 15px; border-radius: 12px; font-weight: 600; font-size: .95rem;
@@ -473,7 +478,7 @@
        no active styling and no reload when already on /find) ---------- -->
   <nav class="nav" id="nav">
     <a class="nav-logo" href="/">
-      <span class="badge">🍽️</span> Food<span style="color:var(--orange)">Finder</span>
+      <span class="badge"><img src="/mochi-assets/happy.png" alt="Food Finder logo"></span> Food<span style="color:var(--orange)">Finder</span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/" data-i18n="nav.home">Home</a></li>
@@ -587,7 +592,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="nav-logo" href="/" style="color:#fff">
-          <span class="badge">🍽️</span> Food<span style="color:var(--orange-2)">Finder</span>
+          <span class="badge"><img src="/mochi-assets/happy.png" alt="Food Finder logo"></span> Food<span style="color:var(--orange-2)">Finder</span>
         </a>
         <p>Malaysia's friendly food discovery prototype — good food, great mood, zero guesswork.</p>
       </div>

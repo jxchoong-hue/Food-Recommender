@@ -642,6 +642,9 @@
   }
 
   async function openRoulette() {
+    // single instance: the landing CTA and the nav trigger both call this —
+    // ignore re-entry while a wheel is already open or still fading in
+    if (document.getElementById('rouletteOverlay')) return;
     var btn = document.getElementById('surpriseBtn');
     var label = btn ? btn.textContent : null;
     if (btn) { btn.disabled = true; btn.textContent = TT('surprise.picking', '🎲 Picking dishes…'); }
