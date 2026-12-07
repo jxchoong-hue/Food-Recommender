@@ -422,6 +422,10 @@
     var v = window.I18N.t(map[c]);
     return v === map[c] ? c : v;
   }
+  // localized cuisine label (falls back to the raw name)
+  function cuisineText(c) {
+    return window.I18N && window.I18N.tValue ? window.I18N.tValue('cuisine.', c) : c;
+  }
 
   function showResult(dish) {
     var content = document.getElementById('rouletteContent');
@@ -433,7 +437,7 @@
         <span class="sr-badge">🎉 ${T('roulette.lucky')}</span>
         <div class="sr-thumb">${dishEmoji(dish)}</div>
         <h3>${dish.name}</h3>
-        <div class="sr-meta">${hBadge} ${dish.cuisine}${catLine} · ${spiceLabel(dish.spice)}</div>
+        <div class="sr-meta">${hBadge} ${cuisineText(dish.cuisine)}${catLine} · ${spiceLabel(dish.spice)}</div>
         <div class="sr-desc">${window.I18N ? window.I18N.tDishDesc(dish) : dish.description}</div>
         <div class="sr-actions">
           <button class="sr-btn sr-btn-primary" id="srDetailsBtn">${T('roulette.details')}</button>
@@ -497,13 +501,13 @@
     overlay.id = 'dishModal';
     overlay.innerHTML = `
       <div class="roulette-box" style="text-align:left; padding:0; width:min(440px, 100%);">
-        <button class="modal-close roulette-close" id="srModalClose" aria-label="Close" style="position:absolute; top:12px; right:12px; z-index:3; border:none; background:rgba(255,253,249,.92); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1rem; font-weight:700; box-shadow:0 4px 14px rgba(59,36,23,.10);">✕</button>
+        <button class="modal-close roulette-close" id="srModalClose" aria-label="${T('modal.close') || 'Close'}" style="position:absolute; top:12px; right:12px; z-index:3; border:none; background:rgba(255,253,249,.92); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1rem; font-weight:700; box-shadow:0 4px 14px rgba(59,36,23,.10);">✕</button>
         <div id="srModalMedia" style="height:190px; background:linear-gradient(135deg, #f8ead5, #e8c583); display:grid; place-items:center; overflow:hidden; border-radius:22px 22px 0 0; font-size:3.4rem;">
           ${thumbEl && thumbEl.querySelector('img') ? '' : dishEmoji(dish)}
         </div>
         <div style="padding:22px 26px 28px;">
           <div style="margin-bottom:10px">${halalBadge(dish)}</div>
-          <span class="sr-badge">${dish.cuisine} · ${spiceLabel(dish.spice)}</span>
+          <span class="sr-badge">${cuisineText(dish.cuisine)} · ${spiceLabel(dish.spice)}</span>
           <h3 style="color:var(--orange-deep); font-size:1.5rem; margin:10px 0;">${dish.name}</h3>
           <p style="color:var(--brown); font-size:.95rem;">${window.I18N ? window.I18N.tDishDesc(dish) : dish.description}</p>
           <div style="margin-top:12px; font-size:.9rem; color:var(--brown-soft);">
@@ -610,8 +614,8 @@
     overlay.id = 'rouletteOverlay';
     overlay.innerHTML = `
       <div class="roulette-box" id="rouletteBox">
-        <button class="roulette-mute" id="rouletteMute" aria-label="Toggle sound">${state.muted ? '🔇' : '🔊'}</button>
-        <button class="roulette-close" id="rouletteClose" aria-label="Close">✕</button>
+        <button class="roulette-mute" id="rouletteMute" aria-label="${T('roulette.toggleSound') || 'Toggle sound'}">${state.muted ? '🔇' : '🔊'}</button>
+        <button class="roulette-close" id="rouletteClose" aria-label="${T('roulette.close') || 'Close'}">✕</button>
         <div class="roulette-title"><em>${T('roulette.titleA')}</em> 🎡</div>
         <div class="roulette-sub">${T('roulette.sub')}</div>
         <div class="wheel-stage">

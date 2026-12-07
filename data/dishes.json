@@ -24,7 +24,7 @@
     "categories": [],
     "wiki": "Pad thai",
     "halal": "unverified",
-    "description_ms": "Digoreng kilas kuetiau beras dengan sos asam jawa, telur, dan kacang tanah.",
+    "description_ms": "Kuetiau digoreng kilas bersama sos asam jawa, telur, dan kacang tanah.",
     "description_zh": "翻炒河粉，搭配酸角酱、鸡蛋和花生."
   },
   {
@@ -56,7 +56,7 @@
     ],
     "wiki": "Pizza margherita",
     "halal": "halal",
-    "description_ms": "Klasik pizza dengan tomato, mozzarella, dan segar basil.",
+    "description_ms": "Pizza klasik dengan tomato, mozzarella, dan daun selasih segar.",
     "description_zh": "经典披萨，搭配番茄、马苏里拉和新鲜罗勒."
   },
   {
@@ -88,7 +88,7 @@
     ],
     "wiki": "Sushi",
     "halal": "halal",
-    "description_ms": "Pelbagai nigiri dan gulungan dengan segar ikan dan bercuka nasi.",
+    "description_ms": "Nigiri dan gulungan pelbagai jenis dengan ikan segar dan nasi bercuka.",
     "description_zh": "什锦握寿司和卷，搭配新鲜鱼和醋拌米饭."
   },
   {
@@ -117,7 +117,7 @@
     "categories": [],
     "wiki": "Chicken tikka masala",
     "halal": "unverified",
-    "description_ms": "Ayam bakar dalam satu krim berempah sos tomato.",
+    "description_ms": "Ayam bakar dalam sos tomato berempah yang berkrim.",
     "description_zh": "烤鸡于一奶香浓郁香料风味番茄酱."
   },
   {
@@ -151,7 +151,7 @@
     ],
     "wiki": "Stir frying",
     "halal": "halal",
-    "description_ms": "Rangup bermusim sayuran dicolok dalam satu bawang putih-halia soya glasir.",
+    "description_ms": "Sayuran musim yang rangup digaul dalam salutan kicap bawang putih-halia.",
     "description_zh": "爽脆时令蔬菜拌入一蒜-姜酱油亮面酱."
   },
   {
@@ -180,7 +180,7 @@
     ],
     "wiki": "Taco",
     "halal": "unverified",
-    "description_ms": "Berperisa daging lembu cincang dalam tortilla jagung dengan salsa dan limau.",
+    "description_ms": "Daging lembu cincang berperisa dalam tortilla jagung bersama salsa dan limau.",
     "description_zh": "调味牛肉碎于玉米薄饼，搭配莎莎酱和青柠."
   },
   {
@@ -212,7 +212,7 @@
     ],
     "wiki": "Greek salad",
     "halal": "halal",
-    "description_ms": "Timun, tomato, zaitun, dan feta dalam minyak zaitun dan lemon.",
+    "description_ms": "Timun, tomato, zaitun, dan keju feta dengan minyak zaitun dan lemon.",
     "description_zh": "黄瓜、番茄、橄榄和菲达于橄榄油和柠檬."
   },
   {
@@ -243,7 +243,7 @@
     ],
     "wiki": "French toast",
     "halal": "halal",
-    "description_ms": "Brioche direndam dalam kayu manis custard, dipanggang atas kuali keemasan, dengan sirap.",
+    "description_ms": "Roti brioche direndam kastard kayu manis, dipanggang keemasan, bersama sirap.",
     "description_zh": "布里欧修浸于肉桂卡仕达酱、煎烤金黄，搭配糖浆."
   },
   {
@@ -271,7 +271,7 @@
     "categories": [],
     "wiki": "Ramen",
     "halal": "non-halal",
-    "description_ms": "Kaya tonkotsu sup pekat dengan mee, daging babi chashu, dan telur separuh masak.",
+    "description_ms": "Kuah tonkotsu yang pekat bersama mi, daging babi chashu, dan telur separuh masak.",
     "description_zh": "浓郁豚骨上汤，搭配面、叉烧肉和溏心蛋."
   },
   {
@@ -301,7 +301,7 @@
     ],
     "wiki": "Mango sticky rice",
     "halal": "halal",
-    "description_ms": "Kelapa nasi pulut dengan matang mangga dan panggang kering bijan.",
+    "description_ms": "Pulut santan bersama mangga masak dan bijan disangai.",
     "description_zh": "椰子糯米，搭配成熟芒果和烘烤芝麻."
   },
   {
@@ -335,7 +335,7 @@
     ],
     "wiki": "Hummus",
     "halal": "halal",
-    "description_ms": "Krim kacang kuda hummus dengan hangat pita, minyak zaitun, dan paprika.",
+    "description_ms": "Hummus kacang kuda berkrim dengan pita hangat, minyak zaitun, dan paprika.",
     "description_zh": "奶香浓郁鹰嘴豆鹰嘴豆泥，搭配温热皮塔饼、橄榄油和红椒粉."
   },
   {
@@ -363,7 +363,7 @@
     "categories": [],
     "wiki": "Carbonara",
     "halal": "non-halal",
-    "description_ms": "Pasta dicolok dengan pancetta, telur, pecorino, dan lada hitam.",
+    "description_ms": "Pasta digaul dengan pancetta, telur, keju pecorino, dan lada hitam.",
     "description_zh": "意面拌，搭配意式培根、鸡蛋、佩克里诺和黑胡椒."
   },
   {
@@ -396,8 +396,8 @@
     ],
     "wiki": "Sushi",
     "halal": "halal",
-    "description_ms": "Timun, avocado, dan jeruk radish gulungan dengan bijan.",
-    "description_zh": "黄瓜、avocado和腌制的radish卷，搭配芝麻."
+    "description_ms": "Gulungan timun, avokad, dan lobak jeruk dengan bijan.",
+    "description_zh": "黄瓜、牛油果和腌萝卜卷，撒芝麻."
   },
   {
     "id": 14,
@@ -425,7 +425,7 @@
     "categories": [],
     "wiki": "Butter chicken",
     "halal": "unverified",
-    "description_ms": "Tandoori ayam direneh perlahan dalam satu licin tomato-mentega kuah.",
+    "description_ms": "Ayam tandoori direneh dalam kuah tomato-mentega yang licin.",
     "description_zh": "坦都里鸡肉慢炖于一滑嫩番茄-黄油肉汁."
   },
   {
@@ -456,7 +456,7 @@
     ],
     "wiki": "Caprese salad",
     "halal": "halal",
-    "description_ms": "Mozzarella, tomato, dan pesto basil atas panggang kering ciabatta.",
+    "description_ms": "Mozzarella, tomato, dan pesto selasih di atas ciabatta panggang.",
     "description_zh": "马苏里拉、番茄和罗勒青酱佐烘烤恰巴塔面包."
   },
   {
@@ -488,8 +488,8 @@
     ],
     "wiki": "Tom yum",
     "halal": "unverified",
-    "description_ms": "Hot-and-masam serai sup dengan udang dan cendawan.",
-    "description_zh": "Hot-and-酸香茅汤，搭配虾和蘑菇."
+    "description_ms": "Sup serai pedas-asam dengan udang dan cendawan.",
+    "description_zh": "酸辣柠檬香茅汤，搭配虾和蘑菇."
   },
   {
     "id": 17,
@@ -519,8 +519,8 @@
     ],
     "wiki": "Breakfast burrito",
     "halal": "halal",
-    "description_ms": "Scrambled telur, beans, keju, dan lada dalam satu flour tortilla.",
-    "description_zh": "Scrambled鸡蛋、beans、芝士和甜椒于一flour玉米饼."
+    "description_ms": "Telur hancur, kacang, keju, dan lada dibungkus dalam tortilla tepung.",
+    "description_zh": "炒蛋、豆类、芝士和甜椒卷入面粉玉米饼."
   },
   {
     "id": 18,
@@ -554,8 +554,8 @@
     ],
     "wiki": "Buddha bowl",
     "halal": "halal",
-    "description_ms": "Rangup tauhu atas quinoa dengan panggang sayur-sayuran dan tahini drizzle.",
-    "description_zh": "酥脆豆腐置于quinoa，搭配烤蔬菜和芝麻酱drizzle."
+    "description_ms": "Tauhu rangup di atas kuinoa dengan sayur bakar dan titisan tahini.",
+    "description_zh": "酥脆豆腐铺在藜麦上，搭配烤蔬菜和芝麻酱."
   },
   {
     "id": 19,
@@ -585,7 +585,7 @@
     "categories": [],
     "wiki": "Bibimbap",
     "halal": "unverified",
-    "description_ms": "Campuran nasi mangkuk dengan berperisa sayuran, telur, dan gochujang sos.",
+    "description_ms": "Mangkuk nasi bercampur dengan sayuran berperisa, telur, dan sos gochujang.",
     "description_zh": "混合米饭碗，搭配调味蔬菜、鸡蛋和辣椒酱酱汁."
   },
   {
@@ -613,8 +613,8 @@
     "categories": [],
     "wiki": "Kimchi-jjigae",
     "halal": "non-halal",
-    "description_ms": "Bau tajam kimchi rebusan dengan tauhu dan daging babi, mendidih hot.",
-    "description_zh": "气味浓烈泡菜炖菜，搭配豆腐和猪肉、咕嘟冒泡hot."
+    "description_ms": "Rebusan kimchi berbau tajam bersama tauhu dan daging babi, mendidih panas.",
+    "description_zh": "气味浓烈的泡菜炖豆腐和猪肉，咕嘟冒泡滚烫上桌."
   },
   {
     "id": 21,
@@ -644,8 +644,8 @@
     "categories": [],
     "wiki": "Pho",
     "halal": "unverified",
-    "description_ms": "Beraroma daging lembu sup mee dengan bunga lawang sup pekat dan segar herbs.",
-    "description_zh": "香气扑鼻牛肉汤面，搭配八角上汤和新鲜herbs."
+    "description_ms": "Sup mi daging lembu wangi dengan kuah bunga lawang dan herba segar.",
+    "description_zh": "香气扑鼻的牛肉汤面，搭配八角上汤和新鲜香草."
   },
   {
     "id": 22,
@@ -674,7 +674,7 @@
     ],
     "wiki": "Bánh mì",
     "halal": "non-halal",
-    "description_ms": "Rangup baguet dengan jeruk sayuran, ketumbar, dan dibakar daging babi.",
+    "description_ms": "Baget rangup dengan sayuran jeruk, ketumbar, dan daging babi bakar.",
     "description_zh": "酥脆法棍，搭配腌制的蔬菜、香菜和烤猪肉."
   },
   {
@@ -701,8 +701,8 @@
     "categories": [],
     "wiki": "Nasi lemak",
     "halal": "unverified",
-    "description_ms": "Nasi kelapa dengan sambal, fried ikan bilis, kacang tanah, dan telur.",
-    "description_zh": "椰香米饭，搭配参巴、fried凤尾鱼、花生和鸡蛋."
+    "description_ms": "Nasi santan bersama sambal, ikan bilis goreng, kacang tanah, dan telur.",
+    "description_zh": "椰香米饭，搭配参巴酱、酥脆江鱼仔、花生和鸡蛋."
   },
   {
     "id": 24,
@@ -732,8 +732,8 @@
     ],
     "wiki": "Laksa",
     "halal": "unverified",
-    "description_ms": "Krim kari sup mee dengan udang dan segar herbs.",
-    "description_zh": "奶香浓郁咖喱汤面，搭配大虾和新鲜herbs."
+    "description_ms": "Sup mi kari berkrim dengan udang dan herba segar.",
+    "description_zh": "奶香浓郁的咖喱汤面，搭配大虾和新鲜香草."
   },
   {
     "id": 25,
@@ -761,8 +761,8 @@
     "categories": [],
     "wiki": "Nasi goreng",
     "halal": "unverified",
-    "description_ms": "Manis pedas nasi goreng dengan kecap manis, telur, dan krupuk.",
-    "description_zh": "甜辣炒饭，搭配kecap manis、鸡蛋和krupuk."
+    "description_ms": "Nasi goreng manis-pedas dengan kecap manis, telur, dan kerupuk.",
+    "description_zh": "甜辣炒饭，搭配甜酱油、鸡蛋和虾片."
   },
   {
     "id": 26,
@@ -792,8 +792,8 @@
     ],
     "wiki": "Gado-gado",
     "halal": "halal",
-    "description_ms": "Blanched sayuran dan telur dalam satu kaya sos kacang.",
-    "description_zh": "Blanched蔬菜和鸡蛋于一浓郁花生酱."
+    "description_ms": "Sayuran rebus dan telur dalam sos kacang yang pekat.",
+    "description_zh": "焯水的蔬菜和鸡蛋，淋浓郁花生酱."
   },
   {
     "id": 27,
@@ -822,7 +822,7 @@
     "categories": [],
     "wiki": "Hainanese chicken rice",
     "halal": "unverified",
-    "description_ms": "Direbus lembut ayam dengan licin nasi, halia-daun bawang sos, dan sup pekat.",
+    "description_ms": "Ayam rebus dengan nasi licin, sos halia-daun bawang, dan kuah.",
     "description_zh": "水煮鸡肉，搭配滑嫩米饭、姜-葱酱汁和上汤."
   },
   {
@@ -852,7 +852,7 @@
     ],
     "wiki": "Char kway teow",
     "halal": "unverified",
-    "description_ms": "Dihanguskan dalam kuali tanpa gas mee dengan udang, telur, dan manis soya.",
+    "description_ms": "Kuetiau lebar beraroma wok dengan udang, telur, dan kicap manis.",
     "description_zh": "锅烙无气泡面，搭配大虾、鸡蛋和甜酱油."
   },
   {
@@ -878,7 +878,7 @@
     "categories": [],
     "wiki": "Adobo",
     "halal": "unverified",
-    "description_ms": "Ayam direneh dalam cuka, soya, dan bawang putih sehingga empuk.",
+    "description_ms": "Ayam direneh dalam cuka, kicap, dan bawang putih sehingga empuk.",
     "description_zh": "鸡肉焖于醋、酱油和蒜直至嫩."
   },
   {
@@ -905,8 +905,8 @@
     "categories": [],
     "wiki": "Pancit",
     "halal": "unverified",
-    "description_ms": "Digoreng kilas kuetiau beras dengan sayuran dan calamansi.",
-    "description_zh": "翻炒河粉，搭配蔬菜和calamansi."
+    "description_ms": "Kuetiau digoreng bersama sayuran dan calamansi.",
+    "description_zh": "炒米粉，搭配蔬菜和卡曼橘."
   },
   {
     "id": 31,
@@ -934,7 +934,7 @@
     "categories": [],
     "wiki": "Beef noodle soup",
     "halal": "unverified",
-    "description_ms": "Direneh perlahan daging lembu dalam lima-rempah sup pekat atas sangat kenyal mee.",
+    "description_ms": "Daging lembu direneh perlahan dalam kuah lima-rempah di atas mi kenyal.",
     "description_zh": "慢焖牛肉于五香上汤置于有嚼劲面."
   },
   {
@@ -962,8 +962,8 @@
     ],
     "wiki": "Bubble tea",
     "halal": "unverified",
-    "description_ms": "Klasik teh susu dengan mutiara tapioka alongside rangup snack ayam.",
-    "description_zh": "经典奶茶，搭配珍珠alongside酥脆snack鸡肉."
+    "description_ms": "Teh susu klasik dengan mutiara tapioka, diiringi ayam goreng rangup.",
+    "description_zh": "经典奶茶配珍珠，搭配酥脆盐酥鸡."
   },
   {
     "id": 33,
@@ -992,8 +992,8 @@
     ],
     "wiki": "Char siu",
     "halal": "non-halal",
-    "description_ms": "Disalut sos bakar daging babi atas nasi dengan cili-oil hijau-hijauan.",
-    "description_zh": "烧烤酱汁猪肉置于米饭，搭配辣椒-oil青菜."
+    "description_ms": "Daging babi bersalut sos BBQ di atas nasi bersama sayuran berlada minyak.",
+    "description_zh": "烧烤酱汁猪肉铺在米饭上，搭配辣油青菜."
   },
   {
     "id": 34,
@@ -1022,8 +1022,8 @@
     ],
     "wiki": "Dim sum",
     "halal": "unverified",
-    "description_ms": "Har gow, siu mai, dan pauk-pauk dalam bamboo steamers.",
-    "description_zh": "Har gow、烧卖和饺子于bamboo steamers."
+    "description_ms": "Har gow, siu mai, dan pauk dihidang dalam bekas kukus buluh.",
+    "description_zh": "虾饺、烧卖和饺子盛于竹蒸笼."
   },
   {
     "id": 35,
@@ -1054,8 +1054,8 @@
     ],
     "wiki": "Döner kebab",
     "halal": "unverified",
-    "description_ms": "Diperap rotisserie ayam dalam roti leper dengan bawang putih yogurt.",
-    "description_zh": "腌制rotisserie鸡肉于烤饼，搭配蒜酸奶."
+    "description_ms": "Ayam panggang berperap dibalut roti leper dengan yogurt bawang putih.",
+    "description_zh": "腌烤旋转烤鸡肉卷入烤饼，搭配蒜味酸奶."
   },
   {
     "id": 36,
@@ -1081,8 +1081,8 @@
     "categories": [],
     "wiki": "Baklava",
     "halal": "halal",
-    "description_ms": "Layers bagi filo, pistachio, dan madu sirap.",
-    "description_zh": "Layers的filo、pistachio和蜂蜜糖浆."
+    "description_ms": "Lapisan pekat filo, pistachio, dan sirap madu.",
+    "description_zh": "层层酥皮、开心果和蜂蜜糖浆."
   },
   {
     "id": 37,
@@ -1112,7 +1112,7 @@
     ],
     "wiki": "Hamburger",
     "halal": "unverified",
-    "description_ms": "Berjus dibakar api patti dengan keju, selada, dan kentang goreng.",
+    "description_ms": "Pati daging bakar api yang berjus bersama keju, salad, dan kentang goreng.",
     "description_zh": "多汁明火烤肉饼，搭配芝士、生菜和薯条."
   },
   {
@@ -1144,8 +1144,8 @@
     ],
     "wiki": "Fettuccine Alfredo",
     "halal": "halal",
-    "description_ms": "Fettuccine dalam bawang putih krim sos dengan sautéed cendawan.",
-    "description_zh": "宽面于蒜奶油酱汁，搭配sautéed蘑菇."
+    "description_ms": "Fettuccine dalam sos krim bawang putih bersama cendawan yang disiang.",
+    "description_zh": "宽面浸蒜香奶油酱，搭配炒香蘑菇."
   },
   {
     "id": 39,
@@ -1172,8 +1172,8 @@
     "categories": [],
     "wiki": "Coq au vin",
     "halal": "non-halal",
-    "description_ms": "Ayam direneh dalam red wine dengan cendawan dan pearl bawang besar.",
-    "description_zh": "鸡肉焖于red wine，搭配蘑菇和pearl洋葱."
+    "description_ms": "Ayam direneh dalam wain merah bersama cendawan dan bawang perla.",
+    "description_zh": "红酒焖鸡肉，搭配蘑菇和珍珠洋葱."
   },
   {
     "id": 40,
@@ -1198,8 +1198,8 @@
     "categories": [],
     "wiki": "Crème brûlée",
     "halal": "halal",
-    "description_ms": "Licin vanila custard under satu torched karamel kerak.",
-    "description_zh": "滑嫩香草卡仕达酱under一torched焦糖饼皮."
+    "description_ms": "Kastard vanila yang licin di bawah kerak karamel bakar obor.",
+    "description_zh": "滑嫩香草卡仕达酱，盖一层喷枪焦糖脆皮."
   },
   {
     "id": 41,
@@ -1229,8 +1229,8 @@
     ],
     "wiki": "Fish and chips",
     "halal": "non-halal",
-    "description_ms": "Disalut adunan bir kod dengan pekat kentang goreng dan mushy peas.",
-    "description_zh": "啤酒面糊鳕鱼，搭配浓稠薯条和mushy peas."
+    "description_ms": "Kod bersalut adunan bir bersama kentang goreng tebal dan pea lecek.",
+    "description_zh": "啤酒面糊鳕鱼，搭配粗炸薯条和豌豆糊."
   },
   {
     "id": 42,
@@ -1255,8 +1255,8 @@
     "categories": [],
     "wiki": "Cottage pie",
     "halal": "unverified",
-    "description_ms": "Dicincang halus daging kambing dalam kaya kuah under keemasan kentang tumbuk.",
-    "description_zh": "碎羊肉于浓郁肉汁under金黄土豆泥."
+    "description_ms": "Daging kambing cincang dalam kuah pekat di bawah kentang lecek keemasan.",
+    "description_zh": "碎羊肉浸浓郁肉汁，上盖金黄土豆泥."
   },
   {
     "id": 43,
@@ -1286,8 +1286,8 @@
     ],
     "wiki": "Paella",
     "halal": "unverified",
-    "description_ms": "Saffron nasi dengan ayam, rabbit, dan kerang-kerangan socarrat.",
-    "description_zh": "Saffron米饭，搭配鸡肉、rabbit和贝类socarrat."
+    "description_ms": "Nasi safron bersama ayam, daging arnab, dan kerang (socarrat).",
+    "description_zh": "藏红花米饭，搭配鸡肉、兔肉和贝类锅巴."
   },
   {
     "id": 44,
@@ -1316,8 +1316,8 @@
     ],
     "wiki": "Spanish omelette",
     "halal": "halal",
-    "description_ms": "Pekat omelet bagi kentang dan bawang besar, dihidang dalam wedges.",
-    "description_zh": "浓稠蛋卷的土豆和洋葱、佐于wedges."
+    "description_ms": "Telur dadar pekat berisi kentang dan bawang besar, dihiris bentuk baji.",
+    "description_zh": "厚实土豆洋葱蛋卷，切成角块上桌."
   },
   {
     "id": 45,
@@ -1342,7 +1342,7 @@
     "categories": [],
     "wiki": "Schnitzel",
     "halal": "non-halal",
-    "description_ms": "Ditumbuk ketul babi dalam rangup serbuk roti dengan lemon.",
+    "description_ms": "Ketul daging ditumbuk bersalut serbuk roti rangup bersama lemon.",
     "description_zh": "捣制猪排于酥脆面包糠，搭配柠檬."
   },
   {
@@ -1372,8 +1372,8 @@
     ],
     "wiki": "Brezel",
     "halal": "halal",
-    "description_ms": "Lembut Bavarian pretzel dengan berempah keju spread.",
-    "description_zh": "软Bavarian碱水结，搭配香料风味芝士spread."
+    "description_ms": "Pretzel Bavaria lembut dengan keju berempah untuk dicelup.",
+    "description_zh": "松软的巴伐利亚碱水包，搭配香料芝士蘸酱."
   },
   {
     "id": 47,
@@ -1403,8 +1403,8 @@
     ],
     "wiki": "Halloumi",
     "halal": "halal",
-    "description_ms": "Seared halloumi dengan zaitun, tomato, dan lemon oil.",
-    "description_zh": "Seared哈罗米，搭配橄榄、番茄和柠檬oil."
+    "description_ms": "Halloumi bakar keemasan bersama zaitun, tomato, dan minyak lemon.",
+    "description_zh": "香煎哈罗米芝士，搭配橄榄、番茄和柠檬油."
   },
   {
     "id": 48,
@@ -1434,8 +1434,8 @@
     ],
     "wiki": "Ratatouille",
     "halal": "halal",
-    "description_ms": "Berlapis summer sayuran direneh dalam tomato dan minyak zaitun.",
-    "description_zh": "层层叠加summer蔬菜焖于番茄和橄榄油."
+    "description_ms": "Sayuran musim panas berlapis direneh dalam tomato dan minyak zaitun.",
+    "description_zh": "层层夏日蔬菜，以番茄和橄榄油焖煮."
   },
   {
     "id": 49,
@@ -1463,8 +1463,8 @@
     ],
     "wiki": "Bacalhau à Brás",
     "halal": "unverified",
-    "description_ms": "Disisir salt kod dengan rangup kentang matchsticks dan telur.",
-    "description_zh": "切丝salt鳕鱼，搭配酥脆土豆matchsticks和鸡蛋."
+    "description_ms": "Kod bergaram disisir bersama kentang goreng berbentuk mancis dan telur.",
+    "description_zh": "咸鳕鱼丝，搭配酥脆土豆条和鸡蛋."
   },
   {
     "id": 50,
@@ -1491,8 +1491,8 @@
     "categories": [],
     "wiki": "Pastel de nata",
     "halal": "halal",
-    "description_ms": "Custard tarts dengan blistered karamel tops dan kayu manis.",
-    "description_zh": "卡仕达酱tarts，搭配blistered焦糖tops和肉桂."
+    "description_ms": "Tart kastard dengan permukaan karamel sedikit hangus dan kayu manis.",
+    "description_zh": "蛋挞，搭配微焦的焦糖酥顶和肉桂."
   },
   {
     "id": 51,
@@ -1522,8 +1522,8 @@
     ],
     "wiki": "Falafel",
     "halal": "halal",
-    "description_ms": "Pasli-bulgur salad dengan rangup herb falafel.",
-    "description_zh": "欧芹-bulgur沙拉，搭配爽脆herb炸鹰嘴豆丸."
+    "description_ms": "Salad pasli-bulgur dengan falafel herba yang rangup.",
+    "description_zh": "欧芹布格麦沙拉，搭配香脆香草鹰嘴豆丸."
   },
   {
     "id": 52,
@@ -1550,7 +1550,7 @@
     ],
     "wiki": "Shish taouk",
     "halal": "unverified",
-    "description_ms": "Yogurt-diperap ayam tusukan dengan bawang putih sos.",
+    "description_ms": "Sate ayam berperap yogurt bersama sos bawang putih.",
     "description_zh": "酸奶-腌制鸡肉串，搭配蒜酱汁."
   },
   {
@@ -1576,8 +1576,8 @@
     "categories": [],
     "wiki": "Ghormeh sabzi",
     "halal": "unverified",
-    "description_ms": "Herb rebusan dengan daging kambing, kidney beans, dan dried limau.",
-    "description_zh": "Herb炖菜，搭配羊肉、kidney beans和dried青柠."
+    "description_ms": "Rebusan herba bersama daging kambing, kacang ginjal, dan limau kering.",
+    "description_zh": "香草炖菜，搭配羊肉、腰豆和干青柠."
   },
   {
     "id": 54,
@@ -1605,8 +1605,8 @@
     ],
     "wiki": "Jujeh kabab",
     "halal": "halal",
-    "description_ms": "Saffron nasi ditaburi dengan barberries, pistachio, dan orange zest.",
-    "description_zh": "Saffron米饭配上barberries、pistachio和orange zest."
+    "description_ms": "Nasi safron bertabur barberries, pistachio, dan kulit parutan oren.",
+    "description_zh": "藏红花米饭，铺上伏牛花、开心果和橙皮屑."
   },
   {
     "id": 55,
@@ -1631,8 +1631,8 @@
     "categories": [],
     "wiki": "Tagine",
     "halal": "unverified",
-    "description_ms": "Dimasak perlahan ayam dengan preserved lemon, zaitun, dan spices.",
-    "description_zh": "慢煮鸡肉，搭配preserved柠檬、橄榄和spices."
+    "description_ms": "Ayam masak perlahan dengan lemon jeruk, zaitun, dan rempah.",
+    "description_zh": "慢煮鸡肉，搭配腌渍柠檬、橄榄和香料."
   },
   {
     "id": 56,
@@ -1656,7 +1656,7 @@
     "categories": [],
     "wiki": "Couscous",
     "halal": "unverified",
-    "description_ms": "D kukus kuskus dengan sayuran dan direneh daging.",
+    "description_ms": "Kuskus kukus bersama sayuran dan daging reneh.",
     "description_zh": "蒸库斯库斯，搭配蔬菜和焖肉."
   },
   {
@@ -1683,7 +1683,7 @@
     "categories": [],
     "wiki": "Doro wat",
     "halal": "unverified",
-    "description_ms": "Berbere-berempah ayam rebusan dengan telur, dihidang atas injera.",
+    "description_ms": "Rebusan ayam berempah berbere dengan telur, dihidang di atas injera.",
     "description_zh": "柏柏尔香料-香料风味鸡肉炖菜，搭配鸡蛋、佐佐英杰拉饼."
   },
   {
@@ -1715,8 +1715,8 @@
     ],
     "wiki": "Wat (food)",
     "halal": "halal",
-    "description_ms": "Red lentils direneh perlahan dalam berbere dan bawang putih atas injera.",
-    "description_zh": "Red lentils慢炖于柏柏尔香料和蒜佐英杰拉饼."
+    "description_ms": "Kacang dhal merah dimasak perlahan dengan berbere dan bawang putih di atas injera.",
+    "description_zh": "红扁豆以柏柏尔香料和大蒜慢炖，铺在英杰拉饼上."
   },
   {
     "id": 59,
@@ -1742,8 +1742,8 @@
     "categories": [],
     "wiki": "Feijoada",
     "halal": "non-halal",
-    "description_ms": "Black bean rebusan dengan daging babi, nasi, dan orange hirisan.",
-    "description_zh": "Black bean炖菜，搭配猪肉、米饭和orange片."
+    "description_ms": "Rebusan kacang hitam bersama daging babi, nasi, dan hirisan oren.",
+    "description_zh": "黑豆炖猪肉，搭配米饭和橙子片."
   },
   {
     "id": 60,
@@ -1773,8 +1773,8 @@
     ],
     "wiki": "Pão de queijo",
     "halal": "halal",
-    "description_ms": "Sangat kenyal cassava keju roti, best hangat from oven.",
-    "description_zh": "有嚼劲cassava芝士面包、best温热fromoven."
+    "description_ms": "Roti keju ubi yang kenyal — paling lazat dimakan suam.",
+    "description_zh": "有嚼劲的木薯芝士面包，趁热吃最棒."
   },
   {
     "id": 61,
@@ -1802,7 +1802,7 @@
     ],
     "wiki": "Jerk chicken",
     "halal": "unverified",
-    "description_ms": "Pimento dan cili bonnet ayam bakar dengan nasi dan kacang.",
+    "description_ms": "Ayam bakar berempah pimento dan cili bonnet bersama nasi dan kacang.",
     "description_zh": "多香果与苏格兰帽椒烤鸡，搭配豆饭."
   },
   {
@@ -1833,8 +1833,8 @@
     ],
     "wiki": "Rice and peas",
     "halal": "halal",
-    "description_ms": "Nasi kelapa dengan kidney beans, thyme, dan daun bawang.",
-    "description_zh": "椰香米饭，搭配kidney beans、thyme和葱."
+    "description_ms": "Nasi santan bersama kacang ginjal, daun thyme, dan daun bawang.",
+    "description_zh": "椰香米饭，搭配腰豆、百里香和葱."
   },
   {
     "id": 63,
@@ -1865,8 +1865,8 @@
     ],
     "wiki": "Avocado toast",
     "halal": "halal",
-    "description_ms": "Sourdough dengan smashed avo, feta, lemon, dan serpihan cili.",
-    "description_zh": "Sourdough，搭配smashed avo、菲达、柠檬和辣椒碎."
+    "description_ms": "Roti sourdough dengan avokad lecek, keju feta, lemon, dan serpihan cili.",
+    "description_zh": "酸面包吐司，搭配牛油果泥、菲达芝士、柠檬和辣椒碎."
   },
   {
     "id": 64,
@@ -1894,8 +1894,8 @@
     "categories": [],
     "wiki": "Lamington (cake)",
     "halal": "halal",
-    "description_ms": "Sponge cubes disalut dengan coklat dan desiccated kelapa.",
-    "description_zh": "Sponge cubes裹上巧克力和desiccated椰子."
+    "description_ms": "Ketulan kek span bersalut coklat dan kelapa kering.",
+    "description_zh": "海绵蛋糕块裹上巧克力 και椰丝."
   },
   {
     "id": 65,
@@ -1927,8 +1927,8 @@
     ],
     "wiki": "Jollof rice",
     "halal": "halal",
-    "description_ms": "One-pot tomato nasi, berbau asap dan kaya, West African gaya.",
-    "description_zh": "One-pot番茄米饭、烟熏味和浓郁、West African风味."
+    "description_ms": "Nasi tomato dimasak seperiuk, beraroma asap dan pekat, gaya Afrika Barat.",
+    "description_zh": "一锅焖番茄米饭，烟熏浓郁，西非风味."
   },
   {
     "id": 66,
@@ -1954,8 +1954,8 @@
     "categories": [],
     "wiki": "Bobotie",
     "halal": "unverified",
-    "description_ms": "Cape Malay berempah dicincang halus daging bake dengan custard topping.",
-    "description_zh": "Cape Malay香料风味碎肉bake，搭配卡仕达酱topping."
+    "description_ms": "Pai daging cincang berempah gaya Cape Malay dengan lapisan kastard.",
+    "description_zh": "开普马来香料烤肉末派，搭配卡仕达酱顶."
   },
   {
     "id": 67,
@@ -1981,7 +1981,7 @@
     "description": "Flame-grilled ribeye with charred crust and garlic butter.",
     "wiki": "Rib eye steak",
     "halal": "unverified",
-    "description_ms": "Dibakar api ribeye dengan panggang hangus kerak dan bawang putih mentega.",
+    "description_ms": "Ribeye bakar api dengan kerak rentung dan mentega bawang putih.",
     "description_zh": "明火烤肉眼牛排，搭配焦香饼皮和蒜黄油."
   },
   {
@@ -2009,8 +2009,8 @@
     "description": "Pan-seared chicken chop with mushroom sauce and fries.",
     "wiki": "Chicken chop",
     "halal": "unverified",
-    "description_ms": "Pan-seared ayam chop dengan cendawan sos dan kentang goreng.",
-    "description_zh": "Pan-seared鸡肉chop，搭配蘑菇酱汁和薯条."
+    "description_ms": "Ayam chop bakar atas kuali bersama sos cendawan dan kentang goreng.",
+    "description_zh": "香煎鸡排，搭配蘑菇酱和薯条."
   },
   {
     "id": 69,
@@ -2043,8 +2043,8 @@
     "description": "Char-grilled salmon with lemon herb drizzle and greens.",
     "wiki": "Salmon as food",
     "halal": "unverified",
-    "description_ms": "Char-dibakar salmon dengan lemon herb drizzle dan hijau-hijauan.",
-    "description_zh": "Char-烤三文鱼，搭配柠檬herb drizzle和青菜."
+    "description_ms": "Salmon bakar arang dengan renjis lemon-herba dan sayuran.",
+    "description_zh": "炭烤三文鱼，搭配柠檬香草汁和青菜."
   },
   {
     "id": 70,
@@ -2070,8 +2070,8 @@
     "description": "Smoky platter of grilled meats and vegetables over charcoal.",
     "wiki": "Barbecue",
     "halal": "unverified",
-    "description_ms": "Berbau asap dulang bagi dibakar meats dan sayuran atas charcoal.",
-    "description_zh": "烟熏味拼盘的烤meats和蔬菜置于charcoal."
+    "description_ms": "Hidangan bakaran daging dan sayuran yang beraroma asap atas arang.",
+    "description_zh": "炭火烤肉和蔬菜拼盘，烟熏味十足."
   },
   {
     "id": 71,
@@ -2100,8 +2100,8 @@
     "description": "Hotpot buffet with paper-thin beef, vegetables, and dipping sauces.",
     "wiki": "Shabu-shabu",
     "halal": "unverified",
-    "description_ms": "Hidangan stim buffet dengan paper-thin daging lembu, sayuran, dan dipping sauces.",
-    "description_zh": "火锅buffet，搭配paper-thin牛肉、蔬菜和dipping sauces."
+    "description_ms": "Bufet kuah panas dengan hirisan daging lembu nipis, sayuran, dan sos celup.",
+    "description_zh": "火锅自助，搭配薄切牛肉、蔬菜和蘸酱."
   },
   {
     "id": 72,
@@ -2127,8 +2127,8 @@
     "description": "All-you-can-eat spread of live stations, seafood, and desserts.",
     "wiki": "Buffet",
     "halal": "unverified",
-    "description_ms": "All-you-can-eat spread bagi live stations, makanan laut, dan desserts.",
-    "description_zh": "All-you-can-eat spread的live stations、海鲜和desserts."
+    "description_ms": "Hidangan makan sepuasnya: gerai masak langsung, makanan laut, dan pencuci mulut.",
+    "description_zh": "自助畅吃：现做档口、海鲜和甜点."
   },
   {
     "id": 73,
@@ -2157,8 +2157,8 @@
     "description": "Golden buttermilk-brined fried chicken with crunchy crust.",
     "wiki": "Fried chicken",
     "halal": "unverified",
-    "description_ms": "Keemasan buttermilk-brined ayam goreng dengan rangup kerak.",
-    "description_zh": "金黄buttermilk-brined炸鸡，搭配爽脆饼皮."
+    "description_ms": "Ayam goreng berperap buttermilk keemasan dengan kerak rangup.",
+    "description_zh": "金黄白脱牛奶腌炸鸡，外皮爽脆."
   },
   {
     "id": 74,
@@ -2188,8 +2188,8 @@
     "description": "Buttered brioche piled with chilled lobster salad.",
     "wiki": "Lobster roll",
     "halal": "unverified",
-    "description_ms": "Buttered brioche piled dengan sejuk lobster salad.",
-    "description_zh": "Buttered布里欧修piled，搭配冰镇龙虾沙拉."
+    "description_ms": "Brioche bermentega ditindih salad lobster sejuk.",
+    "description_zh": "黄油布里欧修面包，夹冰镇龙虾沙拉."
   },
   {
     "id": 75,
@@ -2217,8 +2217,8 @@
     ],
     "wiki": "Roti canai",
     "halal": "halal",
-    "description_ms": "Berlapis rangup hand-stretched roti leper dengan dhal kari fatau dipping.",
-    "description_zh": "酥脆hand-stretched烤饼，搭配豆汤咖喱f或dipping."
+    "description_ms": "Roti leper disiang tangan yang rangup bersama kari dhal untuk dicelup.",
+    "description_zh": "酥脆手拉烤饼，搭配扁豆咖喱蘸食."
   },
   {
     "id": 76,
@@ -2247,8 +2247,8 @@
     ],
     "wiki": "Satay",
     "halal": "unverified",
-    "description_ms": "Charcoal-dibakar daging tusukan dengan manis sos kacang.",
-    "description_zh": "Charcoal-烤肉串，搭配甜花生酱."
+    "description_ms": "Sate bakar arang bersama sos kacang manis.",
+    "description_zh": "炭火烤肉串，搭配甜花生酱."
   },
   {
     "id": 77,
@@ -2274,7 +2274,7 @@
     "categories": [],
     "wiki": "Char kway teow",
     "halal": "non-halal",
-    "description_ms": "Dihanguskan dalam kuali kuetiau lebar dengan udang, kerang, dan lap cheong.",
+    "description_ms": "Kuetiau lebar beraroma wok bersama udang, kerang, dan lap cheong.",
     "description_zh": "锅烙宽河粉，搭配大虾、血蚶和腊肠."
   },
   {
@@ -2304,8 +2304,8 @@
     ],
     "wiki": "Hokkien mee",
     "halal": "non-halal",
-    "description_ms": "Pekat mee kuning dalam kaya udang-babi sup pekat, digoreng dalam kuali dengan rangup daging babi lard.",
-    "description_zh": "浓稠黄面于浓郁虾猪上汤、锅炒，搭配酥脆猪肉lard."
+    "description_ms": "Mi kuning tebal dalam kuah udang-babi pekat, digoreng bersama lemak babi rangup.",
+    "description_zh": "浓稠黄面浸浓郁虾猪上汤，锅炒并撒酥脆猪油渣."
   },
   {
     "id": 79,
@@ -2329,8 +2329,8 @@
     "categories": [],
     "wiki": "Rendang",
     "halal": "unverified",
-    "description_ms": "Slow-ayam reneh dalam panggang kering kelapa dan spice paste sehingga dry dan dikaramel.",
-    "description_zh": "Slow-焖鸡于烘烤椰子和spice paste直至dry和焦糖化."
+    "description_ms": "Ayam direneh perlahan dengan kelapa sangai dan pes rempah sehingga kering dan berkaramel.",
+    "description_zh": "鸡肉以烤椰子和香料酱慢焖，直至干香焦糖化."
   },
   {
     "id": 80,
@@ -2357,8 +2357,8 @@
     "categories": [],
     "wiki": "Mee goreng",
     "halal": "unverified",
-    "description_ms": "Indian-Muslim gaya fried mee dengan kentang, tauhu, dan satu manis pedas sos.",
-    "description_zh": "Indian-Muslim风味fried面，搭配土豆、豆腐和一甜辣酱汁."
+    "description_ms": "Mi goreng gaya India-Muslim bersama kentang, tauhu, dan sos manis-pedas.",
+    "description_zh": "印度穆斯林风味炒面，搭配土豆、豆腐和甜辣酱."
   },
   {
     "id": 81,
@@ -2385,8 +2385,8 @@
     ],
     "wiki": "Cendol",
     "halal": "halal",
-    "description_ms": "Berais santan pencuci mulut dengan pandan jelly mee dan gula melaka sirap.",
-    "description_zh": "冰椰浆甜点，搭配pandan jelly面和马六甲椰糖糖浆."
+    "description_ms": "Pencuci mulut santan sejuk dengan mi agar-agar pandan dan sirap gula melaka.",
+    "description_zh": "冰椰浆甜点，搭配斑斓冻粉和马六甲椰糖糖浆."
   },
   {
     "id": 82,
@@ -2413,8 +2413,8 @@
     ],
     "wiki": "Asam laksa",
     "halal": "unverified",
-    "description_ms": "Penang asam jawa-ikan sup mee dengan pudina, pineapple, dan udang paste.",
-    "description_zh": "Penang酸角-鱼汤面，搭配薄荷、pineapple和大虾paste."
+    "description_ms": "Sup mee asam-ikan Pulau Pinang bersama pudina, nanas, dan pes udang.",
+    "description_zh": "槟城酸角鱼汤粉，搭配薄荷、菠萝和虾酱."
   },
   {
     "id": 83,
@@ -2442,8 +2442,8 @@
     ],
     "wiki": "Kuih",
     "halal": "halal",
-    "description_ms": "Colorful suapan-sized nyonya kuih: onde-onde, kuih lapis, dan pulut tart.",
-    "description_zh": "Colorful一口-sized nyonya糕点:椰糖麻糬、糕点lapis和pulut挞."
+    "description_ms": "Kuih nyonya pelbagai warna bersaiz suapan: onde-onde, kuih lapis, dan pulut tart.",
+    "description_zh": "色彩缤纷的一口娘惹糕：椰糖麻糬、九层糕和糯米挞."
   },
   {
     "id": 84,
@@ -2469,8 +2469,8 @@
     "categories": [],
     "wiki": "Sweet and sour pork",
     "halal": "non-halal",
-    "description_ms": "Disalut rangup daging babi dicolok dalam glossy pineapple manis masam sos.",
-    "description_zh": "酥脆裹浆猪肉拌入glossy pineapple糖醋酱汁."
+    "description_ms": "Daging babi bersalut rangup digaul dalam sos manis-asam nanas berkilat.",
+    "description_zh": "酥脆裹浆猪肉拌入亮泽菠萝糖醋汁."
   },
   {
     "id": 85,
@@ -2496,8 +2496,8 @@
     "categories": [],
     "wiki": "Kung Pao chicken",
     "halal": "unverified",
-    "description_ms": "Diced ayam digoreng sekejap dengan dried cili, kacang tanah, dan daun bawang.",
-    "description_zh": "Diced鸡肉快炒，搭配dried辣椒、花生和葱花."
+    "description_ms": "Ayam cincang digoreng kilas dengan cili kering, kacang tanah, dan daun bawang.",
+    "description_zh": "鸡丁快炒，搭配干辣椒、花生和葱花."
   },
   {
     "id": 86,
@@ -2520,8 +2520,8 @@
     "categories": [],
     "wiki": "Peking duck",
     "halal": "unverified",
-    "description_ms": "Lacquered roast itik carved tableside dengan pankek, daun bawang, dan hoisin.",
-    "description_zh": "Lacquered roast鸭肉carved tableside，搭配松饼、葱和海鲜酱."
+    "description_ms": "Itik bakar berkilat dihiris di meja bersama pankek, daun bawang, dan hoisin.",
+    "description_zh": "烤鸭皮亮如漆，桌边片鸭，搭配薄饼、葱和甜面酱."
   },
   {
     "id": 87,
@@ -2550,8 +2550,8 @@
     ],
     "wiki": "Mapo tofu",
     "halal": "halal",
-    "description_ms": "Tauhu sutera dalam berapi Sichuan bean sos dengan numbing biji lada.",
-    "description_zh": "嫩豆腐于火辣Sichuan bean酱汁，搭配numbing胡椒粒."
+    "description_ms": "Tauhu sutera dalam sos kacang Sichuan berapi bersama lada pengat.",
+    "description_zh": "嫩豆腐浸火辣川味豆瓣酱，搭配麻香花椒."
   },
   {
     "id": 88,
@@ -2576,7 +2576,7 @@
     "categories": [],
     "wiki": "Cha siu bao",
     "halal": "non-halal",
-    "description_ms": "Gebu d kukus roti bulat berinti melekit disalut sos bakar daging babi.",
+    "description_ms": "Pau kukus gebu berinti daging babi bersalut sos BBQ manis.",
     "description_zh": "松软蒸包子内馅为黏糯烧烤酱汁猪肉."
   },
   {
@@ -2605,7 +2605,7 @@
     ],
     "wiki": "Wonton noodles",
     "halal": "non-halal",
-    "description_ms": "Anjal mee telur dengan gemuk lagi udang-babi wonton dalam jernih sup pekat.",
+    "description_ms": "Mi telur anjal bersama wonton udang-babi yang gemuk dalam kuah jernih.",
     "description_zh": "弹牙鸡蛋面，搭配饱满虾猪云吞于清澈上汤."
   },
   {
@@ -2636,7 +2636,7 @@
     ],
     "wiki": "Fried rice",
     "halal": "halal",
-    "description_ms": "Dicolok dalam kuali nasi dengan gebu telur kocok, daun bawang, dan bijan.",
+    "description_ms": "Nasi digoreng kuali bersama telur kocok gebu, daun bawang, dan bijan.",
     "description_zh": "锅拌米饭，搭配松软炒蛋、葱花和芝麻."
   },
   {
@@ -2663,8 +2663,8 @@
     ],
     "wiki": "Salt and pepper squid",
     "halal": "unverified",
-    "description_ms": "Rangup-fried sotong bertabur dalam wok-panggang kering salt, lada, dan bawang putih.",
-    "description_zh": "爽脆-fried鱿鱼撒上于wok-烘烤salt、胡椒和蒜."
+    "description_ms": "Sotong goreng rangup bersalut garam, lada, dan bawang putih sangai wok.",
+    "description_zh": "爽脆炸鱿鱼，撒上锅炒的盐、胡椒和蒜."
   },
   {
     "id": 92,
@@ -2691,8 +2691,8 @@
     ],
     "wiki": "Hot pot",
     "halal": "unverified",
-    "description_ms": "Mendidih communal hidangan stim dengan thin-sliced meats, makanan laut, dan hijau-hijauan.",
-    "description_zh": "咕嘟冒泡communal火锅，搭配thin-sliced meats、海鲜和青菜."
+    "description_ms": "Kuah panas berkongsi yang mendidih bersama hirisan daging nipis, makanan laut, dan sayuran.",
+    "description_zh": "咕嘟冒泡的围炉火锅，搭配薄切肉片、海鲜和青菜."
   },
   {
     "id": 93,
@@ -2714,8 +2714,8 @@
     "categories": [],
     "wiki": "Siu yuk",
     "halal": "non-halal",
-    "description_ms": "Crackling-skinned roast perut babi dengan berjus layers bagi daging dan fat.",
-    "description_zh": "Crackling-skinned roast五花肉，搭配多汁layers的肉和fat."
+    "description_ms": "Perut babi bakar berkulit rangup dengan lapisan daging dan lemak berjus.",
+    "description_zh": "脆皮烧肉，肥瘦层次多汁."
   },
   {
     "id": 94,
@@ -2740,7 +2740,7 @@
     "categories": [],
     "wiki": "Tonkatsu",
     "halal": "non-halal",
-    "description_ms": "Bersalut panko ketul babi disisir kobis dan segar masam sos tonkatsu.",
+    "description_ms": "Ketul daging bersalut panko dengan kobis disisir dan sos tonkatsu masam.",
     "description_zh": "香脆面包糠猪排切丝卷心菜和酸甜猪排酱."
   },
   {
@@ -2767,8 +2767,8 @@
     "categories": [],
     "wiki": "Okonomiyaki",
     "halal": "non-halal",
-    "description_ms": "Menggesel panas Osaka pankek berlapis dengan kobis, daging babi, dan menari kepingan bonito.",
-    "description_zh": "滋滋作响的Osaka煎饼层叠卷心菜、猪肉和飞舞的木鱼花."
+    "description_ms": "Okonomiyaki Osaka yang berasap berlapis kobis, daging babi, dan serpihan bonito.",
+    "description_zh": "滋滋作响的大阪烧，层层卷心菜、猪肉和舞动木鱼花."
   },
   {
     "id": 96,
@@ -2793,8 +2793,8 @@
     "categories": [],
     "wiki": "Gyoza",
     "halal": "non-halal",
-    "description_ms": "Digoreng atas kuali pauk-pauk dengan rangup lattice skirts dan berjus daging babi filling.",
-    "description_zh": "香煎饺子，搭配酥脆lattice skirts和多汁猪肉filling."
+    "description_ms": "Gyoza goreng atas kuali dengan tepi renda rangup dan inti babi berjus.",
+    "description_zh": "香煎饺子，边酥脆、馅多汁."
   },
   {
     "id": 97,
@@ -2820,8 +2820,8 @@
     ],
     "wiki": "Yakiniku",
     "halal": "unverified",
-    "description_ms": "Grill-your-own daging lembu suapan dengan tare dipping sos, nasi, dan kimchi.",
-    "description_zh": "Grill-your-own牛肉小食，搭配tare dipping酱汁、米饭和泡菜."
+    "description_ms": "Hidangan daging lembu dibakar sendiri bersama sos celup tare, nasi, dan kimchi.",
+    "description_zh": "自助烤牛肉小食，搭配烧肉酱蘸酱、米饭和泡菜."
   },
   {
     "id": 98,
@@ -2848,8 +2848,8 @@
     ],
     "wiki": "Tempura",
     "halal": "unverified",
-    "description_ms": "Feather-ringan disalut adunan goreng udang dan sayuran piled high dengan tentsuyu.",
-    "description_zh": "Feather-清淡裹面糊虾和蔬菜piled high，搭配tentsuyu."
+    "description_ms": "Udang dan sayuran beradunan halus ditindih tinggi bersama kuah tentsuyu.",
+    "description_zh": "薄如蝉翼的裹面糊虾和蔬菜，堆得高高的，搭配天妇罗汁."
   },
   {
     "id": 99,
@@ -2873,7 +2873,7 @@
     "categories": [],
     "wiki": "Oyakodon",
     "halal": "unverified",
-    "description_ms": "Ayam dan telur direneh perlahan dalam dashi-soya sup pekat atas d kukus nasi.",
+    "description_ms": "Ayam dan telur direneh dalam kuah dashi-kicap di atas nasi kukus.",
     "description_zh": "鸡肉和鸡蛋慢炖于出汁-酱油上汤置于蒸米饭."
   },
   {
@@ -2902,8 +2902,8 @@
     ],
     "wiki": "Parfait",
     "halal": "halal",
-    "description_ms": "Berlapis matcha lembut serve, kacang merah, mochi, dan kriuk pearls.",
-    "description_zh": "层层叠加抹茶软冰淇淋、红豆、麻糬和脆响pearls."
+    "description_ms": "Aiskrim lembut matcha berlapis bersama kacang merah, mochi, dan mutiara rangup.",
+    "description_zh": "层层叠叠：抹茶软冰淇淋、红豆、麻糬和脆珠."
   },
   {
     "id": 101,
@@ -2931,7 +2931,7 @@
     ],
     "wiki": "Korean fried chicken",
     "halal": "unverified",
-    "description_ms": "Digoreng dua kali rangup ayam disalut glasir dalam gochujang atau soya bawang putih.",
+    "description_ms": "Ayam goreng dua kali berkerak bersalut gochujang atau kicap bawang putih.",
     "description_zh": "二次炸制酥脆鸡肉裹釉于辣椒酱或酱油蒜."
   },
   {
@@ -2960,7 +2960,7 @@
     ],
     "wiki": "Bulgogi",
     "halal": "unverified",
-    "description_ms": "Dikaramel soya-diperap daging lembu dibakar dengan bawang besar dan bijan.",
+    "description_ms": "Daging lembu berperap kicap berkaramel dibakar bersama bawang besar dan bijan.",
     "description_zh": "焦糖化酱油-腌制牛肉烤，搭配洋葱和芝麻."
   },
   {
@@ -2990,8 +2990,8 @@
     ],
     "wiki": "Tteokbokki",
     "halal": "halal",
-    "description_ms": "Sangat kenyal nasi cylinders direneh perlahan dalam berapi-manis gochujang sos.",
-    "description_zh": "有嚼劲米饭cylinders慢炖于火辣-甜辣椒酱酱汁."
+    "description_ms": "Sil nasi kenyal direneh dalam sos gochujang pedas-manis.",
+    "description_zh": "有嚼劲的年糕条，慢炖于甜辣韩式辣酱."
   },
   {
     "id": 104,
@@ -3021,8 +3021,8 @@
     ],
     "wiki": "Kimchi-buchimgae",
     "halal": "halal",
-    "description_ms": "Rangup-edged daun bawang pankek bertabur dengan masam kimchi.",
-    "description_zh": "爽脆-edged葱煎饼点缀酸泡菜."
+    "description_ms": "Pankek daun bawang bertepi rangup dengan inti kimchi masam.",
+    "description_zh": "边脆香葱煎饼，点缀酸泡菜."
   },
   {
     "id": 105,
@@ -3051,8 +3051,8 @@
     ],
     "wiki": "Japchae",
     "halal": "halal",
-    "description_ms": "Tang hoon dicolok dengan minyak bijan, spinach, dan sayuran.",
-    "description_zh": "冬粉拌，搭配香油、spinach和蔬菜."
+    "description_ms": "Tang hoon digaul bersama minyak bijan, bayam, dan sayuran.",
+    "description_zh": "冬粉拌香油，搭配菠菜和蔬菜."
   },
   {
     "id": 106,
@@ -3075,8 +3075,8 @@
     ],
     "wiki": "Samgyeopsal",
     "halal": "non-halal",
-    "description_ms": "Pekat perut babi dibakar tableside dengan ssamjang dan gulungan selada.",
-    "description_zh": "浓稠五花肉烤tableside，搭配包饭酱和生菜包."
+    "description_ms": "Perut babi tebal dibakar di meja bersama ssamjang dan pembalut salad.",
+    "description_zh": "厚切五花肉桌边烤制，搭配包饭酱和生菜包."
   },
   {
     "id": 107,
@@ -3104,8 +3104,8 @@
     ],
     "wiki": "Pajeon",
     "halal": "unverified",
-    "description_ms": "Gurih daun bawang pankek packed dengan sotong dan udang.",
-    "description_zh": "咸香葱煎饼packed，搭配鱿鱼和虾."
+    "description_ms": "Pankek daun bawang gurih berisi sotong dan udang.",
+    "description_zh": "咸香葱煎饼，塞满鱿鱼和虾."
   },
   {
     "id": 108,
@@ -3128,8 +3128,8 @@
     "categories": [],
     "wiki": "Doenjang-guk",
     "halal": "unverified",
-    "description_ms": "Muat hati pes kacang soya rebusan dengan tauhu, zucchini, dan cendawan.",
-    "description_zh": "暖心实在黄豆酱炖菜，搭配豆腐、zucchini和蘑菇."
+    "description_ms": "Rebusan pes kacang soya yang mengenyangkan bersama tauhu, zukini, dan cendawan.",
+    "description_zh": "暖心实在的黄豆酱炖菜，搭配西葫芦和蘑菇."
   },
   {
     "id": 109,
@@ -3156,8 +3156,8 @@
     ],
     "wiki": "Hotteok",
     "halal": "halal",
-    "description_ms": "Kayu manis-gula filled dipanggang atas kuali pankek, rangup outside dan cecair inside.",
-    "description_zh": "肉桂-糖filled煎烤松饼、酥脆outside和熔心inside."
+    "description_ms": "Pankek panggang berinti gula kayu manis — rangup di luar, cair di dalam.",
+    "description_zh": "肉桂糖馅煎烤松饼，外脆内流心."
   },
   {
     "id": 110,
@@ -3184,8 +3184,8 @@
     "categories": [],
     "wiki": "Green curry",
     "halal": "unverified",
-    "description_ms": "Kelapa kari hijau dengan Thai terung, bamboo, dan manis basil.",
-    "description_zh": "椰子青咖喱，搭配Thai茄子、bamboo和甜罗勒."
+    "description_ms": "Kari hijau santan bersama terung Thai, rebung, dan daun selasih manis.",
+    "description_zh": "椰浆青咖喱，搭配泰式茄子、竹笋和甜罗勒."
   },
   {
     "id": 111,
@@ -3217,7 +3217,7 @@
     ],
     "wiki": "Som tam",
     "halal": "halal",
-    "description_ms": "Ditumbuk betik hijau salad dengan limau, cili, dan kacang tanah.",
+    "description_ms": "Salad betik muda ditumbuk bersama limau, cili, dan kacang tanah.",
     "description_zh": "捣制青木瓜沙拉，搭配青柠、辣椒和花生."
   },
   {
@@ -3245,7 +3245,7 @@
     "categories": [],
     "wiki": "Massaman curry",
     "halal": "unverified",
-    "description_ms": "Sederhana pedas kaya kari dengan daging reneh, kentang, dan panggang kacang tanah.",
+    "description_ms": "Kari pekat tidak pedas bersama daging lembu reneh, kentang, dan kacang tanah disangai.",
     "description_zh": "温和浓郁咖喱，搭配焖牛肉、土豆和烤花生."
   },
   {
@@ -3272,8 +3272,8 @@
     "categories": [],
     "wiki": "Pad see ew",
     "halal": "unverified",
-    "description_ms": "Wide kuetiau beras dark-fried dengan Chinese broccoli dan telur.",
-    "description_zh": "Wide河粉dark-fried，搭配Chinese broccoli和鸡蛋."
+    "description_ms": "Kuetiau lebar digoreng gelap bersama kailan dan telur.",
+    "description_zh": "宽河粉深色干炒，搭配芥蓝和鸡蛋."
   },
   {
     "id": 114,
@@ -3300,8 +3300,8 @@
     "categories": [],
     "wiki": "Khao soi",
     "halal": "unverified",
-    "description_ms": "Northern Thai kari sup mee ditaburi dengan rangup mee.",
-    "description_zh": "Northern Thai咖喱汤面配上酥脆面."
+    "description_ms": "Sup mi kari Thai utara ditabur mi rangup.",
+    "description_zh": "泰北咖喱汤面，顶上酥脆炸面."
   },
   {
     "id": 115,
@@ -3329,8 +3329,8 @@
     ],
     "wiki": "Mango sticky rice",
     "halal": "halal",
-    "description_ms": "Hangat kelapa nasi pulut dengan matang mangga hirisan dan rangup mung beans.",
-    "description_zh": "温热椰子糯米，搭配成熟芒果片和酥脆mung beans."
+    "description_ms": "Pulut santan hangat bersama hirisan mangga masak dan kacang hijau rangup.",
+    "description_zh": "温热椰浆糯米，搭配熟芒果片和脆绿豆."
   },
   {
     "id": 116,
@@ -3356,8 +3356,8 @@
     "categories": [],
     "wiki": "Pad kaphrao",
     "halal": "unverified",
-    "description_ms": "Digoreng dalam kuali dicincang halus ayam dengan cili, bawang putih, dan holy basil atas nasi.",
-    "description_zh": "锅炒碎鸡肉，搭配辣椒、蒜和holy罗勒置于米饭."
+    "description_ms": "Ayam cincang digoreng kuali bersama cili, bawang putih, dan daun selasih suci di atas nasi.",
+    "description_zh": "锅炒碎鸡肉，搭配辣椒、蒜和圣罗勒，铺在米饭上."
   },
   {
     "id": 117,
@@ -3382,7 +3382,7 @@
     "categories": [],
     "wiki": "Nam phrik phao",
     "halal": "non-halal",
-    "description_ms": "Rangup perut babi dicolok dalam dikaramel nam prik pao jem cili.",
+    "description_ms": "Perut babi rangup digaul dalam jem cili nam prik pao berkaramel.",
     "description_zh": "酥脆五花肉拌入焦糖化泰式辣酱辣椒酱."
   },
   {
@@ -3412,8 +3412,8 @@
     ],
     "wiki": "Satay",
     "halal": "unverified",
-    "description_ms": "Manis-soya diperap ayam tusukan dengan sos kacang dan lontong.",
-    "description_zh": "甜-酱油腌制鸡肉串，搭配花生酱和lontong."
+    "description_ms": "Sate ayam berperap kicap manis bersama sos kacang dan lontong.",
+    "description_zh": "甜酱油腌鸡肉串，搭配花生酱和米糕."
   },
   {
     "id": 119,
@@ -3438,8 +3438,8 @@
     "categories": [],
     "wiki": "Ayam penyet",
     "halal": "unverified",
-    "description_ms": "Smashed ayam goreng dengan berapi sambal, tauhu, dan tempe.",
-    "description_zh": "Smashed炸鸡，搭配火辣参巴、豆腐和天贝."
+    "description_ms": "Ayam penyet goreng dengan sambal berapi, tauhu, dan tempe.",
+    "description_zh": "拍松炸鸡，搭配火辣参巴、豆腐和天贝."
   },
   {
     "id": 120,
@@ -3463,8 +3463,8 @@
     "categories": [],
     "wiki": "Rendang",
     "halal": "unverified",
-    "description_ms": "Dimasak perlahan daging lembu dalam kelapa dan spice paste, dry dan sangat dikaramel.",
-    "description_zh": "慢煮牛肉于椰子和spice paste、dry和格外焦糖化."
+    "description_ms": "Daging lembu dimasak perlahan dengan kelapa dan pes rempah, kering dan berkaramel pekat.",
+    "description_zh": "牛肉以椰子和香料酱慢煮，干香且焦糖味十足."
   },
   {
     "id": 121,
@@ -3489,8 +3489,8 @@
     "categories": [],
     "wiki": "Sate Padang",
     "halal": "unverified",
-    "description_ms": "Daging lembu tusukan drenched dalam pekat kuning kunyit-kacang tanah kuah.",
-    "description_zh": "牛肉串drenched于浓稠金黄姜黄-花生肉汁."
+    "description_ms": "Sate daging lembu dilumuri kuah kunyit-kacang kuning yang pekat.",
+    "description_zh": "牛肉串淋浓稠金黄的姜黄花生肉汁."
   },
   {
     "id": 122,
@@ -3515,8 +3515,8 @@
     "categories": [],
     "wiki": "Bakso",
     "halal": "unverified",
-    "description_ms": "Street-cart bebola daging sup mee dengan sambal dan fried bawang merah.",
-    "description_zh": "Street-cart肉丸汤面，搭配参巴和fried红葱头."
+    "description_ms": "Sup mi bebola daging gaya gerai jalanan bersama sambal dan bawang merah goreng.",
+    "description_zh": "街边肉丸汤面，搭配参巴和炸红葱头."
   },
   {
     "id": 123,
@@ -3544,7 +3544,7 @@
     ],
     "wiki": "Martabak",
     "halal": "halal",
-    "description_ms": "Pekat gebu berinti manis pankek dengan coklat, keju, dan kacang tanah.",
+    "description_ms": "Apam balik tebal gebu berinti coklat, keju, dan kacang tanah.",
     "description_zh": "浓稠松软酿甜煎饼，搭配巧克力、芝士和花生."
   },
   {
@@ -3575,7 +3575,7 @@
     ],
     "wiki": "Sayur lodeh",
     "halal": "halal",
-    "description_ms": "Sayuran direneh perlahan dalam beraroma kelapa kunyit sup pekat.",
+    "description_ms": "Sayuran direneh dalam kuah kunyit santan yang wangi.",
     "description_zh": "蔬菜慢炖于香气扑鼻椰子姜黄上汤."
   },
   {
@@ -3599,8 +3599,8 @@
     "categories": [],
     "wiki": "Sop buntut",
     "halal": "unverified",
-    "description_ms": "Jernih oxtail sup dengan nutmeg sup pekat, fried bawang merah, dan sambal.",
-    "description_zh": "清澈oxtail汤，搭配nutmeg上汤、fried红葱头和参巴."
+    "description_ms": "Sup ekor lembu jernih dengan kuah pala, bawang merah goreng, dan sambal.",
+    "description_zh": "清澈牛尾汤，搭配肉豆蔻上汤、炸红葱头和参巴."
   },
   {
     "id": 126,
@@ -3627,8 +3627,8 @@
     "categories": [],
     "wiki": "Pecel",
     "halal": "unverified",
-    "description_ms": "Digoreng rangup catfish dengan kacang tanah sambal dan segar timun.",
-    "description_zh": "香酥catfish，搭配花生参巴和新鲜黄瓜."
+    "description_ms": "Ikan keli goreng rangup bersama sambal kacang dan timun segar.",
+    "description_zh": "香酥炸鲶鱼，搭配花生参巴和新鲜黄瓜."
   },
   {
     "id": 127,
@@ -3656,8 +3656,8 @@
     ],
     "wiki": "Chilli crab",
     "halal": "unverified",
-    "description_ms": "Iconic mud ketam dalam glossy tomato-cili kuah dengan fried mantou.",
-    "description_zh": "Iconic mud蟹于glossy番茄-辣椒肉汁，搭配fried mantou."
+    "description_ms": "Ketam lumpur ikonik dalam kuah tomato-cili berkilat bersama mantou goreng.",
+    "description_zh": "标志性泥蟹浸亮泽番茄辣椒肉汁，搭配炸馒头."
   },
   {
     "id": 128,
@@ -3686,8 +3686,8 @@
     ],
     "wiki": "Laksa",
     "halal": "unverified",
-    "description_ms": "Short-cut mee laksa chopped fine, drowned dalam kelapa udang kuah.",
-    "description_zh": "Short-cut面叻沙chopped fine、drowned于椰子大虾肉汁."
+    "description_ms": "Laksa mi pendek dihiris halus, dilimpahi kuah santan udang.",
+    "description_zh": "细段短面叻沙，浸于浓郁椰香虾肉汁."
   },
   {
     "id": 129,
@@ -3712,8 +3712,8 @@
     "categories": [],
     "wiki": "Bak kut teh",
     "halal": "non-halal",
-    "description_ms": "Berlada daging babi rib teh sup direneh perlahan fatau hours dengan bawang putih.",
-    "description_zh": "胡椒味猪肉rib茶汤慢炖f或hours，搭配蒜."
+    "description_ms": "Sup bak kut teh berlada direneh berjam-jam bersama bawang putih.",
+    "description_zh": "胡椒猪肉骨茶汤，慢炖数小时，搭配大蒜."
   },
   {
     "id": 130,
@@ -3741,8 +3741,8 @@
     ],
     "wiki": "Roti prata",
     "halal": "halal",
-    "description_ms": "Gebu flipped roti leper dengan kari kuah atau gula fatau pencuci mulut.",
-    "description_zh": "松软flipped烤饼，搭配咖喱肉汁或糖f或甜点."
+    "description_ms": "Roti canai lembut yang dibalikkan, bersama kuah kari atau gula.",
+    "description_zh": "松软翻面煎饼，搭配咖喱肉汁或糖作甜点."
   },
   {
     "id": 131,
@@ -3771,7 +3771,7 @@
     ],
     "wiki": "Hokkien mee",
     "halal": "unverified",
-    "description_ms": "Gerai klasik bagi kuning dan kuetiau beras dalam pekat rasa udang sup pekat.",
+    "description_ms": "Klasik gerai tepi jalan: mi kuning dan kuetiau dalam kuah udang pekat.",
     "description_zh": "小贩经典的金黄和河粉于浓郁大虾上汤."
   },
   {
@@ -3799,8 +3799,8 @@
     ],
     "wiki": "Curry puff",
     "halal": "unverified",
-    "description_ms": "Berlapis rangup spiral pastri pocket bagi curried kentang dan ayam.",
-    "description_zh": "酥脆spiral酥皮pocket的curried土豆和鸡肉."
+    "description_ms": "Pastri spiral rangup berinti kentang berempah dan ayam.",
+    "description_zh": "酥脆螺旋酥皮小袋，裹咖喱土豆和鸡肉."
   },
   {
     "id": 133,
@@ -3829,8 +3829,8 @@
     ],
     "wiki": "Kaya toast",
     "halal": "halal",
-    "description_ms": "Charcoal-dibakar roti bakar dengan kelapa-telur kaya jem dan lembut-direbus telur.",
-    "description_zh": "Charcoal-烤吐司，搭配椰子-鸡蛋kaya果酱和软-煮鸡蛋."
+    "description_ms": "Roti bakar panggang arang bersama jem kaya kelapa-telur dan telur separuh masak.",
+    "description_zh": "炭烤吐司，搭配椰香蛋kaya果酱和溏心蛋."
   },
   {
     "id": 134,
@@ -3855,8 +3855,8 @@
     "categories": [],
     "wiki": "Wonton noodles",
     "halal": "non-halal",
-    "description_ms": "Anjal mee dengan honeyed char siu dan pauk-pauk dalam dark sos.",
-    "description_zh": "弹牙面，搭配honeyed叉烧和饺子于dark酱汁."
+    "description_ms": "Mi anjal bersama char siew berinti madu dan pauk dalam sos gelap.",
+    "description_zh": "弹牙面条，搭配蜜汁叉烧和饺子，浸深色酱汁."
   },
   {
     "id": 135,
@@ -3883,8 +3883,8 @@
     ],
     "wiki": "Ais kacang",
     "halal": "halal",
-    "description_ms": "Rainbow mountain bagi ais dikikis dengan syrups, jagung, dan attap chee.",
-    "description_zh": "Rainbow mountain的刨冰，搭配syrups、玉米和attap chee."
+    "description_ms": "Gunung ais kapis pelangi bersama sirap, jagung, dan attap chee.",
+    "description_zh": "彩虹刨冰山，搭配糖浆、玉米和亚答籽."
   },
   {
     "id": 136,
@@ -3913,8 +3913,8 @@
     ],
     "wiki": "Sambal",
     "halal": "unverified",
-    "description_ms": "Dibakar stingray slathered dalam sambal dengan calamansi kick.",
-    "description_zh": "烤stingray slathered于参巴，搭配calamansi kick."
+    "description_ms": "Ikan yu bakar dilumuri sambal dengan sentuhan calamansi.",
+    "description_zh": "烤魔鬼鱼厚涂参巴，搭配卡曼橘提味."
   },
   {
     "id": 137,
@@ -3941,8 +3941,8 @@
     "wiki": "Nasi goreng",
     "price": 7,
     "halal": "unverified",
-    "description_ms": "Village-gaya nasi goreng dengan kangkung, ikan bilis, dan cili sambal.",
-    "description_zh": "Village-风味炒饭，搭配空心菜、凤尾鱼和辣椒参巴."
+    "description_ms": "Nasi goreng kampung bersama kangkung, ikan bilis, dan sambal cili.",
+    "description_zh": "乡村风味炒饭，搭配空心菜、江鱼仔和辣椒参巴."
   },
   {
     "id": 138,
@@ -3969,8 +3969,8 @@
     "wiki": "Mee rebus",
     "price": 7,
     "halal": "unverified",
-    "description_ms": "Mee kuning dalam pekat manis-kentang kuah dengan telur dan fried bawang merah.",
-    "description_zh": "黄面于浓稠甜-土豆肉汁，搭配鸡蛋和fried红葱头."
+    "description_ms": "Mi kuning dalam kuah kentang manis pekat bersama telur dan bawang merah goreng.",
+    "description_zh": "黄面浸浓稠甜番薯肉汁，搭配鸡蛋和炸红葱头."
   },
   {
     "id": 139,
@@ -3995,8 +3995,8 @@
     "wiki": "Nasi kerabu",
     "price": 10,
     "halal": "unverified",
-    "description_ms": "Kelantanese blue-glutinous nasi dengan herbal salad, budu, dan ayam goreng.",
-    "description_zh": "Kelantanese blue-glutinous米饭，搭配herbal沙拉、budu和炸鸡."
+    "description_ms": "Nasi pulut biru Kelantan bersama ulam, budu, dan ayam goreng.",
+    "description_zh": "吉兰丹蓝糯米饭，搭配香草沙拉、发酵鱼酱和炸鸡."
   },
   {
     "id": 140,
@@ -4021,8 +4021,8 @@
     "wiki": "Ayam percik",
     "price": 9,
     "halal": "unverified",
-    "description_ms": "Ayam bakar basted dalam kelapa-cili percik sos.",
-    "description_zh": "烤鸡basted于椰子-辣椒percik酱汁."
+    "description_ms": "Ayam bakar bersalut sos percik kelapa-cili.",
+    "description_zh": "烤鸡刷椰香辣椒percik酱汁."
   },
   {
     "id": 141,
@@ -4048,7 +4048,7 @@
     "wiki": "Murtabak",
     "price": 8,
     "halal": "unverified",
-    "description_ms": "Berinti digoreng atas kuali pankek dengan dicincang halus daging, bawang besar, dan telur.",
+    "description_ms": "Apam goreng berinti daging cincang, bawang besar, dan telur.",
     "description_zh": "酿香煎煎饼，搭配碎肉、洋葱和鸡蛋."
   },
   {
@@ -4079,8 +4079,8 @@
     "wiki": "Rojak",
     "price": 6,
     "halal": "halal",
-    "description_ms": "Fruits dan sayuran dicolok dalam melekit udang-paste dressing dengan kacang tanah.",
-    "description_zh": "Fruits和蔬菜拌入黏糯大虾-paste酱料，搭配花生."
+    "description_ms": "Buah-buahan dan sayuran digaul dalam sos pes udang pekat bersama kacang tanah.",
+    "description_zh": "水果和蔬菜拌入黏糯虾酱调料，撒花生."
   },
   {
     "id": 143,
@@ -4104,8 +4104,8 @@
     "wiki": "Nasi Kandar",
     "price": 12,
     "halal": "unverified",
-    "description_ms": "Nasi piled dengan curries dan sisi dishes, flooded dalam campuran kuah banjir.",
-    "description_zh": "米饭piled，搭配curries和侧dishes、flooded于混合kuah banjir."
+    "description_ms": "Nasi ditindih dengan pelbagai kari dan lauk-pauk, dilimpahi kuah banjir.",
+    "description_zh": "米饭铺满各式咖喱和配菜，淋混合咖喱汁（banjir）."
   },
   {
     "id": 144,
@@ -4134,8 +4134,8 @@
     "wiki": "Kuih lapis",
     "price": 3,
     "halal": "halal",
-    "description_ms": "D kukus rainbow layer kek, lembut dan coconutty.",
-    "description_zh": "蒸rainbow layer蛋糕、软和coconutty."
+    "description_ms": "Kek lapis kukus pelangi, lembut dan beraroma kelapa.",
+    "description_zh": "蒸彩虹层糕，松软椰香."
   },
   {
     "id": 145,
@@ -4165,8 +4165,8 @@
     "wiki": "Teh tarik",
     "price": 3,
     "halal": "halal",
-    "description_ms": "\"Pulled\" frothy teh susu, national drink bagi Malaysia.",
-    "description_zh": "\"Pulled\" frothy奶茶、national drink的Malaysia."
+    "description_ms": "Teh susu berbuih yang \"ditarik\" — minuman kebangsaan Malaysia.",
+    "description_zh": "「拉」出绵密泡沫的奶茶，马来西亚国饮."
   },
   {
     "id": 146,
@@ -4198,8 +4198,8 @@
     "wiki": "Ais kacang",
     "price": 5,
     "halal": "halal",
-    "description_ms": "Dikikis-ice mountain dengan sirap, manis jagung, kacang merah, dan ais krim.",
-    "description_zh": "刨-ice mountain，搭配糖浆、甜玉米、红豆和冰淇淋."
+    "description_ms": "Gunung ais kapis bersama sirap, jagung manis, kacang merah, dan aiskrim.",
+    "description_zh": "刨冰山，搭配糖浆、甜玉米、红豆和冰淇淋."
   },
   {
     "id": 147,
@@ -4224,8 +4224,8 @@
     "wiki": "Chicken chop",
     "price": 14,
     "halal": "unverified",
-    "description_ms": "Colonial-era klasik: bersalut serbuk roti ayam chop dengan kuah dan peas.",
-    "description_zh": "Colonial-era经典:裹面包糠鸡肉chop，搭配肉汁和peas."
+    "description_ms": "Klasik zaman penjajahan: ayam chop bersalut serbuk roti bersama kuah dan pea.",
+    "description_zh": "殖民时代经典：裹面包糠鸡排，搭配肉汁和豌豆."
   },
   {
     "id": 148,
@@ -4254,7 +4254,7 @@
     "wiki": "Yi mein",
     "price": 9,
     "halal": "non-halal",
-    "description_ms": "Rangup mee telur dilembutkan dalam kaya babi-udang sup pekat.",
+    "description_ms": "Mi telur rangup dilembutkan dalam kuah babi-udang pekat.",
     "description_zh": "酥脆鸡蛋面软化于浓郁猪虾上汤."
   },
   {
@@ -4281,8 +4281,8 @@
     "wiki": "Silver needle noodles",
     "price": 7,
     "halal": "non-halal",
-    "description_ms": "\"Rat tail\" mee beras pendek, licin dalam kicap pekat dan babi cincang.",
-    "description_zh": "\"Rat tail\"短米粉、滑嫩于老抽和猪肉末."
+    "description_ms": "Mi beras pendek \"ekor tikus\", licin dalam kicap pekat dan daging cincang.",
+    "description_zh": "「老鼠尾」短米粉，滑嫩浸老抽和肉末."
   },
   {
     "id": 150,
@@ -4306,8 +4306,8 @@
     "wiki": "Claypot rice",
     "price": 11,
     "halal": "unverified",
-    "description_ms": "Nasi dimasak perlahan dalam claypot dengan ayam, cendawan, dan masin ikan.",
-    "description_zh": "米饭慢煮于claypot，搭配鸡肉、蘑菇和咸香鱼."
+    "description_ms": "Nasi dimasak perlahan dalam periuk tanah bersama ayam, cendawan, dan ikan masin.",
+    "description_zh": "米饭于砂锅慢煮，搭配鸡肉、蘑菇和咸鱼."
   },
   {
     "id": 151,
@@ -4333,7 +4333,7 @@
     "wiki": "Cheong fun",
     "price": 6,
     "halal": "unverified",
-    "description_ms": "Licin nasi mee gulungan dititiskan dengan manis sos dan bijan.",
+    "description_ms": "Rol kuetiau licin dititis sos manis dan bijan.",
     "description_zh": "滑嫩米饭面卷淋上甜酱汁和芝麻."
   },
   {
@@ -4361,7 +4361,7 @@
     "wiki": "Yong tau foo",
     "price": 9,
     "halal": "unverified",
-    "description_ms": "Berinti tauhu, cili, dan sayuran dalam jernih sup pekat dengan pilihan mee.",
+    "description_ms": "Tauhu berinti, cili, dan sayuran dalam sup jernih bersama mi pilihan.",
     "description_zh": "酿豆腐、辣椒和蔬菜于清澈上汤，搭配选择面."
   },
   {
@@ -4388,8 +4388,8 @@
     "wiki": "Hainanese chicken rice",
     "price": 8,
     "halal": "unverified",
-    "description_ms": "Direbus lembut ayam atas nasi dengan halia-daun bawang oil, mudah klasik.",
-    "description_zh": "水煮鸡肉置于米饭，搭配姜-葱oil、简单经典."
+    "description_ms": "Ayam rebus di atas nasi dengan minyak halia-daun bawang, klasik mudah.",
+    "description_zh": "水煮鸡肉铺米饭，淋姜葱油，简约经典."
   },
   {
     "id": 154,
@@ -4417,8 +4417,8 @@
     "wiki": "Hor fun",
     "price": 9,
     "halal": "unverified",
-    "description_ms": "Tanpa gas mee ditaburi dengan licin telur-udang kuah, wok-diasapkan underneath.",
-    "description_zh": "无气泡面配上滑嫩鸡蛋-大虾肉汁、wok-烟熏underneath."
+    "description_ms": "Kuetiau lebar bersalut kuah telur-udang licin, beraroma wok.",
+    "description_zh": "宽河粉盖滑嫩蛋虾肉汁，锅气烟熏."
   },
   {
     "id": 155,
@@ -4445,7 +4445,7 @@
     "wiki": "Hakka noodles",
     "price": 7,
     "halal": "non-halal",
-    "description_ms": "Anjal mee dicolok dalam babi cincang soya dressing dengan daun bawang.",
+    "description_ms": "Mi anjal digaul dalam sos kicap daging cincang dengan daun bawang.",
     "description_zh": "弹牙面拌入肉末酱油酱料，搭配葱."
   },
   {
@@ -4478,7 +4478,7 @@
     "wiki": "Douhua",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Hangat tauhu sutera puding dalam palma-gula halia sirap.",
+    "description_ms": "Puding tauhu sutera hangat dalam sirap gula melaka-halia.",
     "description_zh": "温热嫩豆腐布丁于棕榈-糖姜糖浆."
   },
   {
@@ -4506,7 +4506,7 @@
     "wiki": "Teriyaki",
     "price": 13,
     "halal": "unverified",
-    "description_ms": "Disalut glasir teriyaki ayam atas d kukus nasi dengan bijan.",
+    "description_ms": "Ayam teriyaki bersalut di atas nasi kukus dengan bijan.",
     "description_zh": "裹釉照烧鸡肉置于蒸米饭，搭配芝麻."
   },
   {
@@ -4537,8 +4537,8 @@
     "wiki": "Unadon",
     "price": 22,
     "halal": "unverified",
-    "description_ms": "Dibakar eel lacquered dalam manis kabayaki sos atas nasi.",
-    "description_zh": "烤eel lacquered于甜kabayaki酱汁置于米饭."
+    "description_ms": "Ikan belut bakar bersalut sos kabayaki manis di atas nasi.",
+    "description_zh": "烤鳗鱼裹甜蒲烧酱汁，铺在米饭上."
   },
   {
     "id": 159,
@@ -4565,8 +4565,8 @@
     "wiki": "Katsu curry",
     "price": 16,
     "halal": "unverified",
-    "description_ms": "Rangup cutlet atas nasi drowned dalam sederhana pedas Japanese kari roux.",
-    "description_zh": "酥脆cutlet置于米饭drowned于温和Japanese咖喱roux."
+    "description_ms": "Ketul bersalut rangup di atas nasi dilimpahi kari Jepun ringan.",
+    "description_zh": "酥脆猪排饭，浸温和日式咖喱酱."
   },
   {
     "id": 160,
@@ -4595,7 +4595,7 @@
     "wiki": "Chawanmushi",
     "price": 8,
     "halal": "unverified",
-    "description_ms": "Licin d kukus custard telur dengan ayam, udang, dan shiitake.",
+    "description_ms": "Kastard telur kukus licin bersama ayam, udang, dan cendawan shiitake.",
     "description_zh": "滑嫩蒸蛋奶冻，搭配鸡肉、虾和香菇."
   },
   {
@@ -4624,8 +4624,8 @@
     "wiki": "Yakitori",
     "price": 10,
     "halal": "unverified",
-    "description_ms": "Charcoal-ditusuk ayam disalut glasir dalam tare, rangup kulit berjus daging.",
-    "description_zh": "Charcoal-串烧鸡肉裹釉于tare、爽脆外皮多汁肉."
+    "description_ms": "Ayam dicucuk bakar arang bersalut tare, kulit rangup daging berjus.",
+    "description_zh": "炭火串烧鸡肉刷酱，皮脆肉多汁."
   },
   {
     "id": 162,
@@ -4652,7 +4652,7 @@
     "wiki": "Sukiyaki",
     "price": 25,
     "halal": "unverified",
-    "description_ms": "Direneh perlahan hidangan stim bagi hirisan lembu, tauhu, dan hijau-hijauan dalam manis soya sup pekat.",
+    "description_ms": "Hidangan stim reneh hirisan daging lembu, tauhu, dan sayuran dalam kuah kicap manis.",
     "description_zh": "慢炖火锅的牛肉片、豆腐和青菜于甜酱油上汤."
   },
   {
@@ -4678,8 +4678,8 @@
     "wiki": "Onigiri",
     "price": 5,
     "halal": "unverified",
-    "description_ms": "Triangle nasi bola wrapped dalam nori dengan satu gurih filling.",
-    "description_zh": "Triangle米饭球wrapped于海苔，搭配一咸香filling."
+    "description_ms": "Bola nasi segi tiga dibalut nori dengan inti gurih.",
+    "description_zh": "三角饭团裹海苔，内夹咸香馅料."
   },
   {
     "id": 164,
@@ -4710,8 +4710,8 @@
     "wiki": "Matcha",
     "price": 8,
     "halal": "halal",
-    "description_ms": "Krim green-teh ais krim dengan satu gentle bitter finish.",
-    "description_zh": "奶香浓郁green-茶冰淇淋，搭配一gentle bitter finish."
+    "description_ms": "Aiskrim teh hijau berkrim dengan sentuhan pahit yang halus.",
+    "description_zh": "奶香抹茶软冰淇淋，微苦回甘."
   },
   {
     "id": 165,
@@ -4738,7 +4738,7 @@
     "wiki": "Kimchi-jjigae",
     "price": 18,
     "halal": "non-halal",
-    "description_ms": "Lama diperam-kimchi rebusan dengan tauhu, daging babi, dan gochugaru sup pekat.",
+    "description_ms": "Rebusan kimchi bertahun bersama tauhu, daging babi, dan kuah gochugaru.",
     "description_zh": "陈酿-泡菜炖菜，搭配豆腐、猪肉和辣椒粉上汤."
   },
   {
@@ -4769,8 +4769,8 @@
     "wiki": "Sundubu-jjigae",
     "price": 19,
     "halal": "unverified",
-    "description_ms": "Lembut tauhu rebusan, still mendidih, dengan makanan laut dan cracked telur.",
-    "description_zh": "软豆腐炖菜、still咕嘟冒泡，搭配海鲜和cracked鸡蛋."
+    "description_ms": "Rebusan tauhu lembut yang masih mendidih bersama makanan laut dan telur.",
+    "description_zh": "嫩豆腐炖菜仍咕嘟冒泡，搭配海鲜和生鸡蛋."
   },
   {
     "id": 167,
@@ -4797,8 +4797,8 @@
     "wiki": "Gimbap",
     "price": 10,
     "halal": "unverified",
-    "description_ms": "Korean nasi gulungan dengan spinach, telur, jeruk radish, dan ketam stick.",
-    "description_zh": "Korean米饭卷，搭配spinach、鸡蛋、腌制的radish和蟹stick."
+    "description_ms": "Gimbap Korea bersama bayam, telur, lobak jeruk, dan ketam stick.",
+    "description_zh": "韩式饭卷，搭配菠菜、鸡蛋、腌萝卜和蟹柳."
   },
   {
     "id": 168,
@@ -4826,8 +4826,8 @@
     "wiki": "Dakgangjeong",
     "price": 14,
     "halal": "unverified",
-    "description_ms": "Double-ayam goreng suapan disalut glasir dalam manis pedas soya bawang putih sos.",
-    "description_zh": "Double-炸鸡小食裹釉于甜辣酱油蒜酱汁."
+    "description_ms": "Ketulan ayam goreng dua kali bersalut sos kicap bawang putih manis-pedas.",
+    "description_zh": "双重炸鸡块，裹甜辣蒜香酱."
   },
   {
     "id": 169,
@@ -4853,8 +4853,8 @@
     "wiki": "Jajangmyeon",
     "price": 15,
     "halal": "non-halal",
-    "description_ms": "Korean-Chinese mee dalam glossy black bean paste dengan daging babi.",
-    "description_zh": "Korean-Chinese面于glossy black bean paste，搭配猪肉."
+    "description_ms": "Mi Korea-Cina dalam pes kacang hitam berkilat bersama daging babi.",
+    "description_zh": "韩中炸酱面，浸亮泽黑豆酱，搭配猪肉."
   },
   {
     "id": 170,
@@ -4882,8 +4882,8 @@
     "wiki": "Galbi",
     "price": 32,
     "halal": "unverified",
-    "description_ms": "Diperap short ribs dibakar tableside, dikaramel dan berbau asap.",
-    "description_zh": "腌制short ribs烤tableside、焦糖化和烟熏味."
+    "description_ms": "Iga lembu berperap dibakar di meja, berkaramel dan beraroma asap.",
+    "description_zh": "腌制牛小排桌边烤制，焦香烟熏."
   },
   {
     "id": 171,
@@ -4913,8 +4913,8 @@
     "wiki": "Bingsu",
     "price": 16,
     "halal": "halal",
-    "description_ms": "Susu-flake ais dikikis mountain ditaburi dengan fruit dan susu pekat manis.",
-    "description_zh": "牛奶-flake刨冰mountain配上fruit和炼乳."
+    "description_ms": "Gunung ais kapis serpihan susu bertabur buah-buahan dan susu pekat.",
+    "description_zh": "牛奶刨冰山，顶置水果和炼乳."
   },
   {
     "id": 172,
@@ -4943,8 +4943,8 @@
     "wiki": "Yuja tea",
     "price": 8,
     "halal": "halal",
-    "description_ms": "Hot citron madu teh, soothing dan beraroma.",
-    "description_zh": "Hot citron蜂蜜茶、soothing和香气扑鼻."
+    "description_ms": "Teh sitron madu panas, menenangkan dan wangi.",
+    "description_zh": "热柚子蜂蜜茶，舒缓芳香."
   },
   {
     "id": 173,
@@ -4973,8 +4973,8 @@
     "wiki": "Aglio e olio",
     "price": 15,
     "halal": "halal",
-    "description_ms": "Spageti dalam bawang putih, serpihan cili, dan good minyak zaitun — five ingredients.",
-    "description_zh": "意大利面于蒜、辣椒碎和good橄榄油— five ingredients."
+    "description_ms": "Spageti dengan bawang putih, serpihan cili, dan minyak zaitun premium — hanya lima bahan.",
+    "description_zh": "意大利面拌蒜、辣椒碎和优质橄榄油 — 仅五种食材."
   },
   {
     "id": 174,
@@ -5005,8 +5005,8 @@
     "wiki": "Pizza margherita",
     "price": 16,
     "halal": "halal",
-    "description_ms": "Thin-kerak roti leper dengan tomato, mozzarella, dan basil.",
-    "description_zh": "Thin-饼皮烤饼，搭配番茄、马苏里拉和罗勒."
+    "description_ms": "Roti leper berkulit nipis bersama tomato, mozzarella, dan selasih.",
+    "description_zh": "薄脆烤饼，搭配番茄、马苏里拉和罗勒."
   },
   {
     "id": 175,
@@ -5032,8 +5032,8 @@
     "wiki": "Carbonara",
     "price": 18,
     "halal": "non-halal",
-    "description_ms": "Roman klasik: krim kuning telur, pecorino, guanciale, cracked lada.",
-    "description_zh": "Roman经典:蛋黄酱汁、佩克里诺、腌猪颊肉、cracked胡椒."
+    "description_ms": "Klasik Rom: krim kuning telur, keju pecorino, guanciale, dan lada pecah.",
+    "description_zh": "罗马经典：蛋黄酱汁、佩克里诺芝士、腌猪颊肉和现磨胡椒."
   },
   {
     "id": 176,
@@ -5058,7 +5058,7 @@
     "wiki": "Schnitzel",
     "price": 17,
     "halal": "unverified",
-    "description_ms": "Diratakan dada ayam dalam keemasan serbuk roti dengan baji lemon.",
+    "description_ms": "Dada ayam diratakan bersalut serbuk roti keemasan bersama hirisan lemon.",
     "description_zh": "拍平鸡胸肉于金黄面包糠，搭配柠檬角."
   },
   {
@@ -5089,8 +5089,8 @@
     "wiki": "Fish sandwich",
     "price": 14,
     "halal": "unverified",
-    "description_ms": "Disalut rangup ikan fillet dengan tartar sos dalam satu lembut kentang roti bulat.",
-    "description_zh": "酥脆裹浆鱼fillet，搭配tartar酱汁于一软土豆圆面包."
+    "description_ms": "Fillet ikan bersalut rangup dengan sos tartar dalam roti kentang lembut.",
+    "description_zh": "酥脆裹浆鱼柳，搭配塔塔酱，夹于松软土豆面包."
   },
   {
     "id": 178,
@@ -5120,8 +5120,8 @@
     "wiki": "Grilled cheese",
     "price": 10,
     "halal": "halal",
-    "description_ms": "Keemasan mentega-fried sandwic melimpah dengan cair keju.",
-    "description_zh": "金黄黄油-fried三明治流溢，搭配融化芝士."
+    "description_ms": "Sandwic goreng mentega keemasan yang melimpah keju cair.",
+    "description_zh": "金黄黄油煎三明治，芝士熔心流溢."
   },
   {
     "id": 179,
@@ -5142,7 +5142,7 @@
     "wiki": "Bangers and mash",
     "price": 18,
     "halal": "non-halal",
-    "description_ms": "Daging babi sosej atas krim kentang tumbuk dengan bawang besar kuah.",
+    "description_ms": "Sosej babi di atas kentang lecek berkrim dengan kuah bawang besar.",
     "description_zh": "猪肉香肠置于奶香浓郁土豆泥，搭配洋葱肉汁."
   },
   {
@@ -5174,8 +5174,8 @@
     "wiki": "French onion soup",
     "price": 14,
     "halal": "halal",
-    "description_ms": "Dikaramel-bawang besar sup pekat under satu gratinéed keju crouton lid.",
-    "description_zh": "焦糖化-洋葱上汤under一gratinéed芝士crouton lid."
+    "description_ms": "Kuah bawang besar berkaramel di bawah penutup roti keju bakar.",
+    "description_zh": "焦糖洋葱上汤，盖烤芝士面包盖."
   },
   {
     "id": 181,
@@ -5205,8 +5205,8 @@
     "wiki": "Apple pie",
     "price": 9,
     "halal": "halal",
-    "description_ms": "Berlapis rangup double-kerak pai dengan berempah kayu manis apple filling.",
-    "description_zh": "酥脆double-饼皮派，搭配香料风味肉桂apple filling."
+    "description_ms": "Pai berkulit rangup dua lapis dengan inti epel kayu manis berempah.",
+    "description_zh": "酥脆双层酥皮派，内为肉桂苹果馅."
   },
   {
     "id": 182,
@@ -5235,8 +5235,8 @@
     "wiki": "Iced tea",
     "price": 5,
     "halal": "halal",
-    "description_ms": "Baru brewed teh atas ice dengan lemon dan satu touch bagi sirap.",
-    "description_zh": "现brewed茶置于ice，搭配柠檬和一touch的糖浆."
+    "description_ms": "Teh segar diseduh di atas ais bersama lemon dan sedikit sirap.",
+    "description_zh": "现泡红茶置于冰上，搭配柠檬和少许糖浆."
   },
   {
     "id": 183,
@@ -5264,7 +5264,7 @@
     "wiki": "Tom kha gai",
     "price": 14,
     "halal": "unverified",
-    "description_ms": "Krim kelapa-lengkuas sup dengan ayam dan limau purut.",
+    "description_ms": "Sup santan-lengkuas berkrim bersama ayam dan limau purut.",
     "description_zh": "奶香浓郁椰子-南姜汤，搭配鸡肉和青柠叶."
   },
   {
@@ -5291,8 +5291,8 @@
     "wiki": "Khao pad",
     "price": 11,
     "halal": "unverified",
-    "description_ms": "Thai nasi goreng dengan basil, timun, dan limau baji.",
-    "description_zh": "Thai炒饭，搭配罗勒、黄瓜和青柠角块."
+    "description_ms": "Nasi goreng Thai bersama selasih, timun, dan hirisan limau.",
+    "description_zh": "泰式炒饭，搭配罗勒、黄瓜和青柠角."
   },
   {
     "id": 185,
@@ -5319,8 +5319,8 @@
     "wiki": "Larb",
     "price": 13,
     "halal": "unverified",
-    "description_ms": "Isan dicincang halus-daging salad dengan panggang kering nasi, limau, cili, dan pudina.",
-    "description_zh": "Isan碎-肉沙拉，搭配烘烤米饭、青柠、辣椒和薄荷."
+    "description_ms": "Salad daging cincang Isan bersama beras sangai, limau, cili, dan pudina.",
+    "description_zh": "伊善碎肉沙拉，搭配炒香米粉、青柠、辣椒和薄荷."
   },
   {
     "id": 186,
@@ -5347,8 +5347,8 @@
     "wiki": "Khao man kai",
     "price": 10,
     "halal": "unverified",
-    "description_ms": "Direbus lembut ayam dengan nasi cooked dalam ayam sup pekat dan halia sos.",
-    "description_zh": "水煮鸡肉，搭配米饭cooked于鸡肉上汤和姜酱汁."
+    "description_ms": "Ayam rebus bersama nasi dimasak dalam kuah ayam dan sos halia.",
+    "description_zh": "水煮鸡肉，米饭以鸡汤煮成，搭配姜酱汁."
   },
   {
     "id": 187,
@@ -5375,8 +5375,8 @@
     "wiki": "Moo ping",
     "price": 8,
     "halal": "non-halal",
-    "description_ms": "Dibakar kelapa-susu daging babi tusukan dengan nasi pulut dan jaew sos cecair.",
-    "description_zh": "烤椰子-牛奶猪肉串，搭配糯米和jaew蘸酱."
+    "description_ms": "Sate daging babi santan bakar bersama pulut dan sos jaew.",
+    "description_zh": "椰奶腌烤猪肉串，搭配糯米和jaew蘸酱."
   },
   {
     "id": 188,
@@ -5403,8 +5403,8 @@
     "wiki": "Thai fried rice",
     "price": 13,
     "halal": "unverified",
-    "description_ms": "Kari-scented nasi goreng dihidang dalam satu pineapple shell dengan gajus.",
-    "description_zh": "咖喱-scented炒饭佐于一pineapple shell，搭配腰果."
+    "description_ms": "Nasi goreng beraroma kari dihidang dalam tempurung nanas bersama kacang gajus.",
+    "description_zh": "咖喱香炒饭盛于菠萝壳，撒腰果."
   },
   {
     "id": 189,
@@ -5434,7 +5434,7 @@
     "wiki": "Mango sticky rice",
     "price": 9,
     "halal": "halal",
-    "description_ms": "Manis kelapa nasi pulut dengan matang mangga dan panggang bijan (pulut mangga).",
+    "description_ms": "Pulut santan manis bersama mangga masak dan bijan disangai (pulut mangga).",
     "description_zh": "甜椰子糯米，搭配成熟芒果和烤芝麻(芒果糯米饭)."
   },
   {
@@ -5464,8 +5464,8 @@
     "wiki": "Thai tea",
     "price": 6,
     "halal": "halal",
-    "description_ms": "Bold orange Thai teh ais dengan susu pekat manis atas crushed ice.",
-    "description_zh": "Bold orange Thai冰茶，搭配炼乳置于crushed ice."
+    "description_ms": "Teh ais Thai oren pekat dengan susu pekat di atas ais batu.",
+    "description_zh": "浓橙泰式冰茶，加炼乳置于碎冰上."
   },
   {
     "id": 191,
@@ -5494,8 +5494,8 @@
     "wiki": "Tandoori chicken",
     "price": 15,
     "halal": "unverified",
-    "description_ms": "Yogurt-diperap ayam panggang red dalam tandoor.",
-    "description_zh": "酸奶-腌制鸡肉烤red于坦都炉."
+    "description_ms": "Ayam diperap yogurt dibakar merah dalam relau tandoor.",
+    "description_zh": "酸奶腌鸡肉，于坦都炉烤至红香."
   },
   {
     "id": 192,
@@ -5525,8 +5525,8 @@
     "wiki": "Palak paneer",
     "price": 13,
     "halal": "halal",
-    "description_ms": "Creamed spinach kari dengan lembut paneer cubes.",
-    "description_zh": "Creamed spinach咖喱，搭配软印度奶酪cubes."
+    "description_ms": "Kari bayam berkrim dengan ketulan paneer yang lembut.",
+    "description_zh": "菠菜泥咖喱，搭配软嫩印度芝士块."
   },
   {
     "id": 193,
@@ -5550,8 +5550,8 @@
     "wiki": "Biryani",
     "price": 12,
     "halal": "unverified",
-    "description_ms": "Beraroma basmati berlapis dengan berempah ayam, gajus, dan raisins.",
-    "description_zh": "香气扑鼻basmati层叠香料风味鸡肉、腰果和raisins."
+    "description_ms": "Nasi basmati wangi berlapis ayam berempah, kacang gajus, dan kismis.",
+    "description_zh": "香气扑鼻的印度香米，层层鸡肉香料、腰果和葡萄干."
   },
   {
     "id": 194,
@@ -5581,8 +5581,8 @@
     "wiki": "Dosa (food)",
     "price": 6,
     "halal": "halal",
-    "description_ms": "Rangup difermentasi nasi-lentil krep dengan kelapa chutney dan sambar.",
-    "description_zh": "爽脆发酵米饭-lentil可丽饼，搭配椰子chutney和酸豆汤."
+    "description_ms": "Krep beras-lentil difermentasi yang rangup bersama chutney kelapa dan sambar.",
+    "description_zh": "爽脆发酵米扁豆可丽饼，搭配椰子酸辣酱和扁豆汤."
   },
   {
     "id": 195,
@@ -5613,8 +5613,8 @@
     "wiki": "Chapati",
     "price": 7,
     "halal": "halal",
-    "description_ms": "Whole-wheat roti leper dengan satu mangkuk bagi comforting kuning dhal.",
-    "description_zh": "Whole-wheat烤饼，搭配一碗的comforting金黄豆汤."
+    "description_ms": "Roti leper gandum penuh bersama semangkuk dhal kuning yang mengenyangkan.",
+    "description_zh": "全麦烤饼，搭配一碗暖心黄豆扁豆汤."
   },
   {
     "id": 196,
@@ -5641,8 +5641,8 @@
     "wiki": "Murtabak",
     "price": 9,
     "halal": "unverified",
-    "description_ms": "Mamak murtabak berinti dengan dicincang halus daging kambing, bawang besar, dan telur.",
-    "description_zh": "Mamak murtabak酿，搭配碎羊肉、洋葱和鸡蛋."
+    "description_ms": "Murtabak mamak berinti daging kambing cincang, bawang besar, dan telur.",
+    "description_zh": "嘛嘛murtabak，酿碎羊肉、洋葱和鸡蛋."
   },
   {
     "id": 197,
@@ -5673,8 +5673,8 @@
     "wiki": "Samosa",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Rangup triangles bagi berempah kentang dan pea, digoreng rendam keemasan.",
-    "description_zh": "酥脆triangles的香料风味土豆和pea、油炸金黄."
+    "description_ms": "Segitiga kentang dan kacang berempah yang rangup, digoreng keemasan.",
+    "description_zh": "酥脆香料土豆豌豆三角饺，炸至金黄."
   },
   {
     "id": 198,
@@ -5703,8 +5703,8 @@
     "wiki": "Masala chai",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Black teh direneh perlahan dengan kapulaga, halia, dan susu.",
-    "description_zh": "Black茶慢炖，搭配小豆蔻、姜和牛奶."
+    "description_ms": "Teh hitam direneh bersama kapulaga, halia, dan susu.",
+    "description_zh": "红茶与豆蔻、姜和牛奶同炖."
   },
   {
     "id": 199,
@@ -5733,7 +5733,7 @@
     "wiki": "Cheese fries",
     "price": 9,
     "halal": "non-halal",
-    "description_ms": "Rangup kentang goreng dilimpahi cecair keju sos dan ketulan bacon.",
+    "description_ms": "Kentang goreng rangup dilimpahi sos keju cair dan hirisan bakon.",
     "description_zh": "酥脆薯条铺满熔心芝士酱汁和培根碎."
   },
   {
@@ -5760,8 +5760,8 @@
     "wiki": "Hot dog",
     "price": 8,
     "halal": "non-halal",
-    "description_ms": "Dibakar sosej dalam satu lembut roti bulat dengan mustard, relish, dan bawang besar.",
-    "description_zh": "烤香肠于一软圆面包，搭配mustard、relish和洋葱."
+    "description_ms": "Sosej bakar dalam roti lembut bersama mustard, relish, dan bawang besar.",
+    "description_zh": "烤香肠夹松软面包，搭配芥末酱、酸黄瓜酱和洋葱."
   },
   {
     "id": 201,
@@ -5787,7 +5787,7 @@
     "wiki": "Popcorn chicken",
     "price": 10,
     "halal": "unverified",
-    "description_ms": "Saiz suapan rangup ayam goreng ketulan dengan sos cecair pilihan anda.",
+    "description_ms": "Ketulan ayam goreng rangup bersaiz suapan dengan sos pilihan anda.",
     "description_zh": "一口大小酥脆炸鸡块，搭配蘸酱自选."
   },
   {
@@ -5817,8 +5817,8 @@
     "wiki": "Shawarma",
     "price": 12,
     "halal": "unverified",
-    "description_ms": "Dikikis berempah daging lembu dalam roti leper dengan bawang putih sos dan pickles.",
-    "description_zh": "刨香料风味牛肉于烤饼，搭配蒜酱汁和pickles."
+    "description_ms": "Daging lembu berempah dihiris nipis dalam roti leper bersama sos bawang putih dan jeruk.",
+    "description_zh": "香料牛肉薄片卷烤饼，搭配蒜酱和腌菜."
   },
   {
     "id": 203,
@@ -5849,8 +5849,8 @@
     "wiki": "Tamago sando",
     "price": 9,
     "halal": "halal",
-    "description_ms": "Gebu tamago telur salad dalam lembut susu roti.",
-    "description_zh": "松软tamago鸡蛋沙拉于软牛奶面包."
+    "description_ms": "Salad telur tamago gebu dalam roti susu lembut.",
+    "description_zh": "松软玉子鸡蛋沙拉，夹于牛奶面包."
   },
   {
     "id": 204,
@@ -5880,8 +5880,8 @@
     "wiki": "Molten chocolate cake",
     "price": 15,
     "halal": "halal",
-    "description_ms": "Hangat cecair-centred kek coklat, best dengan ais krim.",
-    "description_zh": "温热熔心-centred巧克力蛋糕、best，搭配冰淇淋."
+    "description_ms": "Kek coklat berpusat cair yang hangat — paling lazat bersama aiskrim.",
+    "description_zh": "温热熔岩流心巧克力蛋糕，配冰淇淋最棒."
   },
   {
     "id": 205,
@@ -5912,8 +5912,8 @@
     "wiki": "Onde-onde",
     "price": 5,
     "halal": "halal",
-    "description_ms": "Glutinous nasi bola berinti gula melaka, rolled dalam kelapa.",
-    "description_zh": "Glutinous米饭球内馅为马六甲椰糖、rolled于椰子."
+    "description_ms": "Bebola pulut berinti gula melaka, digulung dalam kelapa.",
+    "description_zh": "糯米球内包马六甲椰糖，滚椰丝."
   },
   {
     "id": 206,
@@ -5943,8 +5943,8 @@
     "wiki": "Bubur pulut hitam",
     "price": 6,
     "halal": "halal",
-    "description_ms": "Black glutinous nasi puding dengan santan dan gula melaka.",
-    "description_zh": "Black glutinous米饭布丁，搭配椰浆和椰糖."
+    "description_ms": "Bubur pulut hitam bersama santan dan gula melaka.",
+    "description_zh": "黑糯米糖水，搭配椰浆和椰糖."
   },
   {
     "id": 207,
@@ -5974,8 +5974,8 @@
     "wiki": "Banana split",
     "price": 12,
     "halal": "halal",
-    "description_ms": "Split pisang dengan three ice-krim sudu, sos, dan nuts.",
-    "description_zh": "Split香蕉，搭配three ice-奶油球、酱汁和nuts."
+    "description_ms": "Pisang berbelah dengan tiga scoops aiskrim, sos, dan kacang.",
+    "description_zh": "香蕉船：三条香蕉配三球冰淇淋、酱汁和果仁."
   },
   {
     "id": 208,
@@ -6007,8 +6007,8 @@
     "wiki": "Egg tart",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Berlapis rangup pastri shell dengan wobbly smooth custard telur.",
-    "description_zh": "酥脆酥皮shell，搭配wobbly smooth蛋奶冻."
+    "description_ms": "Kulit pastri rangup dengan kastard telur yang lembut dan goyang.",
+    "description_zh": "酥脆酥皮蛋挞壳，内为滑嫩蛋奶冻."
   },
   {
     "id": 209,
@@ -6037,8 +6037,8 @@
     "wiki": "Kuih dadar",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Green pandan krep rolled around manis grated kelapa.",
-    "description_zh": "Green pandan可丽饼rolled around甜grated椰子."
+    "description_ms": "Krep pandan hijau digulung bersama kelapa parut manis.",
+    "description_zh": "斑斓绿可丽饼卷甜椰丝."
   },
   {
     "id": 210,
@@ -6068,8 +6068,8 @@
     "wiki": "Kopi (drink)",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Tradisional kopitiam berais kopi dengan susu pekat manis.",
-    "description_zh": "传统kopitiam冰咖啡，搭配炼乳."
+    "description_ms": "Kopi ais kopitiam tradisional bersama susu pekat.",
+    "description_zh": "传统咖啡店冰咖啡，加炼乳."
   },
   {
     "id": 211,
@@ -6101,8 +6101,8 @@
     "wiki": "Milo (drink)",
     "price": 7,
     "halal": "halal",
-    "description_ms": "Berais Milo dimahkotakan dengan satu timbunan bagi tidak larut Milo powder.",
-    "description_zh": "冰美禄顶置，搭配一堆的未溶解美禄powder."
+    "description_ms": "Milo ais dimahkotai timbunan serbuk Milo yang tidak larut.",
+    "description_zh": "冰美禄，顶上堆未溶解美禄粉."
   },
   {
     "id": 212,
@@ -6131,8 +6131,8 @@
     "wiki": "Barley water",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Sejuk pearl-barli drink dengan kundur dan satu lemon hirisan.",
-    "description_zh": "冰镇pearl-薏米水drink，搭配冬瓜和一柠檬片."
+    "description_ms": "Minuman barli sejuk bersama kundur dan hirisan lemon.",
+    "description_zh": "冰镇薏米水，搭配冬瓜和一片柠檬."
   },
   {
     "id": 213,
@@ -6162,8 +6162,8 @@
     "wiki": "Soy milk",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Susu soya dengan grass-jelly cubes, klasik mamak campuran.",
-    "description_zh": "豆奶，搭配grass-jelly cubes、经典mamak混合."
+    "description_ms": "Susu soya dengan cincau — kombinasi mamak klasik.",
+    "description_zh": "豆奶配仙草冻，经典嘛嘛搭配."
   },
   {
     "id": 214,
@@ -6191,8 +6191,8 @@
     "wiki": "Bandung (drink)",
     "price": 4,
     "halal": "halal",
-    "description_ms": "Rose sirap dengan susu evaporasi atas ice — pink dan cooling.",
-    "description_zh": "Rose糖浆，搭配淡奶置于ice — pink和cooling."
+    "description_ms": "Sirap ros bersama susu sejat di atas ais — merah jambu dan menyegarkan.",
+    "description_zh": "玫瑰糖浆加淡奶置于冰上 — 粉红沁凉."
   },
   {
     "id": 215,
@@ -6221,8 +6221,8 @@
     "wiki": "Watermelon",
     "price": 6,
     "halal": "halal",
-    "description_ms": "Baru diblend watermelon, no added gula needed.",
-    "description_zh": "现混合watermelon、no added糖needed."
+    "description_ms": "Tembikai segar diplecah — tidak perlu tambah gula.",
+    "description_zh": "鲜榨西瓜汁，无需加糖."
   },
   {
     "id": 216,
@@ -6253,8 +6253,8 @@
     "wiki": "Cendol",
     "price": 8,
     "halal": "halal",
-    "description_ms": "Klasik cendol dimahkotakan dengan satu sudu bagi bau tajam durian pulp.",
-    "description_zh": "经典煎蕊顶置，搭配一球的气味浓烈榴莲pulp."
+    "description_ms": "Cendol klasik dimahkotai sedulur pes durian yang berbau tajam.",
+    "description_zh": "经典煎蕊，顶上一球浓香榴莲果肉."
   },
   {
     "id": 217,
@@ -6283,7 +6283,7 @@
     "wiki": "Teh tarik",
     "price": 3,
     "halal": "halal",
-    "description_ms": "Berais kosong teh dengan segar limau — mamak cooler.",
-    "description_zh": "冰原味茶，搭配新鲜青柠—mamak cooler."
+    "description_ms": "Teh kosong ais bersama limau segar — minuman penyejuk mamak.",
+    "description_zh": "冰原味茶加鲜青柠 — 嘛嘛消暑饮品."
   }
 ]

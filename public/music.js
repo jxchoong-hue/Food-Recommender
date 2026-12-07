@@ -48,18 +48,20 @@
   addEventListener('beforeunload', persist);
 
   // ---------- floating control (built once, styled per page CSS) ----------
+  // track title / artist / licence are attribution facts — kept as-is
+  function tOr(key, fallback) { var v = window.I18N ? window.I18N.t(key) : ''; return (v && v !== key) ? v : fallback; }
   var ui = document.createElement('div');
   ui.id = 'ff-music';
   ui.setAttribute('role', 'group');
-  ui.setAttribute('aria-label', 'Background music controls');
+  ui.setAttribute('aria-label', tOr('music.controls', 'Background music controls'));
   ui.innerHTML =
-    '<button id="ff-music-toggle" aria-label="Pause background music" title="Background music">' +
+    '<button id="ff-music-toggle" aria-label="' + tOr('music.pause', 'Pause background music') + '" title="' + tOr('music.title', 'Background music') + '">' +
     '  <span class="ff-music-icon">🎵</span>' +
     '</button>' +
     '<div class="ff-music-panel" id="ff-music-panel">' +
     '  <span class="ff-music-note" title="In My Remembrance — Igor Lisul">🎶 In My Remembrance</span>' +
     '  <input type="range" id="ff-music-volume" min="0" max="100" value="' +
-    Math.round(state.volume * 100) + '" aria-label="Music volume" />' +
+    Math.round(state.volume * 100) + '" aria-label="' + tOr('music.volume', 'Music volume') + '" />' +
     '  <a class="ff-music-credit" href="https://openverse.org/audio/866d6df1-df32-4b25-a715-022da4e6aa29" target="_blank" rel="noopener" ' +
     'title="&quot;In My Remembrance&quot; by Igor Lisul (Jamendo), CC BY-NC-ND 3.0 — source: Openverse">' +
     'Igor Lisul · <span class="ff-music-lic">CC BY-NC-ND 3.0</span></a>' +
@@ -85,7 +87,7 @@
   function paint() {
     var on = audio && !audio.paused;
     icon.textContent = on ? '🔊' : '🎵';
-    toggle.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+    toggle.setAttribute('aria-label', on ? tOr('music.pause', 'Pause background music') : tOr('music.play', 'Play background music'));
     toggle.classList.toggle('playing', !!on);
   }
 

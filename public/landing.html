@@ -693,7 +693,7 @@
           <button class="btn btn-ghost" id="locManualBtn" data-i18n="loc.manual">Enter Location Manually</button>
         </div>
         <div class="loc-manual" id="locManualForm" style="display:none">
-          <input type="text" id="locInput" placeholder="e.g. Petaling Jaya, 47400, or Bukit Bintang" />
+          <input type="text" id="locInput" data-i18n-attr="placeholder:loc.suggestionPh" placeholder="e.g. Petaling Jaya, 47400, or Bukit Bintang" />
           <button class="btn btn-primary" id="locGoBtn" data-i18n="loc.find">Find</button>
           <div class="loc-suggestions" id="locSuggestions"></div>
         </div>
@@ -792,18 +792,18 @@
       <div>
         <h4 data-i18n="footer.explore">Explore</h4>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#discover">Discover Food</a></li>
-          <li><a href="#restaurants">Restaurants</a></li>
-          <li><a href="#promos">Promotions</a></li>
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#discover" data-i18n="nav.discover">Discover Food</a></li>
+          <li><a href="#restaurants" data-i18n="nav.restaurants">Restaurants</a></li>
+          <li><a href="#promos" data-i18n="nav.promos">Promotions</a></li>
         </ul>
       </div>
       <div>
         <h4 data-i18n="footer.support">Support</h4>
         <ul>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="/find">Find My Food</a></li>
+          <li><a href="#terms" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
+          <li><a href="#about" data-i18n="nav.about">About Us</a></li>
+          <li><a href="/find" data-i18n="nav.find">Find My Food</a></li>
         </ul>
       </div>
       <div>
@@ -811,12 +811,12 @@
         <ul>
           <li><a>✉️ hello@foodfinder.demo</a></li>
           <li><a>📞 +60 12-345 6789</a></li>
-          <li><a>📍 Kuala Lumpur, Malaysia</a></li>
+          <li><a data-i18n="footer.kl">📍 Kuala Lumpur, Malaysia</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 FoodFinder · Jom Bina Hackathon 2026 · Promotions shown are demo sample data.
+      <span data-i18n="footer.rights">© 2026 FoodFinder · Jom Bina Hackathon 2026</span> · <span data-i18n="footer.demoNote">Promotions shown are demo sample data.</span>
     </div>
   </footer>
 
@@ -869,6 +869,40 @@
       ['Beverages', '🧋', 'teh tarik & boba', 'Teh tarik'],
     ];
     const catGrid = document.getElementById('catGrid');
+    // localized display name for a category (English key kept in data-cat so
+    // CATEGORY_MATCHERS keeps working after a translation)
+    function catName(name) {
+      var key = 'cat.' + name;
+      if (window.I18N) {
+        var v = window.I18N.t(key);
+        if (v !== key) return v;
+      }
+      return name;
+    }
+    function catTag(name) {
+      var key = 'cats.tag.' + name;
+      if (window.I18N) {
+        var v = window.I18N.t(key);
+        if (v !== key) return v;
+      }
+      return CATEGORIES.find(function (c) { return c[0] === name; })[2];
+    }
+    function catHint() {
+      return window.I18N ? window.I18N.t('cats.tap') : '▾ tap to view';
+    }
+    // dish-category labels (Fast Food → cat.fastfood etc.)
+    function catLabel(c) {
+      var map = {
+        'Fast Food': 'cat.fastfood', 'Seafood': 'cat.seafood', 'Vegetarian': 'cat.vegetarian',
+        'Vegan': 'cat.vegan', 'BBQ / Grill': 'cat.bbq', 'Steakhouse': 'cat.steakhouse',
+        'Buffet': 'cat.buffet', 'Fusion': 'cat.fusion', 'Desserts': 'cat.desserts', 'Beverages': 'cat.beverages',
+      };
+      if (map[c] && window.I18N) {
+        var v = window.I18N.t(map[c]);
+        if (v !== map[c]) return v;
+      }
+      return c;
+    }
 
     // How each landing category maps onto the real dish data (from /api/dishes).
     // Beverages have no dedicated field, so drinks are matched by name/dish type.
@@ -905,12 +939,12 @@
           <div class="md-thumb"><img data-wiki="${d.wiki || d.name}" alt="${d.name}" /></div>
           <div class="md-info">
             <b>${d.name}</b>
-            <span>${d.cuisine}${d.spice ? ' · <span class="md-spice">' + SPICE_CHILI(d.spice) + '</span>' : ''}${d.vegetarian ? ' · 🌱' : ''}</span>
+            <span>${window.I18N && window.I18N.tValue ? window.I18N.tValue('cuisine.', d.cuisine) : d.cuisine}${d.spice ? ' · <span class="md-spice">' + SPICE_CHILI(d.spice) + '</span>' : ''}${d.vegetarian ? ' · 🌱' : ''}</span>
           </div>
         </div>`).join('');
       dishListRow.innerHTML = `
         <div class="cat-dishes-head">
-          <h3>${CAT_FLAG[name] ? catIcon(name, emoji) : emoji + ' '} ${name} <span>· ${dishCount(unique.length)}</span></h3>
+          <h3>${CAT_FLAG[name] ? catIcon(name, emoji) : emoji + ' '} ${catName(name)} <span>· ${dishCount(unique.length)}</span></h3>
           <button class="cat-close" data-i18n="cats.close">✕ Close</button>
         </div>
         <div class="mini-dish-grid">${dishes}</div>`;
@@ -939,16 +973,17 @@
       card.classList.add('expanded');
       openCat = card;
       if (n === 0) dishListRow.querySelector('.cat-dishes-head h3').textContent =
-        `${emoji} ${name} — no dishes yet, more coming soon!`;
+        `${emoji} ${catName(name)} — ${window.I18N ? window.I18N.t('cats.noneYet') : 'no dishes yet, more coming soon!'}`;
     }
 
     CATEGORIES.forEach(([name, emoji, tag], i) => {
       const card = document.createElement('div');
       card.className = 'cat-card reveal';
       card.style.transitionDelay = `${i * 60}ms`;
-      card.innerHTML = `${catIcon(name, emoji)}<b>${name}</b>
-        <span class="cat-tag">${tag}</span><span class="cat-count">— dishes</span>
-        <span class="cat-hint">▾ tap to view</span>`;
+      card.dataset.cat = name;
+      card.innerHTML = `${catIcon(name, emoji)}<b>${catName(name)}</b>
+        <span class="cat-tag">${catTag(name)}</span><span class="cat-count">— dishes</span>
+        <span class="cat-hint">${catHint()}</span>`;
       card.onclick = () => toggleCat(card, name, emoji);
       catGrid.appendChild(card);
     });
@@ -957,10 +992,12 @@
     fetch('/api/dishes').then((r) => r.json()).then((d) => {
       dishesData = Array.isArray(d) ? d : [];
       catGrid.querySelectorAll('.cat-card').forEach((card) => {
-        const name = card.querySelector('b').textContent;
+        const name = card.dataset.cat;
         const m = CATEGORY_MATCHERS[name];
         const n = m ? new Set(dishesData.filter(m).map((x) => x.name)).size : 0;
-        card.querySelector('.cat-count').textContent = `${n} dish${n === 1 ? '' : 'es'}`;
+        card.querySelector('.cat-count').textContent = n === 1
+          ? (window.I18N ? window.I18N.t('cats.dishOne') : '1 dish')
+          : `${n} ${window.I18N ? window.I18N.t('cats.dishes') : 'dishes'}`;
       });
     }).catch(() => {});
 
@@ -994,18 +1031,23 @@
     }
 
     function renderLocBanner() {
+      var t = window.I18N ? window.I18N.t.bind(window.I18N) : function (k) { return ''; };
+      var tF = window.I18N && window.I18N.tFill ? window.I18N.tFill.bind(window.I18N) : null;
+      var yourLoc = window.I18N ? window.I18N.t('loc.yourLocation') : 'your location';
       if (userLoc) {
-        locTitle.textContent = 'Showing restaurants near ' + (userLoc.label || 'your location');
-        locText.textContent = 'Both restaurant sections below use this location. Change it anytime.';
+        locTitle.textContent = tF
+          ? tF('loc.nearFull', { area: userLoc.label || yourLoc })
+          : t('loc.near') + ' ' + (userLoc.label || yourLoc);
+        locText.textContent = t('loc.both');
         locActions.style.display = 'none';
         locManualForm.style.display = 'none';
         locConfirmed.style.display = 'flex';
         locChipRow.style.display = 'block';
-        locChipLabel.textContent = '📍 ' + (userLoc.label || 'your location')
-          + (userLoc.source === 'gps' ? ' · detected' : ' · entered manually');
+        locChipLabel.textContent = '📍 ' + (userLoc.label || yourLoc)
+          + (userLoc.source === 'gps' ? ' · ' + t('loc.gps') : ' · ' + t('loc.entered'));
       } else {
-        locTitle.textContent = 'Discover Great Food Near You!';
-        locText.textContent = 'Allow location access so we can find popular restaurants and highly rated food spots around you.';
+        locTitle.textContent = t('loc.title');
+        locText.textContent = t('loc.sub');
         locActions.style.display = 'flex';
         locManualForm.style.display = 'none';
         locConfirmed.style.display = 'none';
@@ -1015,12 +1057,14 @@
 
     // ---- GPS ----
     document.getElementById('locAllowBtn').onclick = () => {
+      var tF = window.I18N && window.I18N.tFill ? window.I18N.tFill.bind(window.I18N) : null;
       if (!navigator.geolocation) {
-        locText.textContent = 'Your browser does not support location sharing — please enter your location manually below.';
+        locText.textContent = window.I18N ? window.I18N.t('loc.browserUnsupported')
+          : 'Your browser does not support location sharing — please enter your location manually below.';
         showManualForm();
         return;
       }
-      locText.textContent = 'Detecting your location…';
+      locText.textContent = window.I18N ? window.I18N.t('loc.detecting') : 'Detecting your location…';
       navigator.geolocation.getCurrentPosition(async (pos) => {
         const lat = pos.coords.latitude, lon = pos.coords.longitude;
         let label = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
@@ -1038,8 +1082,10 @@
         loadRestaurants();
       }, (err) => {
         locText.textContent = err.code === 1
-          ? 'No problem — location was declined. You can enter your area manually below.'
-          : 'We couldn\'t detect your location (' + err.message + '). Enter your area manually below.';
+          ? (window.I18N ? window.I18N.t('loc.declined')
+            : 'No problem — location was declined. You can enter your area manually below.')
+          : (tF ? tF('loc.detectFail', { msg: err.message })
+            : "We couldn't detect your location (" + err.message + '). Enter your area manually below.');
         showManualForm();
       }, { timeout: 10000, enableHighAccuracy: true, maximumAge: 60000 });
     };
@@ -1084,9 +1130,11 @@
         const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
         const list = r.ok ? await r.json() : [];
         if (list.length) pickManual(list[0]);
-        else locText.textContent = 'We couldn\'t find that place in Malaysia — try a nearby town or postcode.';
+        else locText.textContent = window.I18N ? window.I18N.t('loc.notFound')
+          : "We couldn't find that place in Malaysia — try a nearby town or postcode.";
       } catch {
-        locText.textContent = 'Location lookup failed — please try again.';
+        locText.textContent = window.I18N ? window.I18N.t('loc.lookupFail')
+          : 'Location lookup failed — please try again.';
       }
     };
     function pickManual(place) {
@@ -1121,6 +1169,16 @@
       try { sessionStorage.setItem(venuePoolKey(lat, lon, radius), JSON.stringify({ at: Date.now(), venues })); } catch { /* quota: skip */ }
     }
     const VENUE_KINDS = { restaurant: 'Restaurant', cafe: 'Café', fast_food: 'Fast food / stall', food_court: 'Food court' };
+    // localized venue-kind label (falls back to the raw English kind)
+    function venueKindLabel(kind) {
+      var map = { restaurant: 'venue.restaurant', cafe: 'venue.cafe', 'fast_food': 'venue.fast_food', food_court: 'venue.food_court' };
+      var key = map[kind];
+      if (key && window.I18N) {
+        var v = window.I18N.t(key);
+        if (v !== key) return v;
+      }
+      return kind || venueKindLabel('restaurant');
+    }
     function distanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371, rad = Math.PI / 180;
       const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
@@ -1132,14 +1190,15 @@
       const nice = c.map((x) => x.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()));
       if (t.cuisine) return nice.slice(0, 2).join(' · ');
       const kind = VENUE_KINDS[t.amenity] || 'Food place';
-      return t.shop ? kind + ' · shop' : kind;
+      return t.shop ? kind + (window.I18N ? ' ' + window.I18N.t('venue.shopSuffix') : ' · shop') : kind;
     }
     function prettyHours(t) {
       const h = t.opening_hours;
       if (!h) return '';
+      const tF = window.I18N && window.I18N.tFill ? window.I18N.tFill.bind(window.I18N) : null;
       const m = h.match(/^Mo-Su (\d{2}:\d{2})-(\d{2}:\d{2})$/);
-      if (m) return `🕐 Open daily ${m[1]}–${m[2]}`;
-      if (/24\/7/.test(h)) return '🕐 Open 24 hours';
+      if (m) return tF ? tF('hours.openDaily', { h: m[1] + '–' + m[2] }) : `🕐 Open daily ${m[1]}–${m[2]}`;
+      if (/24\/7/.test(h)) return window.I18N ? window.I18N.t('hours.open24') : '🕐 Open 24 hours';
       // 2-letter OSM day codes (Mo, Tu, We, Th, Fr, Sa, Su) are cryptic for
       // regular users — expand them to 3-letter days. Handles ranges
       // (Mo-Fr), comma lists (Mo,We,Fr) and mixed forms (Sa-Th).
@@ -1513,17 +1572,30 @@
       localizedLocText();
       localizedLocChip();
       translateStaticVenueCards();
+      // category cards: localized names, taglines, hints and dish counts
+      try {
+        document.querySelectorAll('#catGrid .cat-card').forEach(function (card) {
+          var name = card.dataset.cat;
+          var m = CATEGORY_MATCHERS[name];
+          var n = m ? new Set(dishesData.filter(m).map((x) => x.name)).size : 0;
+          card.querySelector('b').textContent = catName(name);
+          card.querySelector('.cat-tag').textContent = catTag(name);
+          card.querySelector('.cat-hint').textContent = catHint();
+          card.querySelector('.cat-count').textContent = n === 1
+            ? (window.I18N ? window.I18N.t('cats.dishOne') : '1 dish')
+            : `${n} ${window.I18N ? window.I18N.t('cats.dishes') : 'dishes'}`;
+        });
+        // the open expanded list header re-renders with the new language too
+        if (openCat) {
+          var emoji = '';
+          renderCatDishes(openCat.dataset.cat, emoji);
+        }
+      } catch (e) { console.error('i18n categories', e); }
     }
     if (window.I18N) {
       applyLangToDynamic();
       window.I18N.onChange(function () {
         applyLangToDynamic();
-        // dynamic dish lists (open category) re-render with the new language
-        if (openCat) {
-          var name = openCat.querySelector('b').textContent;
-          var emoji = '';
-          renderCatDishes(name, emoji);
-        }
       });
     } else {
       // the inline script runs before /i18n.js boots — poll for it

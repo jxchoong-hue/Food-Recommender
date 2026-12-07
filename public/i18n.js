@@ -29,7 +29,7 @@
     'nav.restaurants': ['Restoran', 'Restaurants', '餐厅'],
     'nav.promos': ['Promosi', 'Promotions', '优惠'],
     'nav.about': ['Tentang Kami', 'About Us', '关于我们'],
-    'nav.find': ['Cari Makanan Saya', 'Find My Food', '寻找我的美食'],
+    'nav.find': ['Cari Makanan Saya', 'Find My Food', '帮我找美食'],
     'nav.surprise': ['Kejutkan Saya 🎡', 'Surprise Me 🎡', '给我惊喜 🎡'],
     'nav.terms': ['Terma & Syarat', 'Terms & Conditions', '条款与条件'],
 
@@ -44,6 +44,11 @@
     'footer.contact': ['Hubungi', 'Contact', '联系我们'],
     'footer.kl': ['Kuala Lumpur, Malaysia', 'Kuala Lumpur, Malaysia', '马来西亚吉隆坡'],
     'footer.rights': ['© 2026 FoodFinder · Jom Bina Hackathon 2026', '© 2026 FoodFinder · Jom Bina Hackathon 2026', '© 2026 FoodFinder · Jom Bina Hackathon 2026'],
+    'footer.demoNote': [
+      'Promosi yang dipaparkan ialah data contoh demo.',
+      'Promotions shown are demo sample data.',
+      '所示优惠为演示示例数据。',
+    ],
 
     // language selector
     'lang.label': ['Bahasa', 'Language', '语言'],
@@ -65,7 +70,7 @@
       '发现美味佳肴，探索本地餐厅，找到满足您渴望的完美美食。',
     ],
     'hero.explore': ['Terokai Restoran', 'Explore Restaurants', '探索餐厅'],
-    'hero.find': ['Cari Makanan Saya', 'Find My Food', '寻找我的美食'],
+    'hero.find': ['Cari Makanan Saya', 'Find My Food', '帮我找美食'],
     'hero.dishes': ['Juadah terpilih', 'Dishes curated', '精选菜肴'],
     'hero.cuisines': ['Masakan diliputi', 'Cuisines covered', '涵盖菜系'],
     'hero.rating': ['Purata penilaian pengguna', 'Avg. user rating', '用户平均评分'],
@@ -85,7 +90,7 @@
     'surprise.ctaSub': ['Rasa berani? Cuba nasib anda!', 'Feeling adventurous? Give it a spin!', '想要冒险？转一下吧！'],
     'surprise.picking': ['🎲 Memilih juadah…', '🎲 Picking dishes…', '🎲 正在挑选菜肴…'],
     'roulette.title': ['Roda', 'Roulette!', '轮盘！'],
-    'roulette.titleA': ['Roda Makanan', 'Food Roulette!', '美食轮盘！'],
+    'roulette.titleA': ['Roda Makanan', 'Food Roulette!', '幸运转盘！'],
     'roulette.sub': ['Satu pusingan, satu takdir yang lazat…', 'One spin, one delicious destiny…', '一次旋转，一个美味命运…'],
     'roulette.lucky': ['Pilihan Bertuah Hari Ini', "Today's Lucky Pick", '今日幸运之选'],
     'roulette.details': ['Lihat Butiran →', 'View Details →', '查看详情 →'],
@@ -144,7 +149,7 @@
       '点击分类即可查看我们的所有菜肴 — 就在此处，无需跳转页面。',
     ],
     'cats.tap': ['▾ sentuh untuk lihat', '▾ tap to view', '▾ 点击查看'],
-    'cats.dishes': ['juadah', 'dishes', '道菜'],
+    'cats.dishes': ['hidangan', 'dishes', '道菜品'],
     'cats.close': ['✕ Tutup', '✕ Close', '✕ 关闭'],
     'cats.noDishes': ['tiada juadah lagi, akan datang!', 'no dishes yet, more coming soon!', '暂无菜肴，敬请期待！'],
 
@@ -370,7 +375,7 @@
     'find.back': ['← Kembali', '← Back', '← 返回'],
     'find.next': ['Seterusnya →', 'Next →', '下一步 →'],
     'find.reset': ['↺ Set Semula Tapisan', '↺ Reset Filters', '↺ 重置筛选'],
-    'find.find': ['✨ Cari Makanan Saya', '✨ Find My Food', '✨ 寻找我的美食'],
+    'find.find': ['✨ Cari Makanan Saya', '✨ Find My Food', '✨ 帮我找美食'],
     'find.finding': ['Mencari...', 'Finding...', '正在查找...'],
     'find.changePrefs': ['← Tukar pilihan saya', '← Change my preferences', '← 更改我的偏好'],
     'find.cheer': [
@@ -388,8 +393,13 @@
       ' — here are the dishes we think you\u2019ll love:',
       ' — 这些是我们认为您会喜欢的菜肴：',
     ],
-    'res.food': ['makanan', 'food', '美食'],
+    'res.food': ['masakan', 'food', '美食'],
     'res.flavours': ['rasa', 'flavours', '口味'],
+    // composed phrases (natural word order per language)
+    'res.cuisineLine': ['masakan {v}', '{v} food', '{v}'],
+    'res.tasteLine': ['rasa {v}', '{v} flavours', '{v}口味'],
+    'res.spiceLine': ['tahap pedas {v}', '{v} spice', '{v}辣度'],
+    'res.mealLine': ['untuk {v}', 'for {v}', '适合{v}'],
     'res.andMore': ['dan banyak lagi', 'and more', '等更多'],
     'res.spice': ['pedas', 'spice', '辣度'],
     'res.for': ['untuk', 'for', '适合'],
@@ -476,8 +486,7 @@
     'cat.beverages': ['Minuman', 'Beverages', '饮品'],
 
     // errors
-    'err.recommend': ['Tidak dapat mendapatkan cadangan: ', 'Could not get recommendations: ', '无法获取推荐：'],
-    'err.finding': ['Menjumpa...', 'Finding...', '正在查找...'],
+    'err.recommend': ['Tidak dapat mendapatkan cadangan: ', 'Could not get recommendations: ', '无法获取推荐：'],    'err.finding': ['Sedang mencari...', 'Finding...', '正在查找...'],
 
     // roulette overlay extras
     'roulette.soundOn': ['🔊', '🔊', '🔊'],
@@ -485,6 +494,208 @@
 
     // geo banner (results)
     'res.geoBtn': ['Kongsi lokasi', 'Share location', '共享位置'],
+
+    // ---- shared UI strings used by JS-rendered content ----
+    // match percentage / result badges
+    'res.match': ['padanan', 'match', '匹配'],
+    // categories section (landing)
+    'cat.Malaysian': ['Masakan Malaysia', 'Malaysian', '马来西亚美食'],
+    'cat.Chinese': ['Masakan Cina', 'Chinese', '中式美食'],
+    'cat.Japanese': ['Masakan Jepun', 'Japanese', '日式美食'],
+    'cat.Korean': ['Masakan Korea', 'Korean', '韩式美食'],
+    'cat.Western': ['Masakan Barat', 'Western', '西式美食'],
+    'cat.Thai': ['Masakan Thai', 'Thai', '泰式美食'],
+    'cat.Indian': ['Masakan India', 'Indian', '印度美食'],
+    // landing card display names (multi-word keys for the CATEGORIES list)
+    'cat.Fast Food': ['Makanan Segera', 'Fast Food', '快餐'],
+    'cat.Desserts': ['Pencuci Mulut', 'Desserts', '甜点'],
+    'cat.Beverages': ['Minuman', 'Beverages', '饮品'],
+    // category card taglines
+    'cats.tag.Malaysian': ['nasi lemak dan lain-lain', 'nasi lemak & more', '椰浆饭等'],
+    'cats.tag.Chinese': ['kegemaran kuali', 'wok favourites', '炒锅最爱'],
+    'cats.tag.Japanese': ['sushi & ramen', 'sushi & ramen', '寿司和拉面'],
+    'cats.tag.Korean': ['BBQ & bibimbap', 'BBQ & bibimbap', '韩式烧烤和拌饭'],
+    'cats.tag.Western': ['burger & stik', 'burgers & steaks', '汉堡和牛排'],
+    'cats.tag.Thai': ['pedas & masam', 'hot & sour', '又辣又酸'],
+    'cats.tag.Indian': ['kari & naan', 'curries & naan', '咖喱和烤饼'],
+    'cats.tag.Fast Food': ['makanan pantas', 'quick bites', '快手小吃'],
+    'cats.tag.Desserts': ['manis di penghujung', 'sweet endings', '甜蜜收尾'],
+    'cats.tag.Beverages': ['teh tarik & boba', 'teh tarik & boba', '拉茶和珍珠奶茶'],
+    // singular dish count (category cards)
+    'cats.dishOne': ['1 hidangan', '1 dish', '1 道菜品'],
+    'cats.noneYet': ['tiada hidangan lagi, akan datang!', 'no dishes yet, more coming soon!', '暂无菜品，敬请期待！'],
+    // cuisine names (dish meta, results, wheel)
+    'cuisine.Thai': ['Thai', 'Thai', '泰国菜'],
+    'cuisine.Italian': ['Itali', 'Italian', '意大利菜'],
+    'cuisine.Japanese': ['Jepun', 'Japanese', '日本菜'],
+    'cuisine.Indian': ['India', 'Indian', '印度菜'],
+    'cuisine.Chinese': ['Cina', 'Chinese', '中华料理'],
+    'cuisine.Mexican': ['Meksiko', 'Mexican', '墨西哥菜'],
+    'cuisine.Greek': ['Greek', 'Greek', '希腊菜'],
+    'cuisine.American': ['Amerika', 'American', '美国菜'],
+    'cuisine.Middle Eastern': ['Timur Tengah', 'Middle Eastern', '中东菜'],
+    'cuisine.Fusion': ['Fusion', 'Fusion', '融合菜'],
+    'cuisine.Korean': ['Korea', 'Korean', '韩国菜'],
+    'cuisine.Vietnamese': ['Vietnam', 'Vietnamese', '越南菜'],
+    'cuisine.Malaysian': ['Malaysia', 'Malaysian', '马来西亚菜'],
+    'cuisine.Indonesian': ['Indonesia', 'Indonesian', '印尼菜'],
+    'cuisine.Singaporean': ['Singapura', 'Singaporean', '新加坡菜'],
+    'cuisine.Filipino': ['Filipina', 'Filipino', '菲律宾菜'],
+    'cuisine.Taiwanese': ['Taiwan', 'Taiwanese', '台湾菜'],
+    'cuisine.Hong Kong': ['Hong Kong', 'Hong Kong', '香港菜'],
+    'cuisine.Turkish': ['Turki', 'Turkish', '土耳其菜'],
+    'cuisine.Western': ['Barat', 'Western', '西餐'],
+    'cuisine.French': ['Perancis', 'French', '法国菜'],
+    'cuisine.British': ['British', 'British', '英国菜'],
+    'cuisine.Spanish': ['Sepanyol', 'Spanish', '西班牙菜'],
+    'cuisine.German': ['Jerman', 'German', '德国菜'],
+    'cuisine.Mediterranean': ['Mediterranean', 'Mediterranean', '地中海菜'],
+    'cuisine.Portuguese': ['Portugis', 'Portuguese', '葡萄牙菜'],
+    'cuisine.Lebanese': ['Lubnan', 'Lebanese', '黎巴嫩菜'],
+    'cuisine.Persian (Iranian)': ['Parsi (Iran)', 'Persian (Iranian)', '波斯菜（伊朗）'],
+    'cuisine.Moroccan': ['Maghribi', 'Moroccan', '摩洛哥菜'],
+    'cuisine.Ethiopian': ['Habsyah', 'Ethiopian', '埃塞俄比亚菜'],
+    'cuisine.Brazilian': ['Brazil', 'Brazilian', '巴西菜'],
+    'cuisine.Caribbean': ['Caribbean', 'Caribbean', '加勒比菜'],
+    'cuisine.Australian': ['Australia', 'Australian', '澳大利亚菜'],
+    'cuisine.African': ['Afrika', 'African', '非洲菜'],
+    'cuisine.BBQ / Grill': ['BBQ / Bakar', 'BBQ / Grill', '烧烤'],
+    // allergens (dish modal "Contains:")
+    'allergen.peanuts': ['kacang tanah', 'peanuts', '花生'],
+    'allergen.dairy': ['tenusu', 'dairy', '乳制品'],
+    'allergen.gluten': ['gluten', 'gluten', '麸质'],
+    'allergen.fish': ['ikan', 'fish', '鱼'],
+    'allergen.soy': ['soya', 'soy', '大豆'],
+    'allergen.egg': ['telur', 'egg', '鸡蛋'],
+    'allergen.sesame': ['bijan', 'sesame', '芝麻'],
+    'allergen.shrimp': ['udang', 'shrimp', '虾'],
+    'allergen.shellfish': ['kerang', 'shellfish', '贝类'],
+    'allergen.garlic': ['bawang putih', 'garlic', '大蒜'],
+    'allergen.anchovies': ['ikan bilis', 'anchovies', '鳀鱼'],
+    'allergen.meat': ['daging', 'meat', '肉类'],
+    'allergen.corn': ['jagung', 'corn', '玉米'],
+    'allergen.seafood': ['makanan laut', 'seafood', '海鲜'],
+    'allergen.pork': ['daging babi', 'pork', '猪肉'],
+    'allergen.chicken': ['ayam', 'chicken', '鸡肉'],
+    'allergen.cashew': ['kung kacang', 'cashew', '腰果'],
+    // /find geo banner + buttons (JS-rendered)
+    'find.geoUnsupported': ['Pelayar anda tidak menyokong perkongsian lokasi.', 'Your browser does not support location sharing.', '您的浏览器不支持位置共享。'],
+    'find.geoLocating': ['Sedang mencari lokasi...', 'Locating...', '正在定位...'],
+    'find.geoSharedFull': [
+      '📍 Lokasi dikongsi — kami akan cadangkan restoran berdekatan ({coords}).',
+      "📍 Location shared — we'll suggest restaurants near you ({coords}).",
+      '📍 已共享位置 — 我们将推荐您附近的餐厅（{coords}）。',
+    ],
+    'find.geoFailFull': [
+      'Tidak dapat mendapatkan lokasi anda ({msg}). Teruskan tanpa cadangan restoran.',
+      'Could not get your location ({msg}). Continuing without restaurant suggestions.',
+      '无法获取您的位置（{msg}）。将在没有餐厅推荐的情况下继续。',
+    ],
+    'find.geoRetry': ['Cuba semula', 'Retry location', '重试定位'],
+    'find.restoSearching': ['🔎 Mencari restoran dalam lingkungan 10 km dari anda…', '🔎 Finding restaurants within 10 km of you…', '🔎 正在寻找您 10 公里范围内的餐厅…'],
+    'find.restoOutsideMY': [
+      '🇲🇾 Cadangan terhad kepada restoran di Malaysia — anda kelihatan berada di luar negara.',
+      '🇲🇾 Suggestions are limited to restaurants in Malaysia — you appear to be outside the country.',
+      '🇲🇾 推荐仅限马来西亚的餐厅 — 您似乎在国外。',
+    ],
+    'find.restoFail': [
+      '⏳ Carian restoran gagal (perkhidmatan peta sedang sibuk) — ini bukan kes "tiada hasil". Cuba lagi sebentar.',
+      '⏳ Restaurant search failed (the map service is busy right now) — this is not a "no results" case. Try again in a moment.',
+      '⏳ 餐厅搜索失败（地图服务当前繁忙）— 这并非"无结果"情况。请稍后重试。',
+    ],
+    'find.restoNone': [
+      'Tiada tempat yang menghidangkan hidangan ini dalam lingkungan 20 km dari {area}. 🏠',
+      'No place serving this dish found within 20 km of {area}. 🏠',
+      '在 {area} 周边约 20 公里内未找到供应此菜品的地点。🏠',
+    ],
+    'find.yourArea': ['kawasan anda', 'your area', '您所在区域'],
+    'find.restoHeading': ['📍 Tempat yang menghidangkan hidangan ini (paling dekat dahulu):', '📍 Places that serve this (nearest first):', '📍 供应此菜品的地点（按距离排序）：'],
+    'find.kmAway': ['{km} km jauhnya', '{km} km away', '{km} 公里外'],
+    'find.openMaps': ['Buka dalam Peta →', 'Open in Maps →', '在地图中打开 →'],
+    // venue kinds (restaurant cards, /find + landing)
+    'venue.restaurant': ['Restoran', 'Restaurant', '餐厅'],
+    'venue.cafe': ['Kafé', 'Café', '咖啡馆'],
+    'venue.fast_food': ['Makanan segera / gerai', 'Fast food / stall', '快餐/小摊'],
+    'venue.food_court': ['Medan selera', 'Food court', '美食广场'],
+    'venue.pub': ['Pub', 'Pub', '酒馆'],
+    'venue.bar': ['Bar', 'Bar', '酒吧'],
+    'venue.shop.food': ['Kedai makanan', 'Food shop', '食品店'],
+    'venue.shop.bakery': ['Kedai roti', 'Bakery', '面包店'],
+    'venue.shop.pastry': ['Kedai pastri', 'Bakery', '糕点店'],
+    'venue.shop.deli': ['Kedai deli', 'Deli', '熟食店'],
+    'venue.shop.convenience': ['Kedai runcit', 'Convenience store', '便利店'],
+    'venue.shop.greengrocer': ['Kedai sayur', 'Greengrocer', '果蔬店'],
+    'venue.shop.butcher': ['Kedai daging', 'Butcher', '肉铺'],
+    'venue.shop.seafood': ['Kedai makanan laut', 'Seafood shop', '海鲜店'],
+    'venue.shop.coffee': ['Kedai kopi', 'Coffee shop', '咖啡店'],
+    'venue.shop.confectionery': ['Kedai manisan', 'Sweets shop', '糖果店'],
+    'venue.shop': ['Kedai', 'Shop', '商店'],
+    'venue.foodPlace': ['Tempat makanan', 'Food place', '美食地点'],
+    'venue.foodVenue': ['Tempat makanan', 'Food venue', '美食场所'],
+    'venue.shopSuffix': ['· kedai', '· shop', '· 商店'],
+    // English venue-kind labels produced by matching logic → localized display
+    'venueLabel.Restaurant': ['Restoran', 'Restaurant', '餐厅'],
+    'venueLabel.Café': ['Kafé', 'Café', '咖啡馆'],
+    'venueLabel.Fast food / stall': ['Makanan segera / gerai', 'Fast food / stall', '快餐/小摊'],
+    'venueLabel.Food court': ['Medan selera', 'Food court', '美食广场'],
+    'venueLabel.Pub': ['Pub', 'Pub', '酒馆'],
+    'venueLabel.Bar': ['Bar', 'Bar', '酒吧'],
+    'venueLabel.Food shop': ['Kedai makanan', 'Food shop', '食品店'],
+    'venueLabel.Bakery': ['Kedai roti', 'Bakery', '面包店'],
+    'venueLabel.Deli': ['Kedai deli', 'Deli', '熟食店'],
+    'venueLabel.Convenience store': ['Kedai runcit', 'Convenience store', '便利店'],
+    'venueLabel.Greengrocer': ['Kedai sayur', 'Greengrocer', '果蔬店'],
+    'venueLabel.Butcher': ['Kedai daging', 'Butcher', '肉铺'],
+    'venueLabel.Seafood shop': ['Kedai makanan laut', 'Seafood shop', '海鲜店'],
+    'venueLabel.Coffee shop': ['Kedai kopi', 'Coffee shop', '咖啡店'],
+    'venueLabel.Sweets shop': ['Kedai manisan', 'Sweets shop', '糖果店'],
+    'venueLabel.Shop': ['Kedai', 'Shop', '商店'],
+    'venueLabel.Food place': ['Tempat makanan', 'Food place', '美食地点'],
+    'venueLabel.Food venue': ['Tempat makanan', 'Food venue', '美食场所'],
+    // landing location banner + restaurant states
+    'loc.browserUnsupported': [
+      'Pelayar anda tidak menyokong perkongsian lokasi — sila masukkan lokasi anda secara manual di bawah.',
+      'Your browser does not support location sharing — please enter your location manually below.',
+      '您的浏览器不支持位置共享 — 请在下方手动输入您的位置。',
+    ],
+    'loc.declined': [
+      'Tak mengapa — lokasi ditolak. Anda boleh masukkan kawasan anda secara manual di bawah.',
+      'No problem — location was declined. You can enter your area manually below.',
+      '没关系 — 定位被拒绝。您可以在下方手动输入您所在的区域。',
+    ],
+    'loc.detectFail': [
+      'Kami tidak dapat mengesan lokasi anda ({msg}). Masukkan kawasan anda secara manual di bawah.',
+      "We couldn't detect your location ({msg}). Enter your area manually below.",
+      '无法检测您的位置（{msg}）。请在下方手动输入您所在的区域。',
+    ],
+    'loc.notFound': [
+      'Kami tidak jumpa tempat itu di Malaysia — cuba pekan atau poskod berdekatan.',
+      "We couldn't find that place in Malaysia — try a nearby town or postcode.",
+      '在马来西亚未找到该地点 — 请尝试附近的城镇或邮编。',
+    ],
+    'loc.lookupFail': ['Carian lokasi gagal — sila cuba lagi.', 'Location lookup failed — please try again.', '位置查询失败 — 请重试。'],
+    'loc.yourLocation': ['lokasi anda', 'your location', '您所在的位置'],
+    'loc.nearFull': ['Paparkan restoran berdekatan {area}', 'Showing restaurants near {area}', '正在显示 {area} 附近的餐厅'],
+    'hours.openDaily': ['🕐 Buka setiap hari {h}', '🕐 Open daily {h}', '🕐 每日营业 {h}'],
+    'hours.open24': ['🕐 Buka 24 jam', '🕐 Open 24 hours', '🕐 24 小时营业'],
+    // /find halal badge tooltip
+    'find.halalTooltip': [
+      'Status halal: {label} (berdasarkan bahan, bukan pensijilan)',
+      'Halal status: {label} (ingredient-based, not certification)',
+      '清真状态：{label}（基于食材判断，非官方认证）',
+    ],
+    // dish modal aria
+    'modal.detailsAria': ['Butiran {name}', '{name} details', '{name} 详情'],
+    'modal.close': ['Tutup', 'Close', '关闭'],
+    // roulette overlay aria
+    'roulette.toggleSound': ['Togol bunyi', 'Toggle sound', '切换声音'],
+    'roulette.close': ['Tutup', 'Close', '关闭'],
+    // music controls
+    'music.controls': ['Kawalan muzik latar', 'Background music controls', '背景音乐控制'],
+    'music.pause': ['Jeda muzik latar', 'Pause background music', '暂停背景音乐'],
+    'music.play': ['Main muzik latar', 'Play background music', '播放背景音乐'],
+    'music.title': ['Muzik latar', 'Background music', '背景音乐'],
+    'music.volume': ['Volum muzik', 'Music volume', '音乐音量'],
   };
 
   // ---------------- language state ----------------
@@ -508,6 +719,27 @@
     if (!dish) return '';
     var key = lang === 'ms' ? 'description_ms' : lang === 'zh' ? 'description_zh' : null;
     return (key && dish[key]) || dish.description;
+  }
+
+  // localized cuisine/category/allergen label: falls back to the raw value
+  function tValue(prefix, value) {
+    if (value === undefined || value === null || value === '') return '';
+    var key = prefix + value;
+    var row = D[key];
+    if (!row) return value;
+    var v = row[IDX[lang] !== undefined ? IDX[lang] : 1];
+    return v !== undefined ? v : row[1];
+  }
+
+  // t() with {placeholder} substitution: tFill('find.restoNone', { area: x })
+  function tFill(key, params) {
+    var s = t(key);
+    if (params) {
+      Object.keys(params).forEach(function (p) {
+        s = s.split('{' + p + '}').join(String(params[p]));
+      });
+    }
+    return s;
   }
 
   var listeners = [];
@@ -624,6 +856,7 @@
     onChange(function (l) {
       var cur = LANGS.find(function (x) { return x.key === l; });
       if (cur) btn.innerHTML = '<span class="ic">' + cur.icon + '</span><span>' + cur.label + '</span> ▾';
+      btn.setAttribute('aria-label', t('lang.label'));
       menu.querySelectorAll('.lang-opt').forEach(function (o, i) {
         o.classList.toggle('active', LANGS[i].key === l);
       });
@@ -784,6 +1017,8 @@
 
   window.I18N = {
     t: t,
+    tFill: tFill,
+    tValue: tValue,
     tDishDesc: tDishDesc,
     get lang() { return lang; },
     setLang: setLang,

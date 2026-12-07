@@ -505,7 +505,7 @@
     <h1><span data-i18n="find.h1a">Let's Find Something</span> <em data-i18n="find.h1b">Delicious!</em></h1>
     <div><span class="page-emoji">🍜</span><span class="page-emoji">🌶️</span><span class="page-emoji">🍛</span></div>
     <p data-i18n="find.sub">Tell us what you're craving, and we'll find the perfect food for you.</p>
-    <p id="geoStatus" style="font-size:.9rem; margin-top:10px; color:var(--brown-soft)">📍 Locating you…</p>
+    <p id="geoStatus" style="font-size:.9rem; margin-top:10px; color:var(--brown-soft)" data-i18n="find.locating">📍 Locating you…</p>
   </div>
 
   <!-- ---------- wizard dashboard ---------- -->
@@ -601,34 +601,34 @@
         <a class="nav-logo" href="/" style="color:#fff">
           <span class="badge"><img src="/mochi-assets/happy.png" alt="Food Finder logo"></span> Food<span style="color:var(--orange-2)">Finder</span>
         </a>
-        <p>Malaysia's friendly food discovery prototype — good food, great mood, zero guesswork.</p>
+        <p data-i18n="footer.tagline">Malaysia's friendly food discovery prototype — good food, great mood, zero guesswork.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h4 data-i18n="footer.explore">Explore</h4>
         <ul>
           <li><a href="/" data-i18n="nav.home">Home</a></li>
-          <li><a href="/find">Discover Food</a></li>
+          <li><a href="/find" data-i18n="nav.discover">Discover Food</a></li>
           <li><a href="/#restaurants" data-i18n="nav.restaurants">Restaurants</a></li>
           <li><a href="/#promos" data-i18n="nav.promos">Promotions</a></li>
         </ul>
       </div>
       <div>
-        <h4>Support</h4>
+        <h4 data-i18n="footer.support">Support</h4>
         <ul>
-          <li><a href="/#terms">Terms &amp; Conditions</a></li>
+          <li><a href="/#terms" data-i18n="nav.terms">Terms &amp; Conditions</a></li>
           <li><a href="/#about" data-i18n="nav.about">About Us</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-i18n="footer.contact">Contact</h4>
         <ul>
           <li><a>✉️ hello@foodfinder.demo</a></li>
           <li><a>📞 +60 12-345 6789</a></li>
-          <li><a>📍 Kuala Lumpur, Malaysia</a></li>
+          <li><a data-i18n="footer.kl">📍 Kuala Lumpur, Malaysia</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">© 2026 FoodFinder · Jom Bina Hackathon 2026</div>
+    <div class="footer-bottom" data-i18n="footer.rights">© 2026 FoodFinder · Jom Bina Hackathon 2026</div>
   </footer>
 
   <script>
@@ -798,37 +798,39 @@
     // Update the banner that belongs to whichever view is on screen:
     // the wizard banner and the results banner stay in sync.
     function paintGeoBanner() {
+      const tF = (k, p) => (window.I18N && I18N.tFill ? I18N.tFill(k, p) : null);
       if (userLocation) {
         resGeoBanner.classList.remove('on');
         return;
       }
       resGeoBanner.classList.add('on');
-      resGeoBtn.textContent = geoBlocked ? 'Retry location' : 'Share location';
+      resGeoBtn.textContent = geoBlocked ? tSafe('find.locRetryBtn', 'Retry location') : tSafe('res.geoBtn', 'Share location');
       resGeoBtn.disabled = false;
       // A hard browser denial can only be undone via the padlock icon in the
       // address bar — clicking Retry will fail silently until then.
       resGeoText.textContent = geoBlocked
-        ? '📍 Location is blocked for this site. Click the 🔒 lock icon in the address bar, set Location to "Allow", then press Retry — restaurant suggestions will appear.'
-        : '📍 Share your location to see restaurants near you that serve these dishes.';
+        ? tSafe('res.geoBlocked', '📍 Location is blocked for this site. Click the 🔒 lock icon in the address bar, set Location to "Allow", then press Retry — restaurant suggestions will appear.')
+        : tSafe('res.geoSuggest', '📍 Share your location to see restaurants near you that serve these dishes.');
     }
 
     function requestLocation() {
       if (!navigator.geolocation) {
-        geoText.textContent = 'Your browser does not support location sharing.';
+        geoText.textContent = tSafe('find.geoUnsupported', 'Your browser does not support location sharing.');
         geoBtn.style.display = 'none';
-        geoStatus.textContent = '📍 Location unavailable';
+        geoStatus.textContent = tSafe('find.locUnavailable', '📍 Location unavailable');
         paintGeoBanner();
         return;
       }
       geoBtn.disabled = true;
-      geoBtn.textContent = 'Locating...';
-      geoStatus.textContent = '📍 Locating you…';
+      geoBtn.textContent = tSafe('find.geoLocating', 'Locating...');
+      geoStatus.textContent = tSafe('find.locating', '📍 Locating you…');
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          geoText.textContent = `📍 Location shared — we'll suggest restaurants near you (${userLocation.lat.toFixed(3)}, ${userLocation.lon.toFixed(3)}).`;
+          geoText.textContent = (I18N.tFill ? I18N.tFill('find.geoSharedFull', { coords: userLocation.lat.toFixed(3) + ', ' + userLocation.lon.toFixed(3) })
+            : tSafe('find.locShared', "📍 Location shared — we'll suggest restaurants near you (")) + ')';
           geoBtn.style.display = 'none';
-          geoStatus.textContent = '📍 Location shared';
+          geoStatus.textContent = tSafe('find.located', '📍 Location shared');
           geoBlocked = false;
           // Results are already on screen (location shared late): inject
           // restaurant slots into the rendered cards and fill them now.
@@ -839,7 +841,7 @@
                 if (!div.querySelector('.resto')) {
                   const r = document.createElement('div');
                   r.className = 'resto';
-                  r.innerHTML = '<span class="loading">🔎 Finding restaurants within 10 km of you…</span>';
+                  r.innerHTML = '<span class="loading">' + tSafe('find.restoSearching', '🔎 Finding restaurants within 10 km of you…') + '</span>';
                   div.querySelector('.dish-body').appendChild(r);
                 }
               });
@@ -850,12 +852,13 @@
         (err) => {
           geoBlocked = err.code === 1; // PERMISSION_DENIED
           geoText.textContent = err.code === 1
-            ? 'No worries — location declined. Results will show without restaurant suggestions.'
-            : 'Could not get your location (' + err.message + '). Continuing without restaurant suggestions.';
+            ? tSafe('find.locDeclined', 'No worries — location declined. Results will show without restaurant suggestions.')
+            : (I18N.tFill ? I18N.tFill('find.geoFailFull', { msg: err.message })
+              : tSafe('find.locFail', 'Could not get your location (') + err.message + '). Continuing without restaurant suggestions.');
           geoBtn.style.display = '';
           geoBtn.disabled = false;
-          geoBtn.textContent = 'Try again';
-          geoStatus.textContent = '📍 Location off';
+          geoBtn.textContent = tSafe('find.locRestry', 'Try again');
+          geoStatus.textContent = tSafe('find.locOff', '📍 Location off');
           paintGeoBanner();
         },
         { timeout: 10000, enableHighAccuracy: true, maximumAge: 60000 }
@@ -888,7 +891,7 @@
         paintGeoBanner();
         if (userLocation) attachRestaurants(data.recommendations);
       } catch (e) {
-        errBox.textContent = 'Could not get recommendations: ' + e.message;
+        errBox.textContent = (window.I18N && I18N.tFill ? I18N.tFill('err.recommend', {}) : 'Could not get recommendations: ') + e.message;
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
@@ -923,10 +926,23 @@
       const i18 = window.I18N;
       const t = i18 ? i18.t.bind(i18) : (k) => '';
       const bits = [];
-      if (prefs.cuisines.length) bits.push(prefs.cuisines.slice(0, 3).join(', ') + (prefs.cuisines.length > 3 ? ' ' + (i18 ? t('res.andMore') : 'and more') : '') + ' ' + (i18 ? t('res.food') : 'food'));
-      if (prefs.tastes.length) bits.push(prefs.tastes.map((x) => i18 ? t('taste.' + x) : x).join(' & ') + ' ' + (i18 ? t('res.flavours') : 'flavours'));
-      if (prefs.spice !== null) bits.push((i18 ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][prefs.spice]) : SPICE_LABEL[prefs.spice].replace(/[^A-Za-z ]/g, '').trim().toLowerCase()) + ' ' + (i18 ? t('res.spice') : 'spice'));
-      if (prefs.mealType) bits.push((i18 ? t('for') : 'for') + ' ' + (i18 ? t('meal.' + prefs.mealType) : prefs.mealType));
+      const cuis = (c) => (i18 && i18.tValue ? i18.tValue('cuisine.', c) : c);
+      if (prefs.cuisines.length) {
+        const list = prefs.cuisines.slice(0, 3).map(cuis).join(', ') + (prefs.cuisines.length > 3 ? ' ' + (i18 ? t('res.andMore') : 'and more') : '');
+        bits.push(i18 && i18.tFill ? i18.tFill('res.cuisineLine', { v: list }) : list);
+      }
+      if (prefs.tastes.length) {
+        const list = prefs.tastes.map((x) => i18 ? t('taste.' + x) : x).join(' & ');
+        bits.push(i18 && i18.tFill ? i18.tFill('res.tasteLine', { v: list }) : list + ' ' + (i18 ? t('res.flavours') : 'flavours'));
+      }
+      if (prefs.spice !== null) {
+        const sp = i18 ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][prefs.spice]) : SPICE_LABEL[prefs.spice].replace(/[^A-Za-z ]/g, '').trim().toLowerCase();
+        bits.push(i18 && i18.tFill ? i18.tFill('res.spiceLine', { v: sp }) : sp + ' ' + (i18 ? t('res.spice') : 'spice'));
+      }
+      if (prefs.mealType) {
+        const m = i18 ? t('meal.' + prefs.mealType) : prefs.mealType;
+        bits.push(i18 && i18.tFill ? i18.tFill('res.mealLine', { v: m }) : (i18 ? t('res.for') : 'for') + ' ' + m);
+      }
       if (prefs.diets.length) bits.push(prefs.diets.map((x) => i18 ? t('diet.' + x.replace(/[-]/g, '')) : x).join(', '));
       return bits.length
         ? t('res.basedOn') + bits.join(' · ') + t('res.hereAre')
@@ -941,11 +957,23 @@
       return i18.t('spice.' + (map[spice] || 'none'));
     }
 
+    // localized cuisine label for dish meta lines (falls back to the raw name)
+    function cuisineText(c) {
+      return window.I18N && I18N.tValue ? I18N.tValue('cuisine.', c) : c;
+    }
+    // localized allergen label
+    function allergenText(a) {
+      return window.I18N && I18N.tValue ? I18N.tValue('allergen.', a) : a;
+    }
+
     // ---- Halal status badge (halal-filter.js provides the meta) ----
     function halalBadge(dish) {
       var s = window.HalalFilter ? window.HalalFilter.status(dish) : null;
       if (!s) return '';
-      return `<span class="halal-badge ${s.cls}" title="Halal status: ${s.label} (ingredient-based, not certification)">${s.icon} ${s.label}</span>`;
+      var tip = window.I18N && I18N.tFill
+        ? I18N.tFill('find.halalTooltip', { label: s.label })
+        : 'Halal status: ' + s.label + ' (ingredient-based, not certification)';
+      return `<span class="halal-badge ${s.cls}" title="${tip}">${s.icon} ${s.label}</span>`;
     }
 
     function render(recs) {
@@ -961,6 +989,7 @@
       const toPct = (s) => max === min
         ? 75
         : Math.round(55 + 45 * (s - min) / (max - min));
+      const matchWord = window.I18N ? I18N.t('res.match') : 'match';
       recs.forEach((d, i) => {
         const pct = toPct(d.score);
         const catEmoji = (d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️';
@@ -974,13 +1003,13 @@
           <div class="thumb">${catEmoji}</div>
           <div class="dish-body">
             <h3>${d.name}</h3>
-            <div class="meta">${halalBadge(d)} ${d.cuisine} · ${spiceText(d.spice)}</div>
+            <div class="meta">${halalBadge(d)} ${cuisineText(d.cuisine)} · ${spiceText(d.spice)}</div>
             <div class="desc">${window.I18N ? I18N.tDishDesc(d) : d.description}</div>
             <div>${d.diet.map(t => `<span class="tag">${window.I18N ? I18N.t('diet.' + t.replace(/[-]/g, '')) : t}</span>`).join('')}</div>
             <button class="detail-link" data-dish-index="${i}">${window.I18N ? I18N.t('res.viewDetails') : 'View Details →'}</button>
-            ${userLocation ? '<div class="resto"><span class="loading">🔎 Finding restaurants within 10 km of you…</span></div>' : ''}
+            ${userLocation ? '<div class="resto"><span class="loading">' + tSafe('find.restoSearching', '🔎 Finding restaurants within 10 km of you…') + '</span></div>' : ''}
           </div>
-          <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% ${window.I18N && document.documentElement.lang === 'zh' ? '匹配' : window.I18N && document.documentElement.lang === 'ms' ? 'padanan' : 'match'}</div>`;
+          <div class="match ${pct >= 90 ? 'high' : ''}">${pct}% ${matchWord}</div>`;
         div.querySelector('.detail-link').onclick = () => openDishModal(d, div.querySelector('.thumb'));
         box.appendChild(div);
         attachPhoto(div.querySelector('.thumb'), d);
@@ -1003,23 +1032,24 @@
       const i18 = window.I18N;
       const t = i18 ? i18.t.bind(i18) : (k) => '';
       const tasteLine = (d.taste || []).map((x) => i18 ? t('taste.' + x) : x).join(', ') || (i18 ? t('modal.balanced') : 'balanced');
+      const detailsAria = i18 && i18.tFill ? i18.tFill('modal.detailsAria', { name: d.name }) : d.name + ' details';
       const overlay = document.createElement('div');
       overlay.className = 'modal-overlay';
       overlay.id = 'dishModal';
       const img = thumbEl?.querySelector('img');
       const photo = img ? img.outerHTML : `<span class="modal-emoji">${(d.categories || []).map((c) => DISH_EMOJI[c]).find(Boolean) || '🍽️'}</span>`;
       overlay.innerHTML = `
-        <div class="modal glass" role="dialog" aria-modal="true" aria-label="${d.name} details">
-          <button class="modal-close" aria-label="Close">✕</button>
+        <div class="modal glass" role="dialog" aria-modal="true" aria-label="${detailsAria}">
+          <button class="modal-close" aria-label="${t('modal.close')}">✕</button>
           <div class="modal-media">${photo}</div>
           <div class="modal-body">
             <div style="margin-bottom:10px">${halalBadge(d)}</div>
-            <span class="modal-eyebrow">${d.cuisine} · ${d.spice ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][d.spice]) : t('modal.noSpice')}</span>
+            <span class="modal-eyebrow">${cuisineText(d.cuisine)} · ${d.spice ? t('spice.' + ['', 'mild', 'medium', 'hot', 'hot', 'fire'][d.spice]) : t('modal.noSpice')}</span>
             <h3>${d.name}</h3>
             <p>${i18 ? i18.tDishDesc(d) : d.description}</p>
             <div class="modal-section"><b>${t('modal.taste')}</b> ${tasteLine}.</div>
             <div class="modal-section"><b>${t('modal.goodFor')}</b> ${(d.mealTypes || []).map((x) => i18 ? t('meal.' + x) : x).join(', ') || t('modal.anytime')}.</div>
-            ${(d.allergens || []).length ? `<div class="modal-section"><b>${t('modal.contains')}</b> ${d.allergens.join(', ')}.</div>` : ''}
+            ${(d.allergens || []).length ? `<div class="modal-section"><b>${t('modal.contains')}</b> ${d.allergens.map(allergenText).join(', ')}.</div>` : ''}
             ${d.vegetarian ? `<div class="modal-section">${t('modal.vegetarian')}</div>` : ''}
             ${(d.categories || []).length ? `<div class="modal-tags">${d.categories.map((c) => `<span class="tag">${i18 ? catText(c) : c}</span>`).join('')}</div>` : ''}
           </div>
@@ -1079,6 +1109,18 @@
       restaurant: 'Restaurant', cafe: 'Café', fast_food: 'Fast food / stall',
       food_court: 'Food court', pub: 'Pub', bar: 'Bar',
     };
+    // localized venue-kind label (Google primaryType or OSM amenity)
+    function venueKindText(kind) {
+      if (!kind) return kind;
+      if (window.I18N && I18N.tValue) {
+        var byLabel = I18N.tValue('venueLabel.', kind);
+        if (byLabel !== kind) return byLabel;
+        var key = 'venue.' + String(kind).toLowerCase().replace(/\s+/g, '_');
+        var v = I18N.t(key);
+        if (v !== key) return v;
+      }
+      return kind;
+    }
     const FOOD_SHOPS = '^(food|bakery|pastry|deli|convenience|greengrocer|butcher|seafood|coffee|confectionery)$';
     const FOOD_AMENITIES = '^(restaurant|cafe|fast_food|food_court)$';
     const shopLabel = (t) => ({
@@ -1087,6 +1129,10 @@
       seafood: 'Seafood shop', coffee: 'Coffee shop', confectionery: 'Sweets shop',
     }[t.shop] || 'Shop');
     const venueKind = (t) => VENUE_LABELS[t.amenity] || (t.shop ? shopLabel(t) : 'Food place');
+    // localized versions used for display (kind values above stay English so
+    // the /find matching logic is unaffected)
+    const shopLabelText = (t) => venueKindTextRaw(shopLabel(t));
+    const venueKindTextRaw = (label) => window.I18N ? I18N.tValue('venueLabel.', label) : label;
 
     // Map our cuisine names to OSM cuisine=* tags (https://wiki.openstreetmap.org/wiki/Key:cuisine)
     const OSM_CUISINE = {
@@ -1367,7 +1413,7 @@
         boxes.forEach((div) => {
           const restoBox = div.querySelector('.resto');
           if (restoBox) restoBox.innerHTML =
-            '<span class="loading">🇲🇾 Suggestions are limited to restaurants in Malaysia — you appear to be outside the country.</span>';
+            '<span class="loading">' + tSafe('find.restoOutsideMY', '🇲🇾 Suggestions are limited to restaurants in Malaysia — you appear to be outside the country.') + '</span>';
         });
         return;
       }
@@ -1471,19 +1517,19 @@
               : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.name + ' ' + m.address)}&center=${m.lat},${m.lon}`;
             const ratingBit = m.rating != null ? ` · ⭐ ${m.rating}` : '';
             return `<li><strong>${m.name}</strong>
-              <div class="addr">${km} km away · ${m.address} · ${m.kind}${ratingBit}</div>
-              <a href="${mapUrl}" target="_blank" rel="noopener">Open in Maps →</a></li>`;
+              <div class="addr">${(window.I18N && I18N.tFill ? I18N.tFill('find.kmAway', { km: km }) : km + ' km away')} · ${m.address} · ${venueKindText(m.kind)}${ratingBit}</div>
+              <a href="${mapUrl}" target="_blank" rel="noopener">${tSafe('find.openMaps', 'Open in Maps →')}</a></li>`;
           }).join('');
-          restoBox.innerHTML = `<strong>📍 Places that serve this (nearest first):</strong>
+          restoBox.innerHTML = `<strong>${tSafe('find.restoHeading', '📍 Places that serve this (nearest first):')}</strong>
             <ul style="margin:6px 0 0 18px;padding:0">${items}</ul>`;
         } else if (searchFailed) {
           // transport/API failure — explicitly NOT a "no results" claim
-          restoBox.innerHTML = '<span class="loading">⏳ Restaurant search failed (the map service is busy right now) — this is not a "no results" case. Try again in a moment.</span>';
+          restoBox.innerHTML = '<span class="loading">' + tSafe('find.restoFail', '⏳ Restaurant search failed (the map service is busy right now) — this is not a "no results" case. Try again in a moment.') + '</span>';
         } else {
           // search SUCCEEDED but nothing matched this dish within 20 km —
           // name the user's actual area, not a hard-coded country
-          const where = areaName || 'your area';
-          restoBox.innerHTML = '<span class="loading">No place serving this dish found within 20 km of ' + where + '. 🏠</span>';
+          const where = areaName || tSafe('find.yourArea', 'your area');
+          restoBox.innerHTML = '<span class="loading">' + (window.I18N && I18N.tFill ? I18N.tFill('find.restoNone', { area: where }) : 'No place serving this dish found within 20 km of ' + where + '. 🏠') + '</span>';
         }
       });
     }
@@ -1517,16 +1563,16 @@
       // each block guarded: a failure in one must never wipe the others
       try { renderSteps(); } catch (e) { console.error('i18n renderSteps', e); }
       try {
-        // cuisine group labels (labels depend on language)
-        document.querySelectorAll('.cuisine-group-label').forEach((el, i) => {
-          const group = OPTIONS.cuisineGroups[i];
-          if (!group) return;
-          const map = {
-            'Asian': 'find.grpAsian', 'Western': 'find.grpWestern',
-            'Indian & Middle Eastern': 'find.grpIndian', 'Others': 'find.grpOthers',
-          };
-          el.textContent = `${group.emoji} ${I18N.t(map[group.label] || 'find.grpOthers')}`;
-        });
+      // cuisine group labels (labels depend on language)
+      document.querySelectorAll('.cuisine-group-label').forEach((el, i) => {
+        const group = OPTIONS.cuisineGroups[i];
+        if (!group) return;
+        const map = {
+          'Asian': 'find.grpAsian', 'Western': 'find.grpWestern',
+          'Indian & Middle Eastern': 'find.grpIndian', 'Others': 'find.grpOthers',
+        };
+        el.textContent = `${group.emoji} ${I18N.t(map[group.label] || 'find.grpOthers')}`;
+      });
       } catch (e) { console.error('i18n groups', e); }
       try {
         // taste/diet/category/spice/meal chips carry display labels
@@ -1559,18 +1605,38 @@
       });
     }
     function rebuildLabelChips() {
-      // chips whose display text is localized: categories, tastes, diets, spice, meals
+      // chips whose display text is localized: cuisines, categories, tastes, diets, spice, meals
       const rebuild = (elId, values, key, isSpice, isMeal) => {
         document.getElementById(elId).innerHTML = '';
         buildChips(document.getElementById(elId), values, key, isSpice, isMeal);
       };
-      rebuild('categoryChips', OPTIONS.foodCategories.map(([label, value]) => [localizedCategory(label), value]), 'categories');
+      OPTIONS.cuisineGroups.forEach((group, i) => {
+        const wrap = document.querySelectorAll('#cuisineGroups .cuisine-group')[i];
+        if (!wrap) return;
+        const chips = wrap.querySelector('.chips');
+        chips.innerHTML = '';
+        buildChips(chips, group.cuisines.map((c) => [localizedCuisine(c), c]), 'cuisines');
+      });
+      rebuild('categoryChips', OPTIONS.foodCategories.map(([label, value]) => [localizedFoodType(value), value]), 'categories');
       rebuild('tasteChips', OPTIONS.tastes.map(([label, value]) => [localizedTaste(value), value]), 'tastes');
       rebuild('dietChips', OPTIONS.diets.map(([label, value]) => [localizedDiet(value), value]), 'diets');
       rebuild('spiceChips', OPTIONS.spice.map(([label, value]) => [localizedSpice(label, value), value]), 'spice', true);
       rebuild('mealChips', OPTIONS.meals.map(([label, value]) => [localizedMeal(label, value), value]), 'mealType', false, true);
     }
-    function localizedCategory(label) { return label; } // categories already localized via catText at render
+    function localizedCuisine(c) {
+      // buildChips already prepends CUISINE_EMOJI for these values
+      return window.I18N && I18N.tValue ? I18N.tValue('cuisine.', c) : c;
+    }
+    function localizedFoodType(value) {
+      const map = {
+        'Fast Food': 'cat.fastfood', 'Seafood': 'cat.seafood', 'Vegetarian': 'cat.vegetarian',
+        'Vegan': 'cat.vegan', 'BBQ / Grill': 'cat.bbq', 'Steakhouse': 'cat.steakhouse',
+        'Buffet': 'cat.buffet', 'Fusion': 'cat.fusion',
+      };
+      const key = map[value];
+      const v = key && window.I18N ? I18N.t(key) : value;
+      return (key && v !== key ? v : value);
+    }
     function localizedTaste(value) {
       const key = 'taste.' + value;
       const v = window.I18N ? I18N.t(key) : value;
